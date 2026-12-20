@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n-title="farmerPortal.farms.detailsPageTitle">Farm Details – KrishiConnect</title>
+    <link rel="stylesheet" href="../../shared/css/base.css" />
+    <link rel="stylesheet" href="../../shared/css/onboarding.css" />
+    <link rel="stylesheet" href="../../shared/css/forms.css" />
+    <link rel="stylesheet" href="../../shared/css/dashboard.css" />
+    <link rel="stylesheet" href="../../small-farmer/css/sell-produce.css" />
+    <link rel="stylesheet" href="../css/farmer.css" />
+  </head>
+  <body data-farm-page="details">
+    <header class="kc-topbar">
+      <div class="kc-topbar-inner">
+        <a href="../index.html" class="kc-brand">
+          <img src="../../shared/assets/logo/krishiconnect-logo.svg" alt="" class="kc-brand-logo" />
+          <span data-i18n="common.appName">KrishiConnect</span>
+        </a>
+        <div class="kc-dash-header-actions">
+          <div id="kc-lang-switcher" class="kc-lang-switcher" role="group" data-i18n-aria-label="common.languageLabel"></div>
+          <button type="button" id="kc-logout-btn" class="kc-btn kc-btn-danger-outline">
+            <span data-i18n="common.logout">Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div id="kc-farmer-nav"></div>
+
+    <main id="kc-f-main" class="kc-container kc-f-container" hidden>
+      <div id="kc-page-banner" class="kc-alert" hidden role="alert"></div>
+
+      <section class="kc-card">
+        <div class="kc-my-produce-header">
+          <div>
+            <span id="fd-code" class="kc-badge">FARM-001</span>
+            <h1 id="fd-name" class="kc-page-title" style="margin-top: 0.45rem;">Farm</h1>
+          </div>
+          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+            <a id="fd-sell-link" href="./sell-produce.html" class="kc-btn kc-btn-primary">
+              <span data-i18n="farmerPortal.nav.sellProduce">Sell Produce</span>
+            </a>
+            <a id="fd-edit-link" href="./edit-farm.html" class="kc-btn kc-btn-secondary">
+              <span data-i18n="common.edit">Edit</span>
+            </a>
+          </div>
+        </div>
+
+        <div id="fd-photo-wrap" class="kc-sp-preview-frame" style="margin-bottom: 1rem;" hidden>
+          <img id="fd-photo-img" class="kc-sp-preview-img" style="max-height: 240px;" alt="Farm photograph" />
+        </div>
+
+        <dl id="fd-details-dl" class="kc-review-dl"></dl>
+
+        <div class="kc-review-section" style="margin-top: 1.5rem;">
+          <div class="kc-review-header">
+            <h2 class="kc-review-heading" data-i18n="farmerPortal.farms.farmProduceHeading">Farm-wise Produce &amp; Estimates</h2>
+          </div>
+          <div id="fd-produce-list"></div>
+        </div>
+
+        <div class="kc-actions-row">
+          <a href="./my-farms.html" class="kc-btn kc-btn-secondary">
+            <span data-i18n="common.back">Back</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="../js/farms.js"></script>
+  </body>
+</html>

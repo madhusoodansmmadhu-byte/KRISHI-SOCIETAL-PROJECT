@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n-title="produceDetails.pageTitle">Produce Details – KrishiConnect</title>
+    <link rel="stylesheet" href="../../shared/css/base.css" />
+    <link rel="stylesheet" href="../../shared/css/onboarding.css" />
+    <link rel="stylesheet" href="../../shared/css/forms.css" />
+    <link rel="stylesheet" href="../../shared/css/dashboard.css" />
+    <link rel="stylesheet" href="../css/sell-produce.css" />
+  </head>
+  <body>
+    <header class="kc-topbar">
+      <div class="kc-topbar-inner">
+        <a href="../index.html" class="kc-brand">
+          <img src="../../shared/assets/logo/krishiconnect-logo.svg" alt="" class="kc-brand-logo" />
+          <span data-i18n="common.appName">KrishiConnect</span>
+        </a>
+        <div class="kc-dash-header-actions">
+          <div
+            id="kc-lang-switcher"
+            class="kc-lang-switcher"
+            role="group"
+            data-i18n-aria-label="common.languageLabel"
+            aria-label="Language"
+          ></div>
+          <button type="button" id="kc-logout-btn" class="kc-btn kc-btn-danger-outline">
+            <span data-i18n="common.logout">Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="kc-sp-main" class="kc-container" hidden>
+      <div id="kc-page-banner" class="kc-alert" hidden role="alert"></div>
+
+      <section class="kc-card">
+        <nav id="kc-pd-stepper" class="kc-sp-stepper" aria-label="Sell produce steps">
+          <ol class="kc-sp-step-list">
+            <li class="kc-sp-step-item is-done">
+              <div class="kc-sp-step-bar"></div>
+              <span class="kc-sp-step-label" data-i18n="sellProduce.steps.step1">1. Select</span>
+            </li>
+            <li class="kc-sp-step-item is-done">
+              <div class="kc-sp-step-bar"></div>
+              <span class="kc-sp-step-label" data-i18n="sellProduce.steps.step2">2. Identify</span>
+            </li>
+            <li class="kc-sp-step-item is-active">
+              <div class="kc-sp-step-bar"></div>
+              <span class="kc-sp-step-label" data-i18n="sellProduce.steps.step3">3. Details</span>
+            </li>
+            <li class="kc-sp-step-item">
+              <div class="kc-sp-step-bar"></div>
+              <span class="kc-sp-step-label" data-i18n="sellProduce.steps.step4">4. Submit</span>
+            </li>
+          </ol>
+        </nav>
+
+        <div class="kc-page-header">
+          <h1 id="kc-pd-heading" class="kc-page-title" data-i18n="produceDetails.heading">
+            Enter Produce Details
+          </h1>
+          <p id="kc-pd-subtitle" class="kc-page-subtitle" data-i18n="produceDetails.subtitle">
+            Provide separate quantity, grade, harvest date, and selling preference for each crop.
+          </p>
+        </div>
+
+        <div id="kc-pd-error" class="kc-alert kc-alert-error" hidden role="alert"></div>
+
+        <form id="kc-pd-form" novalidate>
+          <div id="kc-pd-items" class="kc-sp-items-stack"></div>
+
+          <div class="kc-actions-row">
+            <a id="kc-pd-back-link" href="./identify-produce.html" class="kc-btn kc-btn-secondary">
+              <span data-i18n="common.back">Back</span>
+            </a>
+            <button type="submit" id="kc-pd-submit-btn" class="kc-btn kc-btn-primary kc-btn-lg">
+              <span data-i18n="produceDetails.continueButton">Review &amp; Submit</span>
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="../js/produce-details.js"></script>
+  </body>
+</html>

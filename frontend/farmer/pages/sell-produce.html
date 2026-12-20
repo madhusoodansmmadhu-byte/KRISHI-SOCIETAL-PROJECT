@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n-title="farmerPortal.sell.pageTitle">Farmer Sell Produce – KrishiConnect</title>
+    <link rel="stylesheet" href="../../shared/css/base.css" />
+    <link rel="stylesheet" href="../../shared/css/onboarding.css" />
+    <link rel="stylesheet" href="../../shared/css/forms.css" />
+    <link rel="stylesheet" href="../../shared/css/dashboard.css" />
+    <link rel="stylesheet" href="../../small-farmer/css/sell-produce.css" />
+    <link rel="stylesheet" href="../css/farmer.css" />
+  </head>
+  <body>
+    <header class="kc-topbar">
+      <div class="kc-topbar-inner">
+        <a href="../index.html" class="kc-brand">
+          <img src="../../shared/assets/logo/krishiconnect-logo.svg" alt="" class="kc-brand-logo" />
+          <span data-i18n="common.appName">KrishiConnect</span>
+        </a>
+        <div class="kc-dash-header-actions">
+          <div id="kc-lang-switcher" class="kc-lang-switcher" role="group" data-i18n-aria-label="common.languageLabel"></div>
+          <button type="button" id="kc-logout-btn" class="kc-btn kc-btn-danger-outline">
+            <span data-i18n="common.logout">Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div id="kc-farmer-nav"></div>
+
+    <main id="kc-f-main" class="kc-container kc-f-container" hidden>
+      <div id="kc-page-banner" class="kc-alert" hidden role="alert"></div>
+
+      <section class="kc-card">
+        <nav class="kc-sp-stepper" aria-label="Farmer sell produce steps">
+          <ol class="kc-sp-step-list">
+            <li class="kc-sp-step-item is-active">
+              <div class="kc-sp-step-bar"></div>
+              <span class="kc-sp-step-label" data-i18n="farmerPortal.sell.steps.step1">1. Farms &amp; Crop</span>
+            </li>
+            <li class="kc-sp-step-item">
+              <div class="kc-sp-step-bar"></div>
+              <span class="kc-sp-step-label" data-i18n="farmerPortal.sell.steps.step2">2. Confirm</span>
+            </li>
+            <li class="kc-sp-step-item">
+              <div class="kc-sp-step-bar"></div>
+              <span class="kc-sp-step-label" data-i18n="farmerPortal.sell.steps.step3">3. Estimate</span>
+            </li>
+            <li class="kc-sp-step-item">
+              <div class="kc-sp-step-bar"></div>
+              <span class="kc-sp-step-label" data-i18n="farmerPortal.sell.steps.step4">4. Submit</span>
+            </li>
+          </ol>
+        </nav>
+
+        <div class="kc-page-header">
+          <h1 class="kc-page-title" data-i18n="farmerPortal.sell.heading">Sell Produce &amp; Pre-Harvest Estimation</h1>
+          <p class="kc-page-subtitle" data-i18n="farmerPortal.sell.subtitle">
+            Select one or more farms, then identify crops with Gemini AI or select crops manually for each farm.
+          </p>
+        </div>
+
+        <div id="kc-fs-error" class="kc-alert kc-alert-error" hidden role="alert"></div>
+
+        <!-- Step A: Select One or Multiple Farms -->
+        <div class="kc-sp-panel" style="margin-top: 0; margin-bottom: 1.25rem;">
+          <div class="kc-my-produce-header" style="margin-bottom: 0.75rem;">
+            <div>
+              <h2 class="kc-panel-title" data-i18n="farmerPortal.sell.selectFarmsHeading">1. Select Farm(s)</h2>
+              <p class="kc-panel-desc" style="margin-bottom: 0;" data-i18n="farmerPortal.sell.selectFarmsDesc">
+                Each crop entry keeps its source farm association. You can include multiple farms in one session.
+              </p>
+            </div>
+            <a href="./add-farm.html" class="kc-btn kc-btn-secondary">
+              <span data-i18n="farmerPortal.farms.addButton">Add New Farm</span>
+            </a>
+          </div>
+          <div id="kc-fs-farms-container"></div>
+        </div>
+
+        <div id="kc-fs-crop-stage">
+          <h2 class="kc-panel-title" data-i18n="farmerPortal.sell.chooseMethodHeading">2. Identify or Select Crops</h2>
+
+          <input id="kc-fs-camera-input" type="file" accept="image/*" capture="environment" class="kc-sr-only" aria-hidden="true" tabindex="-1" />
+          <input id="kc-fs-gallery-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="kc-sr-only" aria-hidden="true" tabindex="-1" />
+
+          <div class="kc-sp-methods">
+            <button type="button" id="kc-fs-btn-camera" class="kc-sp-method-card">
+              <span class="kc-sp-method-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg>
+              </span>
+              <h3 class="kc-sp-method-title" data-i18n="sellProduce.methods.cameraTitle">Take Photo</h3>
+              <p class="kc-sp-method-desc" data-i18n="sellProduce.methods.cameraDesc">Open camera to capture crop photograph.</p>
+            </button>
+
+            <button type="button" id="kc-fs-btn-gallery" class="kc-sp-method-card">
+              <span class="kc-sp-method-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" /></svg>
+              </span>
+              <h3 class="kc-sp-method-title" data-i18n="sellProduce.methods.galleryTitle">Upload from Gallery</h3>
+              <p class="kc-sp-method-desc" data-i18n="sellProduce.methods.galleryDesc">Choose JPEG, PNG, or WEBP up to 8 MB.</p>
+            </button>
+
+            <button type="button" id="kc-fs-btn-manual" class="kc-sp-method-card">
+              <span class="kc-sp-method-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6" /><line x1="8" y1="12" x2="21" y2="12" /><line x1="8" y1="18" x2="21" y2="18" /></svg>
+              </span>
+              <h3 class="kc-sp-method-title" data-i18n="sellProduce.methods.manualTitle">Select Produce Manually</h3>
+              <p class="kc-sp-method-desc" data-i18n="sellProduce.methods.manualDesc">Pick crops per selected farm from 6 categories.</p>
+            </button>
+          </div>
+
+          <!-- Photo Preview & Gemini AI Panel -->
+          <section id="kc-fs-photo-panel" class="kc-sp-panel" hidden>
+            <h3 class="kc-panel-title" data-i18n="sellProduce.previewHeading">Selected Photograph</h3>
+            <div class="kc-sp-preview-frame">
+              <img id="kc-fs-preview-img" class="kc-sp-preview-img" alt="Selected produce preview" />
+              <div id="kc-fs-photo-meta" class="kc-sp-preview-meta"></div>
+
+              <div id="kc-fs-ai-loading" class="kc-sp-loading" hidden>
+                <span class="kc-spinner" aria-hidden="true"></span>
+                <span data-i18n="sellProduce.identifyingStatus">Identifying produce with Gemini AI...</span>
+              </div>
+
+              <div class="kc-sp-btn-group">
+                <button type="button" id="kc-fs-retake" class="kc-btn kc-btn-secondary">
+                  <span data-i18n="sellProduce.retakeButton">Retake / Replace</span>
+                </button>
+                <button type="button" id="kc-fs-remove-photo" class="kc-btn kc-btn-danger-outline">
+                  <span data-i18n="sellProduce.removePhotoButton">Remove Photo</span>
+                </button>
+                <button type="button" id="kc-fs-identify-ai" class="kc-btn kc-btn-primary kc-btn-lg">
+                  <span data-i18n="sellProduce.identifyButton">Continue to Identification</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="kc-fs-fallback-row" style="margin-top: 0.9rem; text-align: center;" hidden>
+              <button type="button" id="kc-fs-switch-manual" class="kc-btn kc-btn-secondary">
+                <span data-i18n="sellProduce.switchToManualButton">Select Produce Manually Instead</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Multi-Farm Manual Crop Selection Panel -->
+          <section id="kc-fs-manual-panel" class="kc-sp-panel" hidden>
+            <h3 class="kc-panel-title" data-i18n="sellProduce.manualHeading">Manual Produce Selection</h3>
+            <p class="kc-panel-desc" data-i18n="farmerPortal.sell.manualFarmHint">
+              Choose which selected farm you are adding crops for, then pick one or more crops.
+            </p>
+
+            <div class="kc-field" style="margin-bottom: 1rem;">
+              <label class="kc-label" for="kc-fs-target-farm" data-i18n="farmerPortal.sell.targetFarmLabel">Target Farm for Added Crops</label>
+              <select id="kc-fs-target-farm" class="kc-select"></select>
+            </div>
+
+            <div id="kc-fs-categories" class="kc-sp-cat-grid"></div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="kc-fs-crop-search" data-i18n="sellProduce.searchLabel">Search Crops</label>
+              <input id="kc-fs-crop-search" type="search" class="kc-input" data-i18n-placeholder="sellProduce.searchPlaceholder" placeholder="Type crop name..." />
+            </div>
+
+            <div id="kc-fs-crops" class="kc-sp-crop-grid"></div>
+
+            <div class="kc-sp-selected-list">
+              <strong data-i18n="farmerPortal.sell.sessionEntriesLabel">Selected Farm &amp; Crop Entries:</strong>
+              <div id="kc-fs-selected-pills" class="kc-sp-pill-list"></div>
+            </div>
+
+            <div class="kc-actions-row">
+              <span></span>
+              <button type="button" id="kc-fs-manual-continue" class="kc-btn kc-btn-primary kc-btn-lg" disabled>
+                <span data-i18n="sellProduce.manualContinueButton">Continue with Selected Crops</span>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <div class="kc-actions-row">
+          <a href="../index.html" class="kc-btn kc-btn-secondary">
+            <span data-i18n="sellProduce.backToDashboard">Back to Dashboard</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="../js/sell-produce.js"></script>
+  </body>
+</html>

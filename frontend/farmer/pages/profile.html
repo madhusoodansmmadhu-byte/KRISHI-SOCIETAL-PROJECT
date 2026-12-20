@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n-title="farmerPortal.profile.pageTitle">Profile &amp; Settings – KrishiConnect</title>
+    <link rel="stylesheet" href="../../shared/css/base.css" />
+    <link rel="stylesheet" href="../../shared/css/onboarding.css" />
+    <link rel="stylesheet" href="../../shared/css/forms.css" />
+    <link rel="stylesheet" href="../../shared/css/dashboard.css" />
+    <link rel="stylesheet" href="../../small-farmer/css/sell-produce.css" />
+    <link rel="stylesheet" href="../css/farmer.css" />
+  </head>
+  <body data-farmer-future-page="profile">
+    <header class="kc-topbar">
+      <div class="kc-topbar-inner">
+        <a href="../index.html" class="kc-brand">
+          <img src="../../shared/assets/logo/krishiconnect-logo.svg" alt="" class="kc-brand-logo" />
+          <span data-i18n="common.appName">KrishiConnect</span>
+        </a>
+        <div class="kc-dash-header-actions">
+          <div id="kc-lang-switcher" class="kc-lang-switcher" role="group" data-i18n-aria-label="common.languageLabel"></div>
+          <button type="button" id="kc-logout-btn" class="kc-btn kc-btn-danger-outline"><span data-i18n="common.logout">Logout</span></button>
+        </div>
+      </div>
+    </header>
+    <div id="kc-farmer-nav"></div>
+    <main id="kc-f-main" class="kc-container kc-f-container" hidden>
+      <div id="kc-page-banner" class="kc-alert" hidden role="alert"></div>
+      <section class="kc-card">
+        <div class="kc-page-header">
+          <h1 class="kc-page-title" data-i18n="farmerPortal.profile.heading">Farmer Profile &amp; Preferences</h1>
+          <p class="kc-page-subtitle" data-i18n="farmerPortal.profile.subtitle">
+            View your registered account details, farm count summary, and notification preferences.
+          </p>
+        </div>
+
+        <div id="kc-fp-feedback" class="kc-alert" hidden role="alert"></div>
+
+        <dl id="kc-fp-summary-dl" class="kc-review-dl" style="margin-bottom: 1.5rem;"></dl>
+
+        <div class="kc-review-section">
+          <div class="kc-review-header">
+            <h2 class="kc-review-heading" data-i18n="farmerPortal.profile.prefsHeading">Demo Notification Preferences</h2>
+          </div>
+          <div class="kc-form-grid">
+            <label class="kc-radio-card">
+              <input type="checkbox" id="fp-harvest-reminders" />
+              <span data-i18n="farmerPortal.profile.harvestReminders">Harvest date reminders</span>
+            </label>
+            <label class="kc-radio-card">
+              <input type="checkbox" id="fp-offer-alerts" />
+              <span data-i18n="farmerPortal.profile.offerAlerts">Buyer offer alerts (for upcoming marketplace phase)</span>
+            </label>
+          </div>
+          <div style="margin-top: 1rem;">
+            <button type="button" id="kc-fp-save-prefs" class="kc-btn kc-btn-primary">
+              <span data-i18n="farmerPortal.profile.savePrefsButton">Save Preferences</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="../js/future-pages.js"></script>
+  </body>
+</html>

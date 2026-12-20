@@ -1,0 +1,434 @@
+/* Welcome Screen */
+.kc-welcome-card {
+  text-align: center;
+  overflow: hidden;
+}
+
+.kc-welcome-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.kc-welcome-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--kc-radius-pill);
+  background: var(--kc-green-50);
+  border: 1px solid var(--kc-border);
+}
+
+.kc-welcome-logo-wrap img {
+  width: 40px;
+  height: 40px;
+}
+
+.kc-welcome-brand-name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--kc-green-900);
+}
+
+.kc-welcome-illustration {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  border-radius: var(--kc-radius-md);
+  border: 1px solid var(--kc-border);
+}
+
+.kc-welcome-tagline {
+  max-width: 520px;
+  margin: 0 auto;
+  color: var(--kc-text-muted);
+  font-size: 1.05rem;
+}
+
+/* Language Cards on Welcome Page */
+.kc-lang-section {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--kc-border);
+}
+
+.kc-lang-section-title {
+  margin: 0 0 0.85rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--kc-green-900);
+}
+
+.kc-lang-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.kc-lang-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 62px;
+  padding: 0.85rem 1.15rem;
+  border-radius: var(--kc-radius-md);
+  border: 2px solid var(--kc-border);
+  background: var(--kc-white);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kc-lang-card:hover {
+  border-color: var(--kc-green-600);
+  background: var(--kc-green-50);
+}
+
+.kc-lang-card[aria-pressed="true"] {
+  border-color: var(--kc-green-700);
+  background: var(--kc-green-50);
+  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.15);
+}
+
+.kc-lang-native {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--kc-green-900);
+  display: block;
+}
+
+.kc-lang-sub {
+  font-size: 0.85rem;
+  color: var(--kc-text-muted);
+}
+
+.kc-lang-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--kc-border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: transparent;
+  background: var(--kc-white);
+}
+
+.kc-lang-card[aria-pressed="true"] .kc-lang-check {
+  background: var(--kc-green-700);
+  border-color: var(--kc-green-700);
+  color: var(--kc-white);
+}
+
+.kc-selected-lang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--kc-radius-pill);
+  background: var(--kc-green-100);
+  color: var(--kc-green-900);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* Role Selection Cards */
+.kc-role-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.kc-role-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1.35rem;
+  border-radius: var(--kc-radius-lg);
+  border: 2px solid var(--kc-border);
+  background: var(--kc-white);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+.kc-role-card:hover {
+  border-color: var(--kc-green-600);
+  background: var(--kc-green-50);
+  transform: translateY(-2px);
+  box-shadow: var(--kc-shadow-md);
+}
+
+.kc-role-card[aria-checked="true"],
+.kc-role-card.is-selected {
+  border-color: var(--kc-green-700);
+  background: var(--kc-green-50);
+  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.16);
+}
+
+.kc-role-icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--kc-radius-md);
+  background: var(--kc-green-100);
+  color: var(--kc-green-800);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kc-role-icon-box svg {
+  width: 28px;
+  height: 28px;
+}
+
+.kc-role-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--kc-green-900);
+}
+
+.kc-role-desc {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--kc-text-muted);
+}
+
+.kc-role-select-hint {
+  margin-top: auto;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--kc-green-700);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Account Page (Login + Create Account Split) */
+.kc-role-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: var(--kc-green-50);
+  border: 1px solid var(--kc-border-strong);
+  border-radius: var(--kc-radius-md);
+  margin-bottom: 1.25rem;
+}
+
+.kc-account-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.kc-panel {
+  border: 1px solid var(--kc-border);
+  border-radius: var(--kc-radius-md);
+  padding: 1.35rem;
+  background: var(--kc-surface-muted);
+}
+
+.kc-panel-primary {
+  background: var(--kc-white);
+}
+
+.kc-panel-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--kc-green-900);
+}
+
+.kc-panel-desc {
+  margin: 0 0 1rem;
+  font-size: 0.925rem;
+  color: var(--kc-text-muted);
+}
+
+.kc-demo-note {
+  margin-top: 1rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--kc-radius-sm);
+  background: var(--kc-green-50);
+  border: 1px dashed var(--kc-border-strong);
+  font-size: 0.85rem;
+  color: var(--kc-text-muted);
+}
+
+/* Multi-step Registration Progress */
+.kc-stepper {
+  margin-bottom: 1.5rem;
+}
+
+.kc-step-counter {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--kc-green-700);
+  margin-bottom: 0.5rem;
+}
+
+.kc-step-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.kc-step-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.kc-step-bar {
+  height: 6px;
+  border-radius: var(--kc-radius-pill);
+  background: var(--kc-border);
+  transition: background-color 0.2s ease;
+}
+
+.kc-step-item.is-active .kc-step-bar,
+.kc-step-item.is-done .kc-step-bar {
+  background: var(--kc-green-700);
+}
+
+.kc-step-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--kc-text-soft);
+}
+
+.kc-step-item.is-active .kc-step-label {
+  color: var(--kc-green-900);
+  font-weight: 800;
+}
+
+.kc-step-item.is-done .kc-step-label {
+  color: var(--kc-green-700);
+}
+
+/* Review Screen */
+.kc-review-section {
+  border: 1px solid var(--kc-border);
+  border-radius: var(--kc-radius-md);
+  padding: 1.15rem;
+  background: var(--kc-surface-muted);
+  margin-bottom: 1rem;
+}
+
+.kc-review-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid var(--kc-border);
+}
+
+.kc-review-heading {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--kc-green-900);
+}
+
+.kc-review-dl {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem 1.25rem;
+  margin: 0;
+}
+
+.kc-review-row dt {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--kc-text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.kc-review-row dd {
+  margin: 0.15rem 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--kc-text);
+  word-break: break-word;
+}
+
+/* Success Screen */
+.kc-success-panel {
+  text-align: center;
+  padding: 1.5rem 0.5rem;
+}
+
+.kc-success-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: var(--kc-green-100);
+  color: var(--kc-green-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--kc-green-500);
+}
+
+.kc-success-icon svg {
+  width: 38px;
+  height: 38px;
+}
+
+.kc-success-summary {
+  max-width: 440px;
+  margin: 1.25rem auto;
+  padding: 1rem 1.25rem;
+  border-radius: var(--kc-radius-md);
+  background: var(--kc-green-50);
+  border: 1px solid var(--kc-border-strong);
+  text-align: left;
+}
+
+.kc-success-summary p {
+  margin: 0.35rem 0;
+  font-size: 1rem;
+}
+
+@media (min-width: 640px) {
+  .kc-lang-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .kc-review-dl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .kc-role-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .kc-account-grid {
+    grid-template-columns: 1.25fr 0.9fr;
+    align-items: start;
+  }
+}

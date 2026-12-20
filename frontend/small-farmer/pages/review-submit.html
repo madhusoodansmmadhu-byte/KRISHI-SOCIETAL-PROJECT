@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n-title="reviewProduce.pageTitle">Review &amp; Submit Produce – KrishiConnect</title>
+    <link rel="stylesheet" href="../../shared/css/base.css" />
+    <link rel="stylesheet" href="../../shared/css/onboarding.css" />
+    <link rel="stylesheet" href="../../shared/css/dashboard.css" />
+    <link rel="stylesheet" href="../css/sell-produce.css" />
+  </head>
+  <body>
+    <header class="kc-topbar">
+      <div class="kc-topbar-inner">
+        <a href="../index.html" class="kc-brand">
+          <img src="../../shared/assets/logo/krishiconnect-logo.svg" alt="" class="kc-brand-logo" />
+          <span data-i18n="common.appName">KrishiConnect</span>
+        </a>
+        <div class="kc-dash-header-actions">
+          <div
+            id="kc-lang-switcher"
+            class="kc-lang-switcher"
+            role="group"
+            data-i18n-aria-label="common.languageLabel"
+            aria-label="Language"
+          ></div>
+          <button type="button" id="kc-logout-btn" class="kc-btn kc-btn-danger-outline">
+            <span data-i18n="common.logout">Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="kc-sp-main" class="kc-container" hidden>
+      <div id="kc-page-banner" class="kc-alert" hidden role="alert"></div>
+
+      <!-- Review Panel -->
+      <section id="kc-rs-review-panel" class="kc-card">
+        <nav class="kc-sp-stepper" aria-label="Sell produce steps">
+          <ol class="kc-sp-step-list">
+            <li class="kc-sp-step-item is-done">
+              <div class="kc-sp-step-bar"></div>
+              <span class="kc-sp-step-label" data-i18n="sellProduce.steps.step1">1. Select</span>
+            </li>
+            <li class="kc-sp-step-item is-done">
+              <div class="kc-sp-step-bar"></div>
+              <span class="kc-sp-step-label" data-i18n="sellProduce.steps.step2">2. Identify</span>
+            </li>
+            <li class="kc-sp-step-item is-done">
+              <div class="kc-sp-step-bar"></div>
+              <span class="kc-sp-step-label" data-i18n="sellProduce.steps.step3">3. Details</span>
+            </li>
+            <li class="kc-sp-step-item is-active">
+              <div class="kc-sp-step-bar"></div>
+              <span class="kc-sp-step-label" data-i18n="sellProduce.steps.step4">4. Submit</span>
+            </li>
+          </ol>
+        </nav>
+
+        <div class="kc-page-header">
+          <h1 class="kc-page-title" data-i18n="reviewProduce.heading">Review &amp; Submit Produce</h1>
+          <p class="kc-page-subtitle" data-i18n="reviewProduce.subtitle">
+            Check every crop listing carefully before saving it as an active demo listing.
+          </p>
+        </div>
+
+        <div id="kc-rs-error" class="kc-alert kc-alert-error" hidden role="alert"></div>
+
+        <div id="kc-rs-photo-wrap" class="kc-sp-preview-frame" style="margin-bottom: 1rem;" hidden>
+          <img id="kc-rs-photo-img" class="kc-sp-preview-img" style="max-height: 200px;" alt="Produce preview" />
+        </div>
+
+        <div id="kc-rs-items" class="kc-sp-items-stack"></div>
+
+        <div class="kc-actions-row">
+          <a href="./produce-details.html" class="kc-btn kc-btn-secondary">
+            <span data-i18n="common.back">Back</span>
+          </a>
+          <button type="button" id="kc-rs-submit" class="kc-btn kc-btn-primary kc-btn-lg">
+            <span data-i18n="reviewProduce.submitButton">Confirm &amp; Publish Listing</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Submission Success Panel -->
+      <section id="kc-rs-success-panel" class="kc-card kc-success-panel" hidden>
+        <div class="kc-success-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+        <h1 class="kc-page-title" data-i18n="reviewProduce.successHeading">Produce Listing Published!</h1>
+        <p id="kc-rs-success-subtitle" class="kc-page-subtitle"></p>
+
+        <p class="kc-demo-note" style="max-width: 520px; margin: 1.25rem auto;" data-i18n="reviewProduce.localDemoNote">
+          These active listings are stored locally in this browser for your Small Farmer account.
+        </p>
+
+        <div class="kc-sp-btn-group" style="margin-top: 1.25rem;">
+          <a href="../index.html#kc-my-produce-section" class="kc-btn kc-btn-primary kc-btn-lg">
+            <span data-i18n="reviewProduce.goToMyProduceButton">View My Produce</span>
+          </a>
+          <a href="./sell-produce.html" class="kc-btn kc-btn-secondary kc-btn-lg">
+            <span data-i18n="myProduce.sellNewButton">Sell Produce</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="../js/review-submit.js"></script>
+  </body>
+</html>

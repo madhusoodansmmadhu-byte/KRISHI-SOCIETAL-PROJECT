@@ -3,9 +3,106 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Small Farmer Portal</title>
+    <title data-i18n-title="dashboard.smallFarmer.pageTitle">Small Farmer Dashboard – KrishiConnect</title>
+    <link rel="stylesheet" href="../shared/css/base.css" />
+    <link rel="stylesheet" href="../shared/css/onboarding.css" />
+    <link rel="stylesheet" href="../shared/css/dashboard.css" />
+    <link rel="stylesheet" href="./css/sell-produce.css" />
+    <link rel="stylesheet" href="../buyer/css/buyer.css" />
   </head>
   <body>
-    <main></main>
+    <header class="kc-topbar">
+      <div class="kc-topbar-inner">
+        <a href="./index.html" class="kc-brand">
+          <img src="../shared/assets/logo/krishiconnect-logo.svg" alt="" class="kc-brand-logo" />
+          <span data-i18n="common.appName">KrishiConnect</span>
+        </a>
+        <div class="kc-dash-header-actions">
+          <div
+            id="kc-lang-switcher"
+            class="kc-lang-switcher"
+            role="group"
+            data-i18n-aria-label="common.languageLabel"
+            aria-label="Language"
+          ></div>
+          <button type="button" id="kc-logout-btn" class="kc-btn kc-btn-danger-outline">
+            <svg class="kc-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></svg>
+            <span data-i18n="common.logout">Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="kc-dashboard-main" class="kc-container" hidden>
+      <div id="kc-page-banner" class="kc-alert" hidden role="alert"></div>
+
+      <section class="kc-dash-hero">
+        <div class="kc-dash-hero-top">
+          <div>
+            <span id="kc-dash-role-badge" class="kc-dash-role-pill">Small Farmer</span>
+            <h1 id="kc-dash-welcome-title" class="kc-dash-title">Welcome</h1>
+            <p id="kc-dash-welcome-subtitle" class="kc-dash-welcome"></p>
+          </div>
+        </div>
+        <div id="kc-dash-meta" class="kc-dash-meta"></div>
+      </section>
+
+      <div class="kc-alert kc-alert-info" role="note">
+        <svg class="kc-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>
+        <span data-i18n="dashboard.demoBanner">
+          Demo Dashboard: Authentication and produce listings are stored locally in this browser for demonstration.
+        </span>
+      </div>
+
+      <section aria-labelledby="kc-actions-heading">
+        <h2 id="kc-actions-heading" class="kc-dash-section-title" data-i18n="dashboard.actionsHeading">
+          Portal Overview
+        </h2>
+        <div id="kc-dash-cards" class="kc-dash-grid"></div>
+      </section>
+
+      <section id="kc-my-produce-section" class="kc-my-produce-section" aria-labelledby="kc-my-produce-heading">
+        <div class="kc-my-produce-header">
+          <div>
+            <h2 id="kc-my-produce-heading" class="kc-dash-section-title" style="margin-bottom: 0.2rem;" data-i18n="myProduce.heading">
+              My Produce Listings
+            </h2>
+            <p class="kc-page-subtitle" id="kc-my-produce-subtitle" data-i18n="myProduce.subtitle">
+              Active produce listings saved for your Small Farmer account in this browser.
+            </p>
+          </div>
+          <a href="./pages/sell-produce.html" class="kc-btn kc-btn-primary">
+            <span data-i18n="myProduce.sellNewButton">Sell Produce</span>
+          </a>
+        </div>
+
+        <div id="kc-my-produce-feedback" class="kc-alert" hidden role="alert"></div>
+        <div id="kc-my-produce-list"></div>
+      </section>
+
+      <section id="kc-sf-offers-section" class="kc-my-produce-section" aria-labelledby="kc-sf-offers-heading">
+        <div class="kc-section-header">
+          <div>
+            <h2 id="kc-sf-offers-heading" class="kc-dash-section-title" data-i18n="sellerOffers.heading">
+              Buyer Offers &amp; Orders
+            </h2>
+            <p class="kc-page-subtitle" data-i18n="sellerOffers.subtitle">
+              Respond to incoming Buyer purchase requests, send counteroffers, and manage confirmed orders.
+            </p>
+          </div>
+        </div>
+        <div id="kc-sf-offers-feedback" class="kc-alert" hidden role="alert"></div>
+        <div id="kc-sf-offers-list"></div>
+      </section>
+
+      <section class="kc-profile-card" aria-labelledby="kc-profile-heading">
+        <h2 id="kc-profile-heading" class="kc-dash-section-title" data-i18n="dashboard.profileHeading">
+          Your Account Summary
+        </h2>
+        <dl id="kc-dash-profile-dl" class="kc-review-dl"></dl>
+      </section>
+    </main>
+
+    <script type="module" src="./js/dashboard.js"></script>
   </body>
 </html>

@@ -1,0 +1,1089 @@
+{
+  "common": {
+    "appName": "KrishiConnect",
+    "back": "Back",
+    "continue": "Continue",
+    "edit": "Edit",
+    "remove": "Remove",
+    "logout": "Logout",
+    "required": "Required",
+    "optional": "Optional",
+    "show": "Show",
+    "hide": "Hide",
+    "changeRole": "Change Role",
+    "languageLabel": "Language",
+    "demoNotice": "Demonstration mode: Accounts are saved locally in this browser using localStorage.",
+    "skipToContent": "Skip to main content"
+  },
+  "languages": {
+    "en": "English",
+    "kn": "ಕನ್ನಡ",
+    "hi": "हिन्दी",
+    "enSub": "English",
+    "knSub": "Kannada",
+    "hiSub": "Hindi"
+  },
+  "welcome": {
+    "pageTitle": "Welcome to KrishiConnect",
+    "badge": "Smart Agricultural Marketplace",
+    "heading": "Welcome to KrishiConnect",
+    "subtitle": "Connecting Small Farmers, Farmers, and Buyers directly with simple multilingual onboarding.",
+    "selectLanguageHeading": "Choose your preferred language",
+    "selectedLanguagePrefix": "Selected language:",
+    "continueButton": "Continue to Role Selection"
+  },
+  "roles": {
+    "pageTitle": "Select Your Role – KrishiConnect",
+    "heading": "Who are you joining as?",
+    "subtitle": "Choose the portal that best fits your work. Only one role is selected per account.",
+    "smallFarmer": {
+      "title": "Small Farmer",
+      "description": "Cultivate small landholdings, join collective selling groups, and get fair market prices.",
+      "hint": "Select Small Farmer"
+    },
+    "farmer": {
+      "title": "Farmer",
+      "description": "List farm harvests directly, compare buyer bids, and manage bulk agricultural sales.",
+      "hint": "Select Farmer"
+    },
+    "buyer": {
+      "title": "Buyer",
+      "description": "Source fresh produce directly from farmers and collective groups for personal or business needs.",
+      "hint": "Select Buyer"
+    },
+    "continueButton": "Continue"
+  },
+  "account": {
+    "pageTitle": "Login or Create Account – KrishiConnect",
+    "heading": "Sign in or create a demo account",
+    "subtitle": "Use your registered mobile number and password to open your portal, or create a new account.",
+    "selectedRoleLabel": "Selected Portal:",
+    "loginTitle": "Login to Existing Account",
+    "loginDescription": "Enter the mobile number and password registered for this portal.",
+    "mobileLabel": "Registered Mobile Number",
+    "mobilePlaceholder": "Enter 10-digit mobile number",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "loginButton": "Login to Dashboard",
+    "createTitle": "New to KrishiConnect?",
+    "createDescription": "Create a new demo account for your selected portal in three simple steps.",
+    "createButton": "Create New Account",
+    "demoOtpNote": "Demo note: Password sign-in is verified locally in your browser. No real SMS or OTP is sent.",
+    "accountCountInfo": "Demo accounts in this portal: {roleCount} of {roleMax} (Total: {totalCount} of {totalMax})."
+  },
+  "registration": {
+    "pageTitle": "Registration – KrishiConnect",
+    "heading": "Create Your Account",
+    "stepCounter": "Step {current} of {total}",
+    "steps": {
+      "step1Short": "Personal",
+      "step2Short": "Address",
+      "step3Short": "Role Details"
+    },
+    "step1": {
+      "heading": "Account & Personal Information",
+      "subtitle": "Enter your basic contact details and choose a password.",
+      "fullNameLabel": "Full Name",
+      "fullNamePlaceholder": "Enter your full name",
+      "mobileLabel": "Mobile Number",
+      "mobilePlaceholder": "10-digit mobile number",
+      "mobileHint": "Used for login. Each mobile number can register only once.",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "name@example.com (optional)",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Minimum 6 characters",
+      "confirmPasswordLabel": "Confirm Password",
+      "confirmPasswordPlaceholder": "Re-enter your password"
+    },
+    "step2": {
+      "heading": "Complete Address",
+      "subtitle": "Provide your residential or farm/business address details.",
+      "doorNumberLabel": "House / Door Number",
+      "doorNumberPlaceholder": "e.g., #12, 2nd Cross",
+      "streetLabel": "Street / Area",
+      "streetPlaceholder": "Street or locality name",
+      "villageCityLabel": "Village / Town / City",
+      "villageCityPlaceholder": "Enter village, town, or city",
+      "talukLabel": "Taluk",
+      "talukPlaceholder": "Enter taluk name",
+      "districtLabel": "District",
+      "districtPlaceholder": "Enter district name",
+      "stateLabel": "State",
+      "statePlaceholder": "Enter state name",
+      "pinCodeLabel": "PIN Code",
+      "pinCodePlaceholder": "6-digit PIN code",
+      "landmarkLabel": "Nearby Landmark",
+      "landmarkPlaceholder": "School, temple, bus stop (optional)"
+    },
+    "step3": {
+      "headingFarmer": "Farm Details",
+      "subtitleFarmer": "Tell us your total farming land area.",
+      "headingBuyer": "Buyer Details",
+      "subtitleBuyer": "Tell us whether you are buying as an individual or a business.",
+      "landAreaLabel": "Farming Land Area",
+      "landAreaPlaceholder": "e.g., 2.5",
+      "landUnitLabel": "Land Area Unit",
+      "units": {
+        "acre": "Acre",
+        "hectare": "Hectare"
+      },
+      "buyerTypeLabel": "Buyer Type",
+      "buyerTypes": {
+        "individual": "Individual",
+        "business": "Business"
+      },
+      "businessNameLabel": "Business / Shop Name",
+      "businessNamePlaceholder": "Enter shop or business name",
+      "businessCategoryLabel": "Business Category",
+      "businessCategoryPlaceholder": "Select a business category",
+      "categories": {
+        "retailer": "Retailer",
+        "hotel": "Hotel",
+        "restaurant": "Restaurant",
+        "supermarket": "Supermarket",
+        "wholesaler": "Wholesaler",
+        "other": "Other"
+      }
+    },
+    "reviewButton": "Review Details"
+  },
+  "review": {
+    "pageTitle": "Review & Confirm – KrishiConnect",
+    "heading": "Review Your Registration Details",
+    "subtitle": "Please check your details carefully before creating your demo account.",
+    "sectionPersonal": "Account & Personal Information",
+    "sectionAddress": "Complete Address",
+    "sectionRole": "Role-Specific Details",
+    "roleLabel": "Portal Role",
+    "passwordStatus": "Password set (hidden for privacy)",
+    "notProvided": "Not provided",
+    "confirmButton": "Confirm & Create Account"
+  },
+  "success": {
+    "pageTitle": "Registration Complete – KrishiConnect",
+    "heading": "Registration Successful!",
+    "subtitle": "Your demo account has been saved locally in this browser.",
+    "nameLabel": "Registered Name:",
+    "roleLabel": "Portal Role:",
+    "mobileLabel": "Mobile Number:",
+    "continueButton": "Continue to Dashboard"
+  },
+  "dashboard": {
+    "smallFarmer": {
+      "pageTitle": "Small Farmer Dashboard – KrishiConnect",
+      "welcomeTitle": "Welcome, {name}",
+      "welcomeSubtitle": "Manage your smallholding produce, join farmer collectives, and track fair crop prices.",
+      "cards": {
+        "sellProduce": {
+          "title": "Sell Produce",
+          "desc": "Capture or upload crop photos for Gemini AI identification, or select crops manually.",
+          "cta": "Sell Produce"
+        },
+        "myProduce": {
+          "title": "My Produce",
+          "desc": "View, edit, or manage your active produce listings stored in this browser.",
+          "cta": "View My Produce"
+        },
+        "collective": {
+          "title": "Collective Selling Groups",
+          "desc": "Pool your harvest with nearby small farmers to attract stronger buyer bids.",
+          "tag": "Upcoming Module"
+        },
+        "bids": {
+          "title": "Offers and Bids",
+          "desc": "Review incoming buyer purchase requests, send counteroffers, and manage orders.",
+          "cta": "View Buyer Offers"
+        }
+      }
+    },
+    "farmer": {
+      "pageTitle": "Farmer Dashboard – KrishiConnect",
+      "welcomeTitle": "Welcome, {name}",
+      "welcomeSubtitle": "List bulk harvests, review competitive buyer offers, and plan profitable sales.",
+      "cards": {
+        "bulk": {
+          "title": "Bulk Crop Listings",
+          "desc": "Publish harvest lots directly to verified wholesale and retail buyers.",
+          "tag": "Upcoming Module"
+        },
+        "bids": {
+          "title": "Buyer Bids & Offers",
+          "desc": "Compare incoming price quotes and choose the most profitable offer.",
+          "tag": "Upcoming Module"
+        },
+        "insights": {
+          "title": "Profit & Demand Insights",
+          "desc": "View seasonal buyer demand across nearby districts and markets.",
+          "tag": "Upcoming Module"
+        }
+      }
+    },
+    "buyer": {
+      "pageTitle": "Buyer Dashboard – KrishiConnect",
+      "welcomeTitle": "Welcome, {name}",
+      "welcomeSubtitle": "Discover fresh farm produce directly from Small Farmers and Farmers.",
+      "cards": {
+        "browse": {
+          "title": "Browse Fresh Harvests",
+          "desc": "Search farm-fresh produce lots by location, quantity, and harvest readiness.",
+          "tag": "Upcoming Module"
+        },
+        "orders": {
+          "title": "Submit Purchase Bids",
+          "desc": "Place transparent offers directly to farmers and collective groups.",
+          "tag": "Upcoming Module"
+        },
+        "suppliers": {
+          "title": "Trusted Farmer Network",
+          "desc": "Track your preferred farmer groups and recurring supply schedules.",
+          "tag": "Upcoming Module"
+        }
+      }
+    },
+    "actionsHeading": "Portal Overview",
+    "profileHeading": "Your Account Summary",
+    "locationLabel": "Location",
+    "landLabel": "Farming Land",
+    "buyerTypeLabel": "Buyer Type",
+    "businessLabel": "Business",
+    "mobileLabel": "Mobile",
+    "demoBanner": "Demo Dashboard: Authentication is running via browser localStorage. Marketplace modules will connect in the next phase."
+  },
+  "validation": {
+    "fixErrors": "Please fix the highlighted fields before continuing.",
+    "roleRequired": "Please select a valid portal role to continue.",
+    "invalidRole": "The selected role is invalid. Please choose Small Farmer, Farmer, or Buyer.",
+    "fullNameRequired": "Full name is required (at least 2 characters).",
+    "mobileRequired": "Mobile number is required.",
+    "mobileInvalid": "Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.",
+    "emailInvalid": "Enter a valid email address or leave this field blank.",
+    "passwordRequired": "Password is required.",
+    "passwordMinLength": "Password must be at least 6 characters long.",
+    "confirmPasswordRequired": "Please re-enter your password to confirm.",
+    "passwordMismatch": "Passwords do not match.",
+    "doorNumberRequired": "House / Door number is required.",
+    "streetRequired": "Street / Area is required.",
+    "villageCityRequired": "Village / Town / City is required.",
+    "talukRequired": "Taluk is required.",
+    "districtRequired": "District is required.",
+    "stateRequired": "State is required.",
+    "pinCodeRequired": "PIN code is required.",
+    "pinCodeInvalid": "Enter a valid 6-digit PIN code.",
+    "landAreaRequired": "Farming land area is required.",
+    "landAreaInvalid": "Enter a valid farming land area greater than 0.",
+    "landUnitRequired": "Please select Acre or Hectare.",
+    "buyerTypeRequired": "Please select Individual or Business.",
+    "businessNameRequired": "Business / Shop name is required for business buyers.",
+    "businessCategoryRequired": "Please select a business category."
+  },
+  "errors": {
+    "storageUnavailable": "Browser localStorage is unavailable or blocked. Please enable site storage to run this demo.",
+    "storageCorrupted": "Saved browser data appeared corrupted and was safely reset.",
+    "accountNotFound": "No demo account was found for this mobile number.",
+    "wrongPassword": "Incorrect password. Please try again.",
+    "roleMismatch": "This mobile number is registered under the {actualRole} portal, not {selectedRole}. Please switch to the matching role.",
+    "duplicateMobile": "This mobile number is already registered. Please login instead or use another number.",
+    "roleLimitReached": "Maximum demo limit reached: {max} accounts already exist for {role}.",
+    "totalLimitReached": "Maximum total demo limit reached: {max} accounts already exist across all portals.",
+    "unauthorizedDashboard": "Please sign in with a matching {role} account to view that dashboard.",
+    "loggedOut": "You have been logged out safely.",
+    "incompleteRegistration": "Registration details are incomplete. Please complete all steps first."
+  },
+  "produce": {
+    "categories": {
+      "vegetables": "Vegetables",
+      "fruits": "Fruits",
+      "flowers": "Flowers",
+      "grains_cereals": "Grains and Cereals",
+      "pulses_legumes": "Pulses and Legumes",
+      "spices_other": "Spices and Other Produce"
+    },
+    "crops": {
+      "tomato": "Tomato",
+      "onion": "Onion",
+      "potato": "Potato",
+      "carrot": "Carrot",
+      "beans": "Beans",
+      "cabbage": "Cabbage",
+      "brinjal": "Brinjal",
+      "green_chilli": "Green Chilli",
+      "cucumber": "Cucumber",
+      "apple": "Apple",
+      "banana": "Banana",
+      "mango": "Mango",
+      "grapes": "Grapes",
+      "orange": "Orange",
+      "papaya": "Papaya",
+      "watermelon": "Watermelon",
+      "rose": "Rose",
+      "jasmine": "Jasmine",
+      "marigold": "Marigold",
+      "chrysanthemum": "Chrysanthemum",
+      "lotus": "Lotus",
+      "rice": "Rice",
+      "wheat": "Wheat",
+      "maize": "Maize",
+      "ragi": "Ragi",
+      "jowar": "Jowar",
+      "toor_dal": "Toor Dal",
+      "green_gram": "Green Gram",
+      "black_gram": "Black Gram",
+      "chickpeas": "Chickpeas",
+      "turmeric": "Turmeric",
+      "ginger": "Ginger",
+      "garlic": "Garlic",
+      "coriander": "Coriander"
+    },
+    "units": {
+      "kg": "Kilogram (kg)",
+      "quintal": "Quintal",
+      "ton": "Ton"
+    },
+    "grades": {
+      "premium": "Premium",
+      "grade_a": "Grade A",
+      "grade_b": "Grade B",
+      "mixed": "Mixed / Other"
+    }
+  },
+  "sellProduce": {
+    "pageTitle": "Sell Produce – KrishiConnect",
+    "heading": "Sell Your Produce",
+    "subtitle": "Take a photo or upload from gallery for AI identification, or select your crops manually.",
+    "steps": {
+      "step1": "1. Select",
+      "step2": "2. Identify",
+      "step3": "3. Details",
+      "step4": "4. Submit"
+    },
+    "methods": {
+      "cameraTitle": "Take Photo",
+      "cameraDesc": "Open your device camera to capture a fresh photograph of your produce.",
+      "galleryTitle": "Upload from Gallery",
+      "galleryDesc": "Choose a JPEG, PNG, or WEBP photo up to 8 MB from your device.",
+      "manualTitle": "Select Produce Manually",
+      "manualDesc": "Pick one or more crops from six categories without using AI photo recognition."
+    },
+    "previewHeading": "Selected Photograph",
+    "cameraHint": "Make sure the harvested produce is clearly lit and visible before running AI identification.",
+    "identifyingStatus": "Identifying produce with Gemini AI...",
+    "retakeButton": "Retake / Replace",
+    "removePhotoButton": "Remove Photo",
+    "identifyButton": "Continue to Identification",
+    "switchToManualButton": "Select Produce Manually Instead",
+    "manualHeading": "Manual Produce Selection",
+    "manualSubtitle": "Choose a category and select one or more crops to sell separately.",
+    "searchLabel": "Search Crops",
+    "searchPlaceholder": "Type crop name...",
+    "noSearchMatches": "No matching crops found. Try another search or category.",
+    "selectedCropsLabel": "Selected Crops:",
+    "noneSelected": "No crops selected yet.",
+    "manualContinueButton": "Continue with Selected Crops",
+    "backToDashboard": "Back to Dashboard",
+    "errors": {
+      "noImageSelected": "Please capture or choose a photograph first.",
+      "unsupportedFormat": "Unsupported file type. Please choose a JPEG, PNG, or WEBP image.",
+      "emptyImage": "The selected image file is empty. Please choose another photo.",
+      "fileTooLarge": "Image exceeds the 8 MB limit. Please select a smaller photograph.",
+      "cameraUnavailable": "Camera could not be opened on this device. You can upload from gallery or select crops manually.",
+      "selectAtLeastOneManual": "Please select at least one crop to continue."
+    },
+    "aiErrors": {
+      "missingApiKey": "Gemini AI recognition is not configured on the server yet. Please use manual selection.",
+      "invalidApiKey": "Gemini AI authentication failed on the server. Please check server setup or select crops manually.",
+      "invalidModel": "Configured Gemini model is unavailable. Please select crops manually.",
+      "quotaExhausted": "AI recognition quota limit reached temporarily. Please try again later or select crops manually.",
+      "timeout": "AI recognition took too long and timed out. Please retry or select crops manually.",
+      "unsupportedImage": "Gemini could not process this image. Please upload a clearer JPEG, PNG, or WEBP photograph.",
+      "invalidResponse": "AI returned an unclear response. Please retry or select your crops manually.",
+      "backendUnreachable": "Could not reach the backend AI server. Start the backend or select your crops manually.",
+      "providerError": "AI identification failed. Please retry or select your crops manually."
+    }
+  },
+  "identifyProduce": {
+    "pageTitle": "Identify & Confirm Produce – KrishiConnect",
+    "heading": "Confirm Identified Produce",
+    "subtitle": "Review each item separately. Confirm correct crops, fix wrong names, remove unwanted items, or add more crops.",
+    "retryPhotoButton": "Use Another Photo",
+    "statusConfirmed": "Confirmed",
+    "statusPending": "Needs Confirmation",
+    "statusUncertain": "Uncertain Detection",
+    "confirmItemButton": "Confirm",
+    "confirmedReadyTag": "Ready",
+    "correctItemButton": "Correct / Change",
+    "removeItemButton": "Remove",
+    "saveCorrectionButton": "Save Change",
+    "addManualTitle": "Add Another Crop Manually",
+    "addManualDesc": "Add any missed crop or extra produce item to list separately.",
+    "addManualButton": "Add Crop",
+    "addToListButton": "Add to Produce List",
+    "continueButton": "Continue to Produce Details",
+    "noProduceDetected": "No clear harvested produce was detected in the photo. Please try a clearer photo or add crops manually.",
+    "uncertainNotice": "Uncertain items noticed in the photo: {items}.",
+    "emptyTitle": "No produce items selected",
+    "emptyDesc": "Add at least one crop manually or go back to take another photo.",
+    "errors": {
+      "noItems": "Please add at least one produce item before continuing.",
+      "confirmAllItems": "Please confirm or fix every listed produce item before continuing."
+    }
+  },
+  "produceDetails": {
+    "pageTitle": "Produce Details – KrishiConnect",
+    "heading": "Enter Produce Details",
+    "subtitle": "Provide separate quantity, grade, harvest date, and selling preference for each crop.",
+    "editHeading": "Edit Produce Listing",
+    "editSubtitle": "Update quantity, grade, price, or selling preference for this listing.",
+    "categoryLabel": "Category",
+    "cropLabel": "Crop Name",
+    "quantityLabel": "Available Quantity",
+    "quantityPlaceholder": "e.g., 50",
+    "unitLabel": "Quantity Unit",
+    "gradeLabel": "Quality / Grade",
+    "harvestDateLabel": "Harvest Date",
+    "pricePerKgLabel": "Expected Price (₹ per kg)",
+    "pricePerKgPlaceholder": "e.g., 28 (optional)",
+    "priceHint": "Optional. Enter expected price per kg. Final price depends on buyer offers.",
+    "sellingPreferenceLabel": "Selling Preference",
+    "sellingPreferences": {
+      "individual": "Sell Individually",
+      "collective": "Open to Collective Selling"
+    },
+    "descriptionLabel": "Additional Description",
+    "descriptionPlaceholder": "Variety, packaging, or pickup notes (optional)",
+    "attachPhotoLabel": "Attach uploaded produce photograph to this listing",
+    "continueButton": "Review & Submit",
+    "saveChangesButton": "Save Changes",
+    "farmLocationHeading": "Farm Location (For Nearby Buyers within 50 km)",
+    "farmLocationHint": "Enter your confirmed farm location so Nearby Buyers within 50 km can find this produce accurately.",
+    "useRegisteredAddress": "Use My Registered Address",
+    "validation": {
+      "categoryRequired": "Please select a produce category.",
+      "cropRequired": "Please select a crop name.",
+      "quantityRequired": "Available quantity is required.",
+      "quantityInvalid": "Enter a valid quantity greater than 0.",
+      "unitRequired": "Please select a quantity unit.",
+      "gradeRequired": "Please select a produce grade.",
+      "harvestDateFuture": "Harvest date cannot be in the future.",
+      "priceInvalid": "Enter a valid non-negative price per kg.",
+      "sellingPreferenceRequired": "Please choose Sell Individually or Open to Collective Selling."
+    }
+  },
+  "reviewProduce": {
+    "pageTitle": "Review & Submit Produce – KrishiConnect",
+    "heading": "Review & Submit Produce",
+    "subtitle": "Check every crop listing carefully before saving it as an active demo listing.",
+    "submitButton": "Confirm & Publish Listing",
+    "successHeading": "Produce Listing Published!",
+    "successSubtitle": "{count} active produce listing(s) saved for your Small Farmer account.",
+    "localDemoNote": "These active listings are stored locally in this browser for your Small Farmer account.",
+    "goToMyProduceButton": "View My Produce"
+  },
+  "myProduce": {
+    "heading": "My Produce Listings",
+    "subtitle": "Active produce listings saved for your Small Farmer account in this browser.",
+    "sellNewButton": "Sell Produce",
+    "emptyTitle": "No produce listings yet",
+    "emptyDesc": "Click Sell Produce to capture a photo or choose crops manually to publish your first demo listing.",
+    "quantityLabel": "Quantity",
+    "gradeLabel": "Grade",
+    "priceLabel": "Expected Price",
+    "submittedLabel": "Submitted On",
+    "deleteButton": "Delete",
+    "confirmDeletePrompt": "Delete this produce listing permanently from this browser?",
+    "confirmDeleteYes": "Yes, Delete",
+    "confirmDeleteCancel": "Cancel",
+    "deleteSuccess": "Produce listing deleted.",
+    "statuses": {
+      "active": "Active"
+    }
+  },
+  "produceErrors": {
+    "storageQuota": "Browser localStorage quota is full. Please delete older listings and try again.",
+    "imageQuota": "Browser image storage quota is full. Please remove unused listings or use a smaller photo.",
+    "indexedDbFailed": "Could not save or load the produce photograph in browser IndexedDB.",
+    "imageMissingOnSubmit": "The selected photograph could not be verified in browser storage. Please re-select the photo or remove it.",
+    "noItemsToSubmit": "There are no produce items ready to submit.",
+    "listingNotFound": "That produce listing could not be found."
+  },
+  "farmerPortal": {
+    "nav": {
+      "ariaLabel": "Farmer Portal Navigation",
+      "menuPrefix": "Menu",
+      "dashboard": "Dashboard",
+      "myFarms": "My Farms",
+      "sellProduce": "Sell Produce",
+      "combinedSelling": "Combined Selling",
+      "myProduce": "My Produce",
+      "harvest": "Harvest Management",
+      "offers": "Buyer Offers",
+      "orders": "My Orders",
+      "earnings": "Earnings & Profit",
+      "profile": "Profile & Settings"
+    },
+    "dashboard": {
+      "demoNotice": "Farmer Demo Portal: Farms, estimates, harvest logs, and combined listings are stored locally in this browser for your account.",
+      "statsHeading": "Farm & Production Overview",
+      "quickActionsHeading": "Quick Actions",
+      "farmOverviewHeading": "Farm Overview",
+      "recentEstimatesHeading": "Recent Produce Estimates",
+      "upcomingHarvestsHeading": "Upcoming Harvest Dates",
+      "sellingSummaryHeading": "Individual & Combined Selling Summary",
+      "recentUpdatesHeading": "Recently Updated Listings",
+      "buyerModuleHeading": "Buyer Offers & Orders",
+      "buyerModuleEmpty": "No live buyer offers yet. Buyer bidding and order settlement will connect in the upcoming marketplace phase.",
+      "createCombinedAction": "Create Combined Listing",
+      "manageHarvestAction": "Manage Harvest",
+      "noUpcomingHarvests": "No upcoming harvest dates recorded yet."
+    },
+    "stats": {
+      "totalFarms": "Registered Farms",
+      "cultivatedArea": "Total Cultivated Area",
+      "cropsCultivated": "Crops Cultivated",
+      "estimatedProduce": "Estimated Produce",
+      "actualHarvested": "Actual Harvested",
+      "activeIndividual": "Active Individual Listings",
+      "activeCombined": "Active Combined Listings",
+      "upcomingHarvests": "Upcoming Harvests"
+    },
+    "units": {
+      "kg": "Kilogram (kg)",
+      "quintal": "Quintal",
+      "tonne": "Tonne"
+    },
+    "grades": {
+      "premium": "Premium",
+      "export_grade": "Export Grade",
+      "grade_a": "Grade A",
+      "grade_b": "Grade B",
+      "grade_c": "Grade C",
+      "faq": "FAQ (Fair Average Quality)"
+    },
+    "conditions": {
+      "excellent": "Excellent",
+      "good": "Good",
+      "fair": "Fair",
+      "weather_affected": "Weather Affected"
+    },
+    "visibility": {
+      "publish_now": "Publish immediately as expected produce",
+      "private_until_harvest": "Keep private until harvest confirmation"
+    },
+    "harvestStatuses": {
+      "estimated": "Estimated",
+      "published": "Published (Expected)",
+      "not_harvested": "Not Harvested",
+      "partially_harvested": "Partially Harvested",
+      "harvested": "Harvested",
+      "available_for_sale": "Available for Sale",
+      "partially_sold": "Partially Sold",
+      "sold": "Sold",
+      "closed": "Closed"
+    },
+    "listingStatuses": {
+      "active": "Active",
+      "paused": "Paused",
+      "closed": "Closed"
+    },
+    "farms": {
+      "listPageTitle": "My Farms – KrishiConnect",
+      "addPageTitle": "Add Farm – KrishiConnect",
+      "editPageTitle": "Edit Farm – KrishiConnect",
+      "detailsPageTitle": "Farm Details – KrishiConnect",
+      "listHeading": "My Registered Farms",
+      "listSubtitle": "Manage your owned, leased, or managed farms and cultivated crops.",
+      "addHeading": "Register a Farm",
+      "editHeading": "Edit Farm Details",
+      "formSubtitle": "Add farm location, cultivated area, management type, and crops grown.",
+      "addButton": "Add New Farm",
+      "saveButton": "Save Farm",
+      "viewDetailsButton": "View Details",
+      "searchLabel": "Search Farms",
+      "searchPlaceholder": "Search by farm name, village, district, or crop...",
+      "emptyTitle": "No farms registered yet",
+      "emptyDesc": "Register your first farm so you can create pre-harvest produce estimates and combined listings.",
+      "noSearchMatches": "No farms matched your search.",
+      "farmLabel": "Farm",
+      "nameLabel": "Farm Name",
+      "namePlaceholder": "e.g., Green Valley Plot",
+      "codeLabel": "Farm ID / Code",
+      "codePlaceholder": "Auto-generated if blank",
+      "areaLabel": "Farm Area",
+      "areaUnitLabel": "Area Unit",
+      "managementLabel": "Management Type",
+      "managementTypes": {
+        "owned": "Owned",
+        "leased": "Leased",
+        "managed": "Managed"
+      },
+      "seasonLabel": "Cultivation Season",
+      "seasons": {
+        "kharif": "Kharif",
+        "rabi": "Rabi",
+        "zaid": "Zaid",
+        "perennial": "Perennial"
+      },
+      "villageLabel": "Village / Town",
+      "locationLabel": "Location",
+      "sowingDateLabel": "Sowing / Planting Date",
+      "expectedHarvestLabel": "Expected Harvest Date",
+      "cropsLabel": "Crops Cultivated",
+      "photoLabel": "Farm Photograph",
+      "notesLabel": "Additional Notes",
+      "produceCountLabel": "Produce Entries",
+      "farmProduceHeading": "Farm-wise Produce & Estimates",
+      "noProduceYet": "No produce estimates recorded for this farm yet.",
+      "confirmDeletePrompt": "Delete this farm record permanently?",
+      "deleteSuccess": "Farm deleted.",
+      "errors": {
+        "notFound": "The selected farm could not be found.",
+        "hasActiveDependencies": "This farm has active produce estimates or combined listings. Close or remove those records first."
+      },
+      "validation": {
+        "nameRequired": "Farm name is required (at least 2 characters).",
+        "areaRequired": "Farm area is required.",
+        "areaInvalid": "Enter a valid farm area greater than 0.",
+        "areaUnitRequired": "Please select Acre or Hectare.",
+        "managementRequired": "Please select Owned, Leased, or Managed.",
+        "villageRequired": "Village or town is required.",
+        "talukRequired": "Taluk is required.",
+        "districtRequired": "District is required.",
+        "stateRequired": "State is required.",
+        "pinInvalid": "Enter a valid 6-digit PIN code or leave blank.",
+        "cropsRequired": "Select at least one crop cultivated on this farm.",
+        "harvestBeforeSowing": "Expected harvest date cannot be earlier than the sowing date."
+      }
+    },
+    "sell": {
+      "pageTitle": "Farmer Sell Produce – KrishiConnect",
+      "heading": "Sell Produce & Pre-Harvest Estimation",
+      "subtitle": "Select one or more farms, then identify crops with Gemini AI or select crops manually for each farm.",
+      "steps": {
+        "step1": "1. Farms & Crop",
+        "step2": "2. Confirm",
+        "step3": "3. Estimate",
+        "step4": "4. Submit"
+      },
+      "selectFarmsHeading": "1. Select Farm(s)",
+      "selectFarmsDesc": "Each crop entry keeps its source farm association. You can include multiple farms in one session.",
+      "chooseMethodHeading": "2. Identify or Select Crops",
+      "manualFarmHint": "Choose which selected farm you are adding crops for, then pick one or more crops.",
+      "targetFarmLabel": "Target Farm for Added Crops",
+      "sessionEntriesLabel": "Selected Farm & Crop Entries:",
+      "noFarmsTitle": "Register a farm first",
+      "noFarmsDesc": "Add at least one farm in My Farms before creating produce estimates.",
+      "errors": {
+        "selectAtLeastOneFarm": "Please select at least one farm before choosing crops."
+      }
+    },
+    "identify": {
+      "pageTitle": "Confirm Produce & Farms – KrishiConnect",
+      "heading": "Confirm Produce & Farm Assignment",
+      "subtitle": "Confirm each crop, verify its source farm, correct wrong detections, remove unwanted items, or add more crops.",
+      "continueButton": "Continue to Pre-Harvest Estimation"
+    },
+    "estimation": {
+      "pageTitle": "Pre-Harvest Estimation – KrishiConnect",
+      "heading": "Pre-Harvest Production & Grade Estimation",
+      "subtitle": "Enter expected total and grade-wise quantities separately for each farm and crop. Pre-harvest estimates are not physical stock until harvest is recorded.",
+      "editHeading": "Edit Pre-Harvest Estimate",
+      "editSubtitle": "Update expected quantities, grades, harvest date, or visibility while keeping change history.",
+      "preHarvestTag": "Pre-Harvest Estimate",
+      "varietyLabel": "Crop Variety",
+      "varietyPlaceholder": "e.g., Hybrid / Nati (optional)",
+      "estimatedTotalLabel": "Expected Total Quantity",
+      "gradesHeading": "Grade-Wise Quantity Breakdown",
+      "gradeSumLabel": "Grade Sum",
+      "harvestEndDateLabel": "Expected Harvest Range End",
+      "conditionLabel": "Crop Condition",
+      "visibilityLabel": "Produce Visibility",
+      "validation": {
+        "farmRequired": "Please select a valid source farm.",
+        "cropRequired": "Please select a valid crop.",
+        "totalRequired": "Expected total quantity is required.",
+        "totalInvalid": "Enter a valid total quantity greater than 0.",
+        "unitRequired": "Please select a measurement unit.",
+        "gradeNegative": "Grade quantities cannot be negative.",
+        "gradeSumMismatch": "The sum of grade-wise quantities must equal the expected total quantity.",
+        "harvestDateRequired": "Expected harvest date is required.",
+        "harvestRangeInvalid": "Harvest range end date cannot be earlier than the expected harvest date.",
+        "conditionRequired": "Please select the current crop condition.",
+        "priceInvalid": "Enter a valid non-negative expected price per kg.",
+        "visibilityRequired": "Please select a visibility option."
+      }
+    },
+    "review": {
+      "pageTitle": "Review & Submit Estimates – KrishiConnect",
+      "heading": "Review Pre-Harvest Estimates",
+      "subtitle": "Verify each farm's crop estimate, grade-wise split, harvest date, and visibility before saving.",
+      "submitButton": "Confirm & Save Estimates",
+      "successHeading": "Produce Estimates Saved!",
+      "successSubtitle": "{count} pre-harvest produce estimate(s) saved for your Farmer account."
+    },
+    "combined": {
+      "pageTitle": "Combined Selling – KrishiConnect",
+      "heading": "Combined Selling Across Your Farms",
+      "subtitle": "Combine the same crop from two or more of your own farms into one bulk offering while preserving each farm's contribution and grade breakdown.",
+      "selectCropLabel": "1. Select Crop to Combine",
+      "displayUnitLabel": "Combined Total Unit",
+      "selectContributionsHeading": "2. Select Farm Contributions (Minimum 2 Farms)",
+      "selectContributionsDesc": "Only unallocated quantities from your own farms are eligible. Committed quantities cannot be committed twice.",
+      "summaryHeading": "3. Combined Offering Summary",
+      "submitButton": "Create Combined Listing",
+      "existingHeading": "Your Active & Saved Combined Listings",
+      "farmsCountSuffix": "farms",
+      "noEligibleCrops": "No eligible crops available",
+      "noEligibleTitle": "No eligible multi-farm crop estimates yet",
+      "noEligibleDesc": "Create produce estimates for the same crop across at least two of your farms to combine them.",
+      "confirmedStockTag": "Confirmed Harvest Stock",
+      "availableToAllocate": "Unallocated Available",
+      "alreadyCommitted": "Already Committed",
+      "contributionQtyLabel": "Contribution Quantity",
+      "summaryEmpty": "Select contributions from at least two of your farms above to preview the combined offering.",
+      "selectedFarmsCountLabel": "Contributing Farms",
+      "combinedTotalLabel": "Combined Quantity",
+      "gradeTotalsLabel": "Combined Grade Totals",
+      "contributionsLabel": "Farm-Wise Contributions",
+      "noCombinedListings": "No combined listings created yet.",
+      "createSuccess": "Combined listing created across your selected farms.",
+      "validation": {
+        "minTwoContributions": "Select contributions from at least two farms.",
+        "minTwoFarms": "Combined selling requires produce from at least two distinct farms belonging to your account.",
+        "duplicateContribution": "The same farm estimate cannot be added twice.",
+        "closedEstimate": "Closed listings cannot be added to a combined offering.",
+        "cropMismatch": "Different crops cannot be merged into one combined crop quantity.",
+        "exceedsAvailable": "Selected contribution exceeds the unallocated quantity remaining for that farm estimate."
+      }
+    },
+    "myProduce": {
+      "pageTitle": "My Produce – KrishiConnect",
+      "heading": "My Produce & Listings",
+      "subtitle": "Filter and manage your individual farm estimates, actual harvest stocks, and combined multi-farm listings.",
+      "filterType": "Listing Type",
+      "filterFarm": "Farm",
+      "filterCrop": "Crop",
+      "filterGrade": "Grade",
+      "filterHarvest": "Harvest Status",
+      "filterVisibility": "Visibility",
+      "filterStatus": "Listing Status",
+      "resetFilters": "Reset Filters",
+      "allOption": "All",
+      "individualType": "Individual Listing",
+      "combinedType": "Combined Listing",
+      "emptyTitle": "No produce records yet",
+      "emptyDesc": "Add your first farm and record pre-harvest produce estimates in Sell Produce.",
+      "noFilterMatches": "No produce records match the selected filters.",
+      "editEstimateButton": "Edit Estimate",
+      "updateHarvestButton": "Update Harvest",
+      "pauseButton": "Pause",
+      "reactivateButton": "Reactivate",
+      "closeButton": "Close",
+      "statusUpdated": "Listing status updated.",
+      "historyHeading": "Change & Harvest History",
+      "closeModal": "Close"
+    },
+    "harvest": {
+      "pageTitle": "Harvest Management – KrishiConnect",
+      "heading": "Harvest Management",
+      "subtitle": "Record actual harvested quantities and grade-wise output while preserving your original pre-harvest estimates.",
+      "emptyTitle": "No crop estimates to track yet",
+      "emptyDesc": "Create a pre-harvest estimate in Sell Produce first to track actual harvests.",
+      "selectEstimateLabel": "Select Crop Estimate",
+      "comparisonHeading": "Estimated vs. Actual Production",
+      "actualTotalLabel": "Actual Harvested",
+      "varianceLabel": "Difference vs. Estimate",
+      "confirmedAvailableLabel": "Confirmed Available Stock",
+      "notYetHarvested": "Not harvested yet",
+      "updateModeLabel": "Harvest Entry Mode",
+      "modeSet": "Set Total Actual Harvest",
+      "modeAdd": "Add Partial Harvest Batch",
+      "statusLabel": "Harvest Status",
+      "actualQtyInputLabel": "Harvested Quantity",
+      "actualGradesLabel": "Actual Grade-Wise Quantities",
+      "saveButton": "Save Harvest Update",
+      "saveSuccess": "Actual harvest update saved and original estimate preserved.",
+      "logsHeading": "Harvest Update History",
+      "noLogs": "No harvest updates recorded yet.",
+      "validation": {
+        "actualInvalid": "Enter a valid non-negative harvested quantity.",
+        "dateRequired": "Actual harvest date is required."
+      }
+    },
+    "offers": {
+      "pageTitle": "Buyer Offers & Bids – KrishiConnect",
+      "heading": "Buyer Offers & Bids",
+      "subtitle": "Incoming buyer offers, requested quantities, negotiation, and expiry tracking for your individual and combined listings will appear here once Buyer marketplace integration is connected.",
+      "emptyTitle": "No buyer offers received yet",
+      "emptyDesc": "Publish produce estimates or confirmed harvests in Sell Produce so they are ready when Buyer bidding connects."
+    },
+    "orders": {
+      "pageTitle": "My Orders – KrishiConnect",
+      "heading": "My Orders",
+      "subtitle": "Confirmed buyer orders, farm-wise allocation, and fulfilment updates will appear here. Confirmed orders will never exceed confirmed harvested stock.",
+      "emptyTitle": "No confirmed orders yet",
+      "emptyDesc": "Keep your harvest stock up to date in Harvest Management while Buyer order integration is prepared for the next phase."
+    },
+    "earnings": {
+      "pageTitle": "Earnings & Profit – KrishiConnect",
+      "heading": "Earnings & Profit",
+      "subtitle": "Farm-wise sales, individual vs. combined selling revenue, payment settlement status, and actual profit calculations will appear once sales transactions are recorded.",
+      "emptyTitle": "No sales or payment records yet",
+      "emptyDesc": "Actual profit is calculated only from verified sales and expense records."
+    },
+    "profile": {
+      "pageTitle": "Profile & Settings – KrishiConnect",
+      "heading": "Farmer Profile & Preferences",
+      "subtitle": "View your registered account details, farm count summary, and notification preferences.",
+      "prefsHeading": "Demo Notification Preferences",
+      "harvestReminders": "Harvest date reminders",
+      "offerAlerts": "Buyer offer alerts (for upcoming marketplace phase)",
+      "savePrefsButton": "Save Preferences",
+      "prefsSaved": "Notification preferences saved in this browser."
+    },
+    "errors": {
+      "storageQuota": "Browser localStorage quota is full. Please remove old records and try again.",
+      "estimateNotFound": "The selected produce estimate could not be found.",
+      "combinedNotFound": "The selected combined listing could not be found.",
+      "belowCommittedQuantity": "Estimated quantity cannot be reduced below what is already committed to active combined listings.",
+      "hasCombinedCommitment": "This estimate is part of an active combined listing. Remove or close the combined listing first."
+    }
+  },
+  "sellerOffers": {
+    "heading": "Buyer Offers & Orders",
+    "subtitle": "Respond to incoming Buyer purchase requests, send counteroffers, and manage confirmed orders.",
+    "emptyTitle": "No buyer requests or orders yet",
+    "emptyDesc": "When a Buyer submits a purchase request for your produce, you can accept, counteroffer, or manage delivery here.",
+    "buyerLabel": "Buyer",
+    "acceptButton": "Accept Request",
+    "counterofferButton": "Send Counteroffer",
+    "markCompletedButton": "Mark Completed",
+    "buyerCounterNotice": "Buyer countered with {qty} {unit} at {price}. Respond below.",
+    "waitingBuyerNotice": "Counteroffer sent ({qty} {unit} at {price}). Waiting for buyer response.",
+    "acceptedSuccess": "Purchase request accepted and produce quantity reserved.",
+    "rejectedSuccess": "Purchase request rejected.",
+    "counterSentSuccess": "Counteroffer sent to buyer.",
+    "confirmedSuccess": "Order confirmed.",
+    "completedSuccess": "Order marked as completed.",
+    "cancelledSuccess": "Order cancelled and reserved stock released.",
+    "reservedLabel": "Stock Reserved",
+    "yes": "Yes",
+    "no": "No",
+    "hasActiveBuyerCommitment": "This listing has an active accepted or confirmed buyer order. Complete or cancel the order first."
+  },
+  "buyerPortal": {
+    "nav": {
+      "ariaLabel": "Buyer Portal Navigation",
+      "home": "Home",
+      "browse": "Browse",
+      "orders": "My Orders",
+      "profile": "Profile",
+      "notifications": "Notifications"
+    },
+    "common": {
+      "availableLabel": "Available",
+      "farmerLabel": "Farmer",
+      "kmAway": "km away",
+      "localFarmer": "Local Farmer",
+      "negotiablePrice": "Negotiable / Contact Farmer",
+      "newBadge": "New",
+      "viewAll": "View All",
+      "viewDetails": "View Details"
+    },
+    "dashboard": {
+      "profileShortcut": "Edit Profile",
+      "availableCount": "{count} available listing(s)",
+      "exploreButton": "Explore",
+      "recentOrdersHeading": "Recent Purchase Requests & Orders",
+      "noOrdersYet": "You have not placed any purchase requests yet. Browse Nearby Produce or Bulk Produce to get started.",
+      "recentProduceHeading": "Recently Added Produce",
+      "noProduceYetTitle": "No eligible produce listings available yet",
+      "noProduceYetDesc": "Fresh produce from Small Farmers within 50 km and Farmers across Karnataka will appear here as soon as listings are published."
+    },
+    "nearby": {
+      "title": "Nearby Produce",
+      "pageTitle": "Nearby Produce – KrishiConnect",
+      "heading": "Nearby Produce (Within 50 km)",
+      "subtitle": "Fresh produce directly from Small Farmers within 50 km of your registered address.",
+      "dashboardDesc": "Fresh produce available from Small Farmers within 50 km of your location.",
+      "buyerLocationIncomplete": "Your registered address is incomplete. Update your Village, Taluk, District, or PIN code so we can check produce within 50 km.",
+      "locationNeededTitle": "Complete your location to see Nearby Produce",
+      "locationNeededDesc": "We only show Small Farmer produce verified within 50 km of your location.",
+      "updateLocationButton": "Update My Location",
+      "tryBulkButton": "Browse Bulk Produce",
+      "emptyTitle": "No Nearby Produce within 50 km right now",
+      "emptyDesc": "No active Small Farmer listings with confirmed farm locations matched within 50 km of your address. Try Bulk Produce across Karnataka."
+    },
+    "bulk": {
+      "title": "Bulk Produce",
+      "pageTitle": "Bulk Produce – KrishiConnect",
+      "heading": "Bulk Produce Across Karnataka",
+      "subtitle": "Explore larger quantities from Farmers across Karnataka, including individual farm lots and same-farmer combined offerings.",
+      "dashboardDesc": "Explore larger quantities of produce available from Farmers across Karnataka.",
+      "cropSummaryToggle": "View crop-wise available totals",
+      "emptyTitle": "No Bulk Produce listings available yet",
+      "emptyDesc": "Published Farmer estimates and confirmed harvests across Karnataka will appear here."
+    },
+    "browse": {
+      "resultsCount": "Showing {count} listing(s)",
+      "individualBadge": "Individual",
+      "collectiveBadge": "Collective",
+      "expectedSupplyBadge": "Expected Pre-Harvest Supply",
+      "confirmedStockBadge": "Confirmed Stock",
+      "expectedDatePrefix": "Expected",
+      "harvestedOnPrefix": "Harvested"
+    },
+    "filters": {
+      "searchPlaceholder": "Search crop (English, ಕನ್ನಡ, हिन्दी)...",
+      "filterButton": "Filter",
+      "minQuantityLabel": "Minimum Quantity Required",
+      "dateTypeLabel": "Date Type",
+      "dateActual": "Actual Harvest Date",
+      "dateExpected": "Expected Harvest Date",
+      "availableByLabel": "Available On or Before",
+      "priceTypeLabel": "Pricing Type",
+      "priceFixed": "Fixed Expected Price",
+      "priceNegotiable": "Negotiable / Price Not Set",
+      "priceRangeLabel": "Price Range (₹ per kg)",
+      "minPricePlaceholder": "Min ₹",
+      "maxPricePlaceholder": "Max ₹",
+      "sortLabel": "Sort By",
+      "sortOptions": {
+        "latest": "Latest Listings First",
+        "qtyDesc": "Highest Quantity",
+        "qtyAsc": "Lowest Quantity",
+        "priceAsc": "Lowest Price",
+        "priceDesc": "Highest Price",
+        "nearest": "Nearest Location",
+        "harvestAsc": "Earliest Harvest / Availability Date"
+      },
+      "applyButton": "Apply Filters",
+      "clearButton": "Clear Filters",
+      "noResultsTitle": "No listings match your filters",
+      "noResultsDesc": "Try clearing a filter or changing your search keyword."
+    },
+    "details": {
+      "pageTitle": "Produce Details – KrishiConnect",
+      "listingQtyLabel": "Original Listing Quantity",
+      "fulfilmentInfoLabel": "Pickup & Delivery",
+      "fulfilmentInfoValue": "Pickup from farm or mutual delivery arrangement with farmer",
+      "requestToBuyButton": "Request to Buy"
+    },
+    "request": {
+      "formHeading": "Request to Buy",
+      "formSubtitle": "Send a purchase request to the farmer. Expected price is optional — the farmer can send a counteroffer.",
+      "quantityLabel": "Required Quantity",
+      "expectedPriceLabel": "Expected Price (Optional, ₹ per unit)",
+      "expectedPricePlaceholder": "Leave blank to negotiate",
+      "fulfilmentLabel": "Pickup or Delivery Preference",
+      "fulfilmentOptions": {
+        "pickup": "Farm Pickup",
+        "delivery": "Request Delivery"
+      },
+      "messageLabel": "Short Message to Farmer (Optional)",
+      "reviewButton": "Review Purchase Request",
+      "reviewHeading": "Review Your Purchase Request",
+      "confirmSubmitButton": "Confirm & Send Request",
+      "successHeading": "Purchase Request Sent!",
+      "successDesc": "Your request has been saved and the farmer has been notified. Stock is reserved once the farmer accepts.",
+      "validation": {
+        "quantityRequired": "Please enter the quantity you need.",
+        "quantityInvalid": "Enter a valid quantity greater than 0.",
+        "exceedsAvailable": "Requested quantity exceeds currently eligible available stock.",
+        "priceInvalid": "Enter a valid price of 0 or more.",
+        "fulfilmentRequired": "Please select Pickup or Delivery."
+      }
+    },
+    "orderStatuses": {
+      "submitted": "Pending Farmer Response",
+      "counteroffer": "Counteroffer Received",
+      "accepted": "Accepted (Stock Reserved)",
+      "confirmed": "Order Confirmed",
+      "completed": "Completed",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled"
+    },
+    "orders": {
+      "pageTitle": "My Orders & Requests – KrishiConnect",
+      "heading": "My Purchase Requests & Orders",
+      "subtitle": "Track responses from Small Farmers and Farmers, negotiate counteroffers, and confirm orders.",
+      "emptyTitle": "No purchase requests or orders yet",
+      "emptyDesc": "Browse Nearby Produce or Bulk Produce to send your first purchase request.",
+      "filters": {
+        "pending": "Pending",
+        "negotiation": "Counteroffer",
+        "cancelledRejected": "Cancelled / Rejected"
+      },
+      "requestedQtyLabel": "Requested Quantity",
+      "agreedQtyLabel": "Agreed Quantity",
+      "agreedPriceLabel": "Agreed Price",
+      "requestedTag": "Offered",
+      "requestDateLabel": "Request Date",
+      "counterofferNotice": "Farmer offered {qty} {unit} at {price}. Review and respond below.",
+      "viewHistory": "View Timeline",
+      "hideHistory": "Hide Timeline",
+      "acceptCounterButton": "Accept Counteroffer",
+      "sendAnotherOffer": "Send Another Offer",
+      "rejectButton": "Reject",
+      "confirmOrderButton": "Confirm Order",
+      "cancelOrderButton": "Cancel Order",
+      "offerUpdated": "Offer updated.",
+      "offerRejectedMsg": "Offer rejected.",
+      "orderConfirmedMsg": "Order confirmed.",
+      "orderCancelledMsg": "Order cancelled and stock released.",
+      "historyActions": {
+        "submitted": "Request Submitted",
+        "accepted": "Accepted",
+        "rejected": "Rejected",
+        "counteroffer": "Counteroffer",
+        "confirmed": "Order Confirmed",
+        "completed": "Order Completed",
+        "cancelled": "Cancelled"
+      }
+    },
+    "notifications": {
+      "pageTitle": "Notifications – KrishiConnect",
+      "heading": "Notifications",
+      "subtitle": "Updates on nearby & bulk produce, farmer responses, counteroffers, and order confirmations.",
+      "markAllReadButton": "Mark All as Read",
+      "markReadButton": "Mark as Read",
+      "openButton": "Open",
+      "unreadLabel": "Unread",
+      "readLabel": "Read",
+      "emptyTitle": "No notifications yet",
+      "emptyDesc": "Real updates about nearby harvests, counteroffers, and your orders will appear here.",
+      "types": {
+        "newNearbyTitle": "New Nearby Produce: {crop}",
+        "newNearbyBody": "{crop} is now available in {district} ({distance} km away).",
+        "newBulkTitle": "New Bulk Produce: {crop}",
+        "newBulkBody": "New bulk listing for {crop} in {district}.",
+        "newPurchaseRequestTitle": "New Purchase Request: {crop}",
+        "newPurchaseRequestBody": "{buyerName} requested {quantity} {unit} of {crop}.",
+        "acceptedTitle": "Request Accepted: {crop}",
+        "acceptedBody": "{sellerName} accepted your request for {quantity} {unit} of {crop}.",
+        "rejectedTitle": "Request Declined: {crop}",
+        "rejectedBody": "{sellerName} declined your request for {crop}.",
+        "counterofferTitle": "Counteroffer Received: {crop}",
+        "counterofferBody": "{sellerName} sent a counteroffer of {quantity} {unit} of {crop}.",
+        "buyerAcceptedTitle": "Buyer Confirmed Order: {crop}",
+        "buyerAcceptedBody": "{buyerName} accepted your counteroffer for {quantity} {unit} of {crop}.",
+        "confirmedTitle": "Order Confirmed: {crop}",
+        "confirmedBody": "Your order for {quantity} {unit} of {crop} is confirmed.",
+        "completedTitle": "Order Completed: {crop}",
+        "completedBody": "Your order for {quantity} {unit} of {crop} has been marked completed.",
+        "cancelledTitle": "Order Cancelled: {crop}",
+        "cancelledBody": "The order or request for {crop} has been cancelled."
+      }
+    },
+    "profile": {
+      "pageTitle": "Buyer Profile – KrishiConnect",
+      "heading": "My Buyer Profile & Location",
+      "subtitle": "Keep your address up to date so Nearby Produce can verify listings within 50 km.",
+      "saveSuccess": "Buyer profile and location updated."
+    },
+    "errors": {
+      "listingUnavailable": "This listing is no longer available or does not have enough remaining stock.",
+      "requestNotFound": "Purchase request could not be found.",
+      "invalidStateTransition": "This action cannot be performed in the current order status.",
+      "insufficientStock": "Not enough eligible stock remains to accept or confirm this quantity."
+    }
+  }
+}

@@ -1,0 +1,1089 @@
+{
+  "common": {
+    "appName": "KrishiConnect",
+    "back": "पीछे",
+    "continue": "आगे बढ़ें",
+    "edit": "बदलें",
+    "remove": "हटाएँ",
+    "logout": "लॉग आउट",
+    "required": "आवश्यक",
+    "optional": "वैकल्पिक",
+    "show": "दिखाएँ",
+    "hide": "छिपाएँ",
+    "changeRole": "भूमिका बदलें",
+    "languageLabel": "भाषा",
+    "demoNotice": "डेमो मोड: खाते इस ब्राउज़र के localStorage में स्थानीय रूप से सहेजे जाते हैं।",
+    "skipToContent": "मुख्य सामग्री पर जाएँ"
+  },
+  "languages": {
+    "en": "English",
+    "kn": "ಕನ್ನಡ",
+    "hi": "हिन्दी",
+    "enSub": "अंग्रेज़ी",
+    "knSub": "कन्नड़",
+    "hiSub": "हिन्दी"
+  },
+  "welcome": {
+    "pageTitle": "KrishiConnect में आपका स्वागत है",
+    "badge": "स्मार्ट कृषि बाज़ार",
+    "heading": "KrishiConnect में आपका स्वागत है",
+    "subtitle": "छोटे किसानों, किसानों और खरीदारों को सीधे जोड़ने वाला सरल बहुभाषी मंच।",
+    "selectLanguageHeading": "अपनी पसंदीदा भाषा चुनें",
+    "selectedLanguagePrefix": "चुनी गई भाषा:",
+    "continueButton": "भूमिका चयन पर जाएँ"
+  },
+  "roles": {
+    "pageTitle": "अपनी भूमिका चुनें – KrishiConnect",
+    "heading": "आप किस रूप में जुड़ रहे हैं?",
+    "subtitle": "अपने काम के अनुसार सही पोर्टल चुनें। एक खाते के लिए केवल एक भूमिका चुनी जा सकती है।",
+    "smallFarmer": {
+      "title": "छोटा किसान",
+      "description": "छोटी जोत में खेती करें, सामूहिक बिक्री समूहों से जुड़ें और फसल का उचित दाम पाएँ।",
+      "hint": "छोटा किसान चुनें"
+    },
+    "farmer": {
+      "title": "किसान",
+      "description": "अपनी उपज सीधे सूचीबद्ध करें, खरीदारों की बोलियों की तुलना करें और थोक बिक्री प्रबंधित करें।",
+      "hint": "किसान चुनें"
+    },
+    "buyer": {
+      "title": "खरीदार",
+      "description": "व्यक्तिगत या व्यावसायिक ज़रूरतों के लिए सीधे किसानों से ताज़ा कृषि उपज खरीदें।",
+      "hint": "खरीदार चुनें"
+    },
+    "continueButton": "आगे बढ़ें"
+  },
+  "account": {
+    "pageTitle": "लॉगिन या नया खाता – KrishiConnect",
+    "heading": "लॉगिन करें या नया डेमो खाता बनाएँ",
+    "subtitle": "अपने पोर्टल में प्रवेश करने के लिए पंजीकृत मोबाइल नंबर और पासवर्ड दर्ज करें, या नया खाता बनाएँ।",
+    "selectedRoleLabel": "चुना गया पोर्टल:",
+    "loginTitle": "मौजूदा खाते में लॉगिन करें",
+    "loginDescription": "इस पोर्टल के लिए पंजीकृत मोबाइल नंबर और पासवर्ड दर्ज करें।",
+    "mobileLabel": "पंजीकृत मोबाइल नंबर",
+    "mobilePlaceholder": "10 अंकों का मोबाइल नंबर दर्ज करें",
+    "passwordLabel": "पासवर्ड",
+    "passwordPlaceholder": "अपना पासवर्ड दर्ज करें",
+    "loginButton": "डैशबोर्ड पर लॉगिन करें",
+    "createTitle": "KrishiConnect पर नए हैं?",
+    "createDescription": "चुने गए पोर्टल के लिए तीन आसान चरणों में नया डेमो खाता बनाएँ।",
+    "createButton": "नया खाता बनाएँ",
+    "demoOtpNote": "डेमो सूचना: पासवर्ड सत्यापन ब्राउज़र में स्थानीय रूप से होता है। कोई वास्तविक SMS या OTP नहीं भेजा जाता।",
+    "accountCountInfo": "इस पोर्टल में डेमो खाते: {roleCount} / {roleMax} (कुल: {totalCount} / {totalMax})।"
+  },
+  "registration": {
+    "pageTitle": "पंजीकरण – KrishiConnect",
+    "heading": "अपना खाता बनाएँ",
+    "stepCounter": "चरण {current} / {total}",
+    "steps": {
+      "step1Short": "व्यक्तिगत",
+      "step2Short": "पता",
+      "step3Short": "भूमिका विवरण"
+    },
+    "step1": {
+      "heading": "खाता और व्यक्तिगत जानकारी",
+      "subtitle": "अपना संपर्क विवरण दर्ज करें और एक पासवर्ड चुनें।",
+      "fullNameLabel": "पूरा नाम",
+      "fullNamePlaceholder": "अपना पूरा नाम दर्ज करें",
+      "mobileLabel": "मोबाइल नंबर",
+      "mobilePlaceholder": "10 अंकों का मोबाइल नंबर",
+      "mobileHint": "लॉगिन के लिए उपयोग होगा। एक मोबाइल नंबर केवल एक बार पंजीकृत हो सकता है।",
+      "emailLabel": "ईमेल पता",
+      "emailPlaceholder": "name@example.com (वैकल्पिक)",
+      "passwordLabel": "पासवर्ड",
+      "passwordPlaceholder": "कम से कम 6 अक्षर",
+      "confirmPasswordLabel": "पासवर्ड की पुष्टि करें",
+      "confirmPasswordPlaceholder": "पासवर्ड दोबारा दर्ज करें"
+    },
+    "step2": {
+      "heading": "पूरा पता",
+      "subtitle": "अपना घर, खेत या व्यापार का पूरा पता दर्ज करें।",
+      "doorNumberLabel": "मकान / दरवाज़ा नंबर",
+      "doorNumberPlaceholder": "जैसे: #12, दूसरी गली",
+      "streetLabel": "गली / क्षेत्र",
+      "streetPlaceholder": "गली या मोहल्ले का नाम",
+      "villageCityLabel": "गाँव / कस्बा / शहर",
+      "villageCityPlaceholder": "गाँव, कस्बा या शहर का नाम",
+      "talukLabel": "तालुका / तहसील",
+      "talukPlaceholder": "तालुका का नाम दर्ज करें",
+      "districtLabel": "ज़िला",
+      "districtPlaceholder": "ज़िले का नाम दर्ज करें",
+      "stateLabel": "राज्य",
+      "statePlaceholder": "राज्य का नाम दर्ज करें",
+      "pinCodeLabel": "पिन कोड",
+      "pinCodePlaceholder": "6 अंकों का पिन कोड",
+      "landmarkLabel": "नज़दीकी पहचान चिह्न",
+      "landmarkPlaceholder": "स्कूल, मंदिर, बस स्टॉप (वैकल्पिक)"
+    },
+    "step3": {
+      "headingFarmer": "खेती का विवरण",
+      "subtitleFarmer": "अपनी कुल कृषि भूमि का क्षेत्रफल दर्ज करें।",
+      "headingBuyer": "खरीदार का विवरण",
+      "subtitleBuyer": "बताएँ कि आप व्यक्तिगत रूप से खरीद रहे हैं या व्यापार के लिए।",
+      "landAreaLabel": "कृषि भूमि का क्षेत्रफल",
+      "landAreaPlaceholder": "जैसे: 2.5",
+      "landUnitLabel": "भूमि की इकाई",
+      "units": {
+        "acre": "एकड़",
+        "hectare": "हेक्टेयर"
+      },
+      "buyerTypeLabel": "खरीदार का प्रकार",
+      "buyerTypes": {
+        "individual": "व्यक्तिगत",
+        "business": "व्यापार"
+      },
+      "businessNameLabel": "व्यापार / दुकान का नाम",
+      "businessNamePlaceholder": "दुकान या संस्था का नाम दर्ज करें",
+      "businessCategoryLabel": "व्यापार की श्रेणी",
+      "businessCategoryPlaceholder": "व्यापार की श्रेणी चुनें",
+      "categories": {
+        "retailer": "खुदरा विक्रेता",
+        "hotel": "होटल",
+        "restaurant": "रेस्तरां",
+        "supermarket": "सुपरमार्केट",
+        "wholesaler": "थोक व्यापारी",
+        "other": "अन्य"
+      }
+    },
+    "reviewButton": "विवरण जांचें"
+  },
+  "review": {
+    "pageTitle": "समीक्षा और पुष्टि – KrishiConnect",
+    "heading": "अपने पंजीकरण विवरण की जांच करें",
+    "subtitle": "डेमो खाता बनाने से पहले कृपया अपनी सभी जानकारी ध्यान से जांच लें।",
+    "sectionPersonal": "खाता और व्यक्तिगत जानकारी",
+    "sectionAddress": "पूरा पता",
+    "sectionRole": "भूमिका से संबंधित विवरण",
+    "roleLabel": "पोर्टल भूमिका",
+    "passwordStatus": "पासवर्ड सेट है (गोपनीयता के लिए छिपा हुआ)",
+    "notProvided": "प्रदान नहीं किया गया",
+    "confirmButton": "पुष्टि करें और खाता बनाएँ"
+  },
+  "success": {
+    "pageTitle": "पंजीकरण सफल – KrishiConnect",
+    "heading": "पंजीकरण सफल रहा!",
+    "subtitle": "आपका डेमो खाता इस ब्राउज़र में स्थानीय रूप से सहेज लिया गया है।",
+    "nameLabel": "पंजीकृत नाम:",
+    "roleLabel": "पोर्टल भूमिका:",
+    "mobileLabel": "मोबाइल नंबर:",
+    "continueButton": "डैशबोर्ड पर जाएँ"
+  },
+  "dashboard": {
+    "smallFarmer": {
+      "pageTitle": "छोटा किसान डैशबोर्ड – KrishiConnect",
+      "welcomeTitle": "स्वागत है, {name}",
+      "welcomeSubtitle": "अपनी छोटी जोत की उपज प्रबंधित करें, किसान समूहों से जुड़ें और फसल का सही मूल्य पाएँ।",
+      "cards": {
+        "sellProduce": {
+          "title": "उपज बेचें",
+          "desc": "जेमिनी AI पहचान के लिए फसल की फ़ोटो लें या अपलोड करें, अथवा स्वयं फसल चुनें।",
+          "cta": "उपज बेचें"
+        },
+        "myProduce": {
+          "title": "मेरी उपज",
+          "desc": "इस ब्राउज़र में सहेजी गई अपनी सक्रिय उपज सूचियाँ देखें, बदलें या हटाएँ।",
+          "cta": "मेरी उपज देखें"
+        },
+        "collective": {
+          "title": "सामूहिक बिक्री समूह",
+          "desc": "बेहतर खरीदार बोलियाँ पाने के लिए नज़दीकी छोटे किसानों के साथ मिलकर उपज बेचें।",
+          "tag": "आगामी सुविधा"
+        },
+        "bids": {
+          "title": "प्रस्ताव और बोलियाँ",
+          "desc": "खरीदारों के आने वाले खरीद अनुरोध देखें, जवाबी प्रस्ताव भेजें और ऑर्डर प्रबंधित करें।",
+          "cta": "खरीदार प्रस्ताव देखें"
+        }
+      }
+    },
+    "farmer": {
+      "pageTitle": "किसान डैशबोर्ड – KrishiConnect",
+      "welcomeTitle": "स्वागत है, {name}",
+      "welcomeSubtitle": "थोक फसल सूचीबद्ध करें, खरीदारों के प्रस्तावों की तुलना करें और लाभदायक बिक्री की योजना बनाएँ।",
+      "cards": {
+        "bulk": {
+          "title": "थोक फसल सूचियाँ",
+          "desc": "थोक और खुदरा खरीदारों के लिए अपनी उपज के लॉट सीधे प्रकाशित करें।",
+          "tag": "आगामी सुविधा"
+        },
+        "bids": {
+          "title": "खरीदार बोलियाँ और प्रस्ताव",
+          "desc": "आने वाले मूल्य प्रस्तावों की तुलना करें और सबसे लाभदायक बोली चुनें।",
+          "tag": "आगामी सुविधा"
+        },
+        "insights": {
+          "title": "लाभ और मांग जानकारी",
+          "desc": "आस-पास के ज़िलों और मंडियों में मौसमी मांग के रुझान देखें।",
+          "tag": "आगामी सुविधा"
+        }
+      }
+    },
+    "buyer": {
+      "pageTitle": "खरीदार डैशबोर्ड – KrishiConnect",
+      "welcomeTitle": "स्वागत है, {name}",
+      "welcomeSubtitle": "छोटे किसानों और किसानों से सीधे ताज़ा कृषि उपज खोजें और खरीदें।",
+      "cards": {
+        "browse": {
+          "title": "ताज़ा उपज खोजें",
+          "desc": "स्थान, मात्रा और कटाई की स्थिति के अनुसार ताज़ा कृषि उपज देखें।",
+          "tag": "आगामी सुविधा"
+        },
+        "orders": {
+          "title": "खरीद बोलियाँ भेजें",
+          "desc": "किसानों और किसान समूहों को सीधे पारदर्शी मूल्य प्रस्ताव भेजें।",
+          "tag": "आगामी सुविधा"
+        },
+        "suppliers": {
+          "title": "विश्वसनीय किसान नेटवर्क",
+          "desc": "अपने पसंदीदा किसान समूहों और नियमित आपूर्ति अनुसूची को देखें।",
+          "tag": "आगामी सुविधा"
+        }
+      }
+    },
+    "actionsHeading": "पोर्टल अवलोकन",
+    "profileHeading": "आपके खाते का सारांश",
+    "locationLabel": "स्थान",
+    "landLabel": "कृषि भूमि",
+    "buyerTypeLabel": "खरीदार प्रकार",
+    "businessLabel": "व्यापार",
+    "mobileLabel": "मोबाइल",
+    "demoBanner": "डेमो डैशबोर्ड: प्रमाणीकरण ब्राउज़र के localStorage से चल रहा है। बाज़ार मॉड्यूल अगले चरण में जोड़े जाएँगे।"
+  },
+  "validation": {
+    "fixErrors": "आगे बढ़ने से पहले कृपया चिह्नित त्रुटियों को ठीक करें।",
+    "roleRequired": "आगे बढ़ने के लिए कृपया एक मान्य पोर्टल भूमिका चुनें।",
+    "invalidRole": "चुनी गई भूमिका मान्य नहीं है। कृपया छोटा किसान, किसान या खरीदार चुनें।",
+    "fullNameRequired": "पूरा नाम आवश्यक है (कम से कम 2 अक्षर)।",
+    "mobileRequired": "मोबाइल नंबर आवश्यक है।",
+    "mobileInvalid": "6, 7, 8 या 9 से शुरू होने वाला 10 अंकों का मान्य मोबाइल नंबर दर्ज करें।",
+    "emailInvalid": "मान्य ईमेल पता दर्ज करें या इस फ़ील्ड को खाली छोड़ दें।",
+    "passwordRequired": "पासवर्ड आवश्यक है।",
+    "passwordMinLength": "पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।",
+    "confirmPasswordRequired": "पुष्टि के लिए कृपया पासवर्ड दोबारा दर्ज करें।",
+    "passwordMismatch": "दोनों पासवर्ड मेल नहीं खाते।",
+    "doorNumberRequired": "मकान / दरवाज़ा नंबर आवश्यक है।",
+    "streetRequired": "गली / क्षेत्र आवश्यक है।",
+    "villageCityRequired": "गाँव / कस्बा / शहर आवश्यक है।",
+    "talukRequired": "तालुका / तहसील आवश्यक है।",
+    "districtRequired": "ज़िला आवश्यक है।",
+    "stateRequired": "राज्य आवश्यक है।",
+    "pinCodeRequired": "पिन कोड आवश्यक है।",
+    "pinCodeInvalid": "मान्य 6 अंकों का पिन कोड दर्ज करें।",
+    "landAreaRequired": "कृषि भूमि का क्षेत्रफल आवश्यक है।",
+    "landAreaInvalid": "0 से अधिक मान्य कृषि भूमि क्षेत्रफल दर्ज करें।",
+    "landUnitRequired": "कृपया एकड़ या हेक्टेयर चुनें।",
+    "buyerTypeRequired": "कृपया व्यक्तिगत या व्यापार चुनें।",
+    "businessNameRequired": "व्यापार खरीदारों के लिए दुकान / व्यापार का नाम आवश्यक है।",
+    "businessCategoryRequired": "कृपया व्यापार की श्रेणी चुनें।"
+  },
+  "errors": {
+    "storageUnavailable": "ब्राउज़र का localStorage उपलब्ध नहीं है या अवरुद्ध है। इस डेमो के लिए साइट स्टोरेज सक्षम करें।",
+    "storageCorrupted": "सहेजा गया ब्राउज़र डेटा खराब पाया गया था और सुरक्षित रूप से रीसेट किया गया है।",
+    "accountNotFound": "इस मोबाइल नंबर के लिए कोई डेमो खाता नहीं मिला।",
+    "wrongPassword": "गलत पासवर्ड। कृपया पुनः प्रयास करें।",
+    "roleMismatch": "यह मोबाइल नंबर {selectedRole} पोर्टल में नहीं, बल्कि {actualRole} पोर्टल में पंजीकृत है। कृपया सही भूमिका चुनें।",
+    "duplicateMobile": "यह मोबाइल नंबर पहले से पंजीकृत है। कृपया लॉगिन करें या कोई अन्य नंबर उपयोग करें।",
+    "roleLimitReached": "अधिकतम डेमो सीमा पूरी हो गई: {role} पोर्टल में पहले से {max} खाते मौजूद हैं।",
+    "totalLimitReached": "कुल अधिकतम डेमो सीमा पूरी हो गई: सभी पोर्टलों में कुल {max} खाते मौजूद हैं।",
+    "unauthorizedDashboard": "उस डैशबोर्ड को देखने के लिए कृपया {role} खाते से लॉगिन करें।",
+    "loggedOut": "आप सुरक्षित रूप से लॉग आउट हो गए हैं।",
+    "incompleteRegistration": "पंजीकरण विवरण अधूरे हैं। कृपया पहले सभी चरण पूरे करें।"
+  },
+  "produce": {
+    "categories": {
+      "vegetables": "सब्जियाँ",
+      "fruits": "फल",
+      "flowers": "फूल",
+      "grains_cereals": "अनाज",
+      "pulses_legumes": "दालें और फलियाँ",
+      "spices_other": "मसाले और अन्य उपज"
+    },
+    "crops": {
+      "tomato": "टमाटर",
+      "onion": "प्याज",
+      "potato": "आलू",
+      "carrot": "गाजर",
+      "beans": "फली (बीन्स)",
+      "cabbage": "पत्तागोभी",
+      "brinjal": "बैंगन",
+      "green_chilli": "हरी मिर्च",
+      "cucumber": "खीरा",
+      "apple": "सेब",
+      "banana": "केला",
+      "mango": "आम",
+      "grapes": "अंगूर",
+      "orange": "संतरा",
+      "papaya": "पपीता",
+      "watermelon": "तरबूज",
+      "rose": "गुलाब",
+      "jasmine": "चमेली",
+      "marigold": "गेंदा",
+      "chrysanthemum": "गुलदाउदी",
+      "lotus": "कमल",
+      "rice": "धान / चावल",
+      "wheat": "गेहूँ",
+      "maize": "मक्का",
+      "ragi": "रागी",
+      "jowar": "ज्वार",
+      "toor_dal": "अरहर (तूर) दाल",
+      "green_gram": "मूंग",
+      "black_gram": "उड़द",
+      "chickpeas": "चना",
+      "turmeric": "हल्दी",
+      "ginger": "अदरक",
+      "garlic": "लहसुन",
+      "coriander": "धनिया"
+    },
+    "units": {
+      "kg": "किलोग्राम (kg)",
+      "quintal": "क्विंटल",
+      "ton": "टन"
+    },
+    "grades": {
+      "premium": "प्रीमियम (उत्तम)",
+      "grade_a": "ग्रेड A",
+      "grade_b": "ग्रेड B",
+      "mixed": "मिश्रित / अन्य"
+    }
+  },
+  "sellProduce": {
+    "pageTitle": "उपज बेचें – KrishiConnect",
+    "heading": "अपनी उपज बेचें",
+    "subtitle": "AI पहचान के लिए फ़ोटो लें या गैलरी से चुनें, या अपनी फसलें स्वयं चुनें।",
+    "steps": {
+      "step1": "1. चुनें",
+      "step2": "2. पहचानें",
+      "step3": "3. विवरण",
+      "step4": "4. जमा करें"
+    },
+    "methods": {
+      "cameraTitle": "फ़ोटो लें",
+      "cameraDesc": "अपनी उपज की ताज़ा फ़ोटो लेने के लिए डिवाइस का कैमरा खोलें।",
+      "galleryTitle": "गैलरी से अपलोड करें",
+      "galleryDesc": "अपने डिवाइस से 8 MB तक की JPEG, PNG या WEBP फ़ोटो चुनें।",
+      "manualTitle": "उपज स्वयं चुनें",
+      "manualDesc": "AI फ़ोटो पहचान के बिना छह श्रेणियों में से एक या अधिक फसलें चुनें।"
+    },
+    "previewHeading": "चुनी गई फ़ोटो",
+    "cameraHint": "AI पहचान शुरू करने से पहले सुनिश्चित करें कि फसल साफ़ और अच्छी रोशनी में दिखाई दे रही है।",
+    "identifyingStatus": "जेमिनी AI से उपज की पहचान की जा रही है...",
+    "retakeButton": "दोबारा लें / बदलें",
+    "removePhotoButton": "फ़ोटो हटाएँ",
+    "identifyButton": "पहचान के लिए आगे बढ़ें",
+    "switchToManualButton": "इसके बजाय स्वयं फसल चुनें",
+    "manualHeading": "स्वयं उपज चुनें",
+    "manualSubtitle": "एक श्रेणी चुनें और अलग-अलग बेचने के लिए एक या अधिक फसलें चुनें।",
+    "searchLabel": "फसल खोजें",
+    "searchPlaceholder": "फसल का नाम लिखें...",
+    "noSearchMatches": "कोई मिलती-जुलती फसल नहीं मिली। दूसरा नाम या श्रेणी आज़माएँ।",
+    "selectedCropsLabel": "चुनी गई फसलें:",
+    "noneSelected": "अभी कोई फसल नहीं चुनी गई है।",
+    "manualContinueButton": "चुनी गई फसलों के साथ आगे बढ़ें",
+    "backToDashboard": "डैशबोर्ड पर वापस जाएँ",
+    "errors": {
+      "noImageSelected": "कृपया पहले फ़ोटो लें या गैलरी से चुनें।",
+      "unsupportedFormat": "अमान्य फ़ाइल प्रकार। कृपया JPEG, PNG या WEBP फ़ोटो चुनें।",
+      "emptyImage": "चुनी गई फ़ोटो फ़ाइल खाली है। कृपया दूसरी फ़ोटो चुनें।",
+      "fileTooLarge": "फ़ोटो का आकार 8 MB सीमा से अधिक है। कृपया छोटी फ़ोटो चुनें।",
+      "cameraUnavailable": "इस डिवाइस पर कैमरा नहीं खुल सका। आप गैलरी से अपलोड कर सकते हैं या स्वयं फसल चुन सकते हैं।",
+      "selectAtLeastOneManual": "आगे बढ़ने के लिए कृपया कम से कम एक फसल चुनें।"
+    },
+    "aiErrors": {
+      "missingApiKey": "सर्वर पर जेमिनी AI अभी सेट नहीं है। कृपया स्वयं फसल चुनें।",
+      "invalidApiKey": "सर्वर पर जेमिनी AI प्रमाणीकरण विफल रहा। कृपया स्वयं फसल चुनें।",
+      "invalidModel": "कॉन्फ़िगर किया गया जेमिनी मॉडल उपलब्ध नहीं है। कृपया स्वयं फसल चुनें।",
+      "quotaExhausted": "AI पहचान की सीमा अस्थायी रूप से पूरी हो गई है। बाद में प्रयास करें या स्वयं फसल चुनें।",
+      "timeout": "AI पहचान में बहुत समय लग गया। कृपया दोबारा प्रयास करें या स्वयं फसल चुनें।",
+      "unsupportedImage": "जेमिनी इस फ़ोटो को पढ़ नहीं सका। कृपया साफ़ JPEG, PNG या WEBP फ़ोटो अपलोड करें।",
+      "invalidResponse": "AI से स्पष्ट उत्तर नहीं मिला। कृपया दोबारा प्रयास करें या स्वयं फसल चुनें।",
+      "backendUnreachable": "बैकएंड AI सर्वर से संपर्क नहीं हो सका। सर्वर चालू करें या स्वयं फसल चुनें।",
+      "providerError": "AI पहचान विफल रही। कृपया दोबारा प्रयास करें या स्वयं फसल चुनें।"
+    }
+  },
+  "identifyProduce": {
+    "pageTitle": "उपज पहचानें और पुष्टि करें – KrishiConnect",
+    "heading": "पहचानी गई उपज की पुष्टि करें",
+    "subtitle": "हर उपज की अलग से जांच करें। सही फसल की पुष्टि करें, गलत नाम सुधारें, या नई फसल जोड़ें।",
+    "retryPhotoButton": "दूसरी फ़ोटो उपयोग करें",
+    "statusConfirmed": "पुष्टि हो गई",
+    "statusPending": "पुष्टि आवश्यक है",
+    "statusUncertain": "अनिश्चित पहचान",
+    "confirmItemButton": "पुष्टि करें",
+    "confirmedReadyTag": "तैयार",
+    "correctItemButton": "सुधारें / बदलें",
+    "removeItemButton": "हटाएँ",
+    "saveCorrectionButton": "बदलाव सहेजें",
+    "addManualTitle": "एक और फसल स्वयं जोड़ें",
+    "addManualDesc": "फ़ोटो में छूटी हुई या अतिरिक्त फसल को अलग से सूची में जोड़ें।",
+    "addManualButton": "फसल जोड़ें",
+    "addToListButton": "सूची में जोड़ें",
+    "continueButton": "उपज विवरण पर जाएँ",
+    "noProduceDetected": "फ़ोटो में कोई स्पष्ट फसल दिखाई नहीं दी। साफ़ फ़ोटो आज़माएँ या स्वयं फसल जोड़ें।",
+    "uncertainNotice": "फ़ोटो में अनिश्चित वस्तुएँ दिखीं: {items}।",
+    "emptyTitle": "कोई फसल नहीं चुनी गई",
+    "emptyDesc": "स्वयं कम से कम एक फसल जोड़ें या नई फ़ोटो लेने के लिए पीछे जाएँ।",
+    "errors": {
+      "noItems": "आगे बढ़ने से पहले कृपया कम से कम एक फसल जोड़ें।",
+      "confirmAllItems": "आगे बढ़ने से पहले कृपया सूची की हर फसल की पुष्टि करें या उसे सुधारें।"
+    }
+  },
+  "produceDetails": {
+    "pageTitle": "उपज विवरण – KrishiConnect",
+    "heading": "उपज का विवरण दर्ज करें",
+    "subtitle": "हर फसल के लिए अलग से मात्रा, ग्रेड, कटाई की तारीख और बिक्री प्राथमिकता दर्ज करें।",
+    "editHeading": "उपज सूची संपादित करें",
+    "editSubtitle": "इस सूची की मात्रा, ग्रेड, मूल्य या बिक्री प्राथमिकता अपडेट करें।",
+    "categoryLabel": "श्रेणी",
+    "cropLabel": "फसल का नाम",
+    "quantityLabel": "उपलब्ध मात्रा",
+    "quantityPlaceholder": "जैसे: 50",
+    "unitLabel": "मात्रा की इकाई",
+    "gradeLabel": "गुणवत्ता / ग्रेड",
+    "harvestDateLabel": "कटाई की तारीख",
+    "pricePerKgLabel": "अपेक्षित मूल्य (₹ प्रति kg)",
+    "pricePerKgPlaceholder": "जैसे: 28 (वैकल्पिक)",
+    "priceHint": "वैकल्पिक। प्रति किलोग्राम अपेक्षित भाव दर्ज करें। अंतिम कीमत खरीदार के प्रस्ताव पर निर्भर होगी।",
+    "sellingPreferenceLabel": "बिक्री प्राथमिकता",
+    "sellingPreferences": {
+      "individual": "व्यक्तिगत रूप से बेचें",
+      "collective": "सामूहिक बिक्री के लिए तैयार"
+    },
+    "descriptionLabel": "अतिरिक्त विवरण",
+    "descriptionPlaceholder": "किस्म, पैकिंग या पिकअप जानकारी (वैकल्पिक)",
+    "attachPhotoLabel": "अपलोड की गई उपज की फ़ोटो इस सूची के साथ जोड़ें",
+    "continueButton": "समीक्षा और जमा करें",
+    "saveChangesButton": "बदलाव सहेजें",
+    "farmLocationHeading": "खेत का स्थान (50 किमी के भीतर के खरीदारों के लिए)",
+    "farmLocationHint": "अपना पुष्ट खेत का स्थान दर्ज करें ताकि 50 किमी के भीतर के नज़दीकी खरीदार यह उपज सही ढंग से देख सकें।",
+    "useRegisteredAddress": "मेरा पंजीकृत पता उपयोग करें",
+    "validation": {
+      "categoryRequired": "कृपया उपज की श्रेणी चुनें।",
+      "cropRequired": "कृपया फसल का नाम चुनें।",
+      "quantityRequired": "उपलब्ध मात्रा आवश्यक है।",
+      "quantityInvalid": "0 से अधिक मान्य मात्रा दर्ज करें।",
+      "unitRequired": "कृपया मात्रा की इकाई चुनें।",
+      "gradeRequired": "कृपया उपज का ग्रेड चुनें।",
+      "harvestDateFuture": "कटाई की तारीख भविष्य की नहीं हो सकती।",
+      "priceInvalid": "प्रति किलोग्राम मान्य मूल्य (0 या अधिक) दर्ज करें।",
+      "sellingPreferenceRequired": "कृपया व्यक्तिगत या सामूहिक बिक्री प्राथमिकता चुनें।"
+    }
+  },
+  "reviewProduce": {
+    "pageTitle": "समीक्षा और जमा करें – KrishiConnect",
+    "heading": "उपज विवरण की समीक्षा करें",
+    "subtitle": "सक्रिय डेमो सूची के रूप में सहेजने से पहले हर फसल की जानकारी ध्यान से जांच लें।",
+    "submitButton": "पुष्टि करें और सूची प्रकाशित करें",
+    "successHeading": "उपज सूची प्रकाशित हो गई!",
+    "successSubtitle": "आपके छोटा किसान खाते के लिए {count} सक्रिय उपज सूचियाँ सहेजी गईं।",
+    "localDemoNote": "ये सक्रिय सूचियाँ आपके छोटा किसान खाते के लिए इस ब्राउज़र में स्थानीय रूप से सहेजी गई हैं।",
+    "goToMyProduceButton": "मेरी उपज देखें"
+  },
+  "myProduce": {
+    "heading": "मेरी उपज सूचियाँ",
+    "subtitle": "इस ब्राउज़र में आपके छोटा किसान खाते के लिए सहेजी गई सक्रिय उपज सूचियाँ।",
+    "sellNewButton": "उपज बेचें",
+    "emptyTitle": "अभी तक कोई उपज सूची नहीं है",
+    "emptyDesc": "अपनी पहली डेमो सूची प्रकाशित करने के लिए उपज बेचें पर क्लिक करें।",
+    "quantityLabel": "मात्रा",
+    "gradeLabel": "ग्रेड",
+    "priceLabel": "अपेक्षित मूल्य",
+    "submittedLabel": "जमा करने की तारीख",
+    "deleteButton": "हटाएँ",
+    "confirmDeletePrompt": "क्या आप इस उपज सूची को इस ब्राउज़र से स्थायी रूप से हटाना चाहते हैं?",
+    "confirmDeleteYes": "हाँ, हटाएँ",
+    "confirmDeleteCancel": "रद्द करें",
+    "deleteSuccess": "उपज सूची हटा दी गई।",
+    "statuses": {
+      "active": "सक्रिय"
+    }
+  },
+  "produceErrors": {
+    "storageQuota": "ब्राउज़र localStorage की जगह भर गई है। पुरानी सूचियाँ हटाकर दोबारा प्रयास करें।",
+    "imageQuota": "ब्राउज़र में फ़ोटो भंडारण की जगह भर गई है। पुरानी सूचियाँ हटाएँ या छोटी फ़ोटो उपयोग करें।",
+    "indexedDbFailed": "ब्राउज़र IndexedDB में उपज की फ़ोटो सहेजी या पढ़ी नहीं जा सकी।",
+    "imageMissingOnSubmit": "चुनी गई फ़ोटो ब्राउज़र स्टोरेज में नहीं मिली। कृपया फ़ोटो दोबारा चुनें।",
+    "noItemsToSubmit": "जमा करने के लिए कोई उपज सूची नहीं है।",
+    "listingNotFound": "वह उपज सूची नहीं मिली।"
+  },
+  "farmerPortal": {
+    "nav": {
+      "ariaLabel": "किसान पोर्टल नेविगेशन",
+      "menuPrefix": "मेनू",
+      "dashboard": "डैशबोर्ड",
+      "myFarms": "मेरे खेत",
+      "sellProduce": "उपज बेचें",
+      "combinedSelling": "संयुक्त बिक्री",
+      "myProduce": "मेरी उपज",
+      "harvest": "कटाई प्रबंधन",
+      "offers": "खरीदार प्रस्ताव",
+      "orders": "मेरे ऑर्डर",
+      "earnings": "आय और लाभ",
+      "profile": "प्रोफ़ाइल और सेटिंग्स"
+    },
+    "dashboard": {
+      "demoNotice": "किसान डेमो पोर्टल: खेत, अनुमान, कटाई रिकॉर्ड और संयुक्त सूचियाँ आपके खाते के लिए इस ब्राउज़र में स्थानीय रूप से सहेजी जाती हैं।",
+      "statsHeading": "खेत और उत्पादन अवलोकन",
+      "quickActionsHeading": "त्वरित कार्य",
+      "farmOverviewHeading": "खेत अवलोकन",
+      "recentEstimatesHeading": "हालिया उपज अनुमान",
+      "upcomingHarvestsHeading": "आगामी कटाई तिथियाँ",
+      "sellingSummaryHeading": "व्यक्तिगत और संयुक्त बिक्री सारांश",
+      "recentUpdatesHeading": "हाल ही में अपडेट की गई सूचियाँ",
+      "buyerModuleHeading": "खरीदार प्रस्ताव और ऑर्डर",
+      "buyerModuleEmpty": "अभी कोई लाइव खरीदार प्रस्ताव नहीं है। आगामी बाज़ार चरण में खरीदार बोलियाँ और ऑर्डर जुड़ेंगे।",
+      "createCombinedAction": "संयुक्त सूची बनाएँ",
+      "manageHarvestAction": "कटाई प्रबंधित करें",
+      "noUpcomingHarvests": "अभी कोई आगामी कटाई तिथि दर्ज नहीं है।"
+    },
+    "stats": {
+      "totalFarms": "पंजीकृत खेत",
+      "cultivatedArea": "कुल कृषि क्षेत्र",
+      "cropsCultivated": "उगाई गई फसलें",
+      "estimatedProduce": "अनुमानित उपज",
+      "actualHarvested": "वास्तविक कटाई",
+      "activeIndividual": "सक्रिय व्यक्तिगत सूचियाँ",
+      "activeCombined": "सक्रिय संयुक्त सूचियाँ",
+      "upcomingHarvests": "आगामी कटाई"
+    },
+    "units": {
+      "kg": "किलोग्राम (kg)",
+      "quintal": "क्विंटल",
+      "tonne": "टन"
+    },
+    "grades": {
+      "premium": "प्रीमियम (उत्तम)",
+      "export_grade": "निर्यात ग्रेड",
+      "grade_a": "ग्रेड A",
+      "grade_b": "ग्रेड B",
+      "grade_c": "ग्रेड C",
+      "faq": "सामान्य उत्तम गुणवत्ता (FAQ)"
+    },
+    "conditions": {
+      "excellent": "बहुत बढ़िया",
+      "good": "अच्छी",
+      "fair": "सामान्य",
+      "weather_affected": "मौसम से प्रभावित"
+    },
+    "visibility": {
+      "publish_now": "अपेक्षित उपज के रूप में तुरंत प्रकाशित करें",
+      "private_until_harvest": "कटाई की पुष्टि होने तक निजी रखें"
+    },
+    "harvestStatuses": {
+      "estimated": "अनुमानित",
+      "published": "प्रकाशित (अपेक्षित)",
+      "not_harvested": "कटाई नहीं हुई",
+      "partially_harvested": "आंशिक कटाई",
+      "harvested": "कटाई पूर्ण",
+      "available_for_sale": "बिक्री के लिए उपलब्ध",
+      "partially_sold": "आंशिक बिक्री हुई",
+      "sold": "बिक चुकी है",
+      "closed": "बंद"
+    },
+    "listingStatuses": {
+      "active": "सक्रिय",
+      "paused": "रोका गया",
+      "closed": "बंद"
+    },
+    "farms": {
+      "listPageTitle": "मेरे खेत – KrishiConnect",
+      "addPageTitle": "खेत जोड़ें – KrishiConnect",
+      "editPageTitle": "खेत संपादित करें – KrishiConnect",
+      "detailsPageTitle": "खेत का विवरण – KrishiConnect",
+      "listHeading": "मेरे पंजीकृत खेत",
+      "listSubtitle": "अपने स्वामित्व, पट्टे या प्रबंधित खेतों और उगाई गई फसलों का प्रबंधन करें।",
+      "addHeading": "नया खेत पंजीकृत करें",
+      "editHeading": "खेत का विवरण संपादित करें",
+      "formSubtitle": "खेत का स्थान, क्षेत्रफल, प्रबंधन प्रकार और उगाई गई फसलें दर्ज करें।",
+      "addButton": "नया खेत जोड़ें",
+      "saveButton": "खेत सहेजें",
+      "viewDetailsButton": "विवरण देखें",
+      "searchLabel": "खेत खोजें",
+      "searchPlaceholder": "खेत के नाम, गाँव, ज़िले या फसल से खोजें...",
+      "emptyTitle": "अभी कोई खेत पंजीकृत नहीं है",
+      "emptyDesc": "कटाई-पूर्व अनुमान और संयुक्त सूचियाँ बनाने के लिए अपना पहला खेत जोड़ें।",
+      "noSearchMatches": "आपकी खोज से कोई खेत नहीं मिला।",
+      "farmLabel": "खेत",
+      "nameLabel": "खेत का नाम",
+      "namePlaceholder": "जैसे: हरित खेत - 1",
+      "codeLabel": "खेत आईडी / कोड",
+      "codePlaceholder": "खाली छोड़ने पर स्वतः बनेगा",
+      "areaLabel": "खेत का क्षेत्रफल",
+      "areaUnitLabel": "क्षेत्रफल की इकाई",
+      "managementLabel": "प्रबंधन प्रकार",
+      "managementTypes": {
+        "owned": "स्वयं का",
+        "leased": "पट्टे (लीज़) पर",
+        "managed": "प्रबंधित"
+      },
+      "seasonLabel": "बुवाई का मौसम",
+      "seasons": {
+        "kharif": "खरीफ",
+        "rabi": "रबी",
+        "zaid": "जायद",
+        "perennial": "वार्षिक / बारहमासी"
+      },
+      "villageLabel": "गाँव / कस्बा",
+      "locationLabel": "स्थान",
+      "sowingDateLabel": "बुवाई / रोपाई तिथि",
+      "expectedHarvestLabel": "अपेक्षित कटाई तिथि",
+      "cropsLabel": "उगाई गई फसलें",
+      "photoLabel": "खेत की फ़ोटो",
+      "notesLabel": "अतिरिक्त टिप्पणी",
+      "produceCountLabel": "उपज प्रविष्टियाँ",
+      "farmProduceHeading": "खेत के अनुसार उपज और अनुमान",
+      "noProduceYet": "इस खेत के लिए अभी कोई उपज अनुमान दर्ज नहीं है।",
+      "confirmDeletePrompt": "क्या आप इस खेत के रिकॉर्ड को स्थायी रूप से हटाना चाहते हैं?",
+      "deleteSuccess": "खेत हटाया गया।",
+      "errors": {
+        "notFound": "चुना गया खेत नहीं मिला।",
+        "hasActiveDependencies": "इस खेत से जुड़े सक्रिय उपज अनुमान या संयुक्त सूचियाँ मौजूद हैं। पहले उन्हें बंद करें या हटाएँ।"
+      },
+      "validation": {
+        "nameRequired": "खेत का नाम आवश्यक है (कम से कम 2 अक्षर)।",
+        "areaRequired": "खेत का क्षेत्रफल आवश्यक है।",
+        "areaInvalid": "0 से अधिक मान्य क्षेत्रफल दर्ज करें।",
+        "areaUnitRequired": "कृपया एकड़ या हेक्टेयर चुनें।",
+        "managementRequired": "कृपया स्वयं का, पट्टे पर या प्रबंधित चुनें।",
+        "villageRequired": "गाँव या कस्बा आवश्यक है।",
+        "talukRequired": "तालुका / तहसील आवश्यक है।",
+        "districtRequired": "ज़िला आवश्यक है।",
+        "stateRequired": "राज्य आवश्यक है।",
+        "pinInvalid": "6 अंकों का मान्य पिन कोड दर्ज करें या खाली छोड़ दें।",
+        "cropsRequired": "इस खेत में उगाई जाने वाली कम से कम एक फसल चुनें।",
+        "harvestBeforeSowing": "अपेक्षित कटाई तिथि बुवाई की तिथि से पहले नहीं हो सकती।"
+      }
+    },
+    "sell": {
+      "pageTitle": "किसान उपज बेचें – KrishiConnect",
+      "heading": "उपज बेचें और कटाई-पूर्व अनुमान",
+      "subtitle": "एक या अधिक खेत चुनें, फिर जेमिनी AI से पहचान करें या प्रत्येक खेत के लिए स्वयं फसल चुनें।",
+      "steps": {
+        "step1": "1. खेत और फसल",
+        "step2": "2. पुष्टि करें",
+        "step3": "3. अनुमान",
+        "step4": "4. जमा करें"
+      },
+      "selectFarmsHeading": "1. खेत चुनें",
+      "selectFarmsDesc": "हर फसल प्रविष्टि अपने स्रोत खेत से जुड़ी रहती है। आप एक सत्र में कई खेत शामिल कर सकते हैं।",
+      "chooseMethodHeading": "2. फसल पहचानें या चुनें",
+      "manualFarmHint": "चुनें कि आप किस खेत के लिए फसल जोड़ रहे हैं, फिर फसलें चुनें।",
+      "targetFarmLabel": "फसल जोड़ने के लिए खेत",
+      "sessionEntriesLabel": "चुने गए खेत और फसलें:",
+      "noFarmsTitle": "पहले एक खेत पंजीकृत करें",
+      "noFarmsDesc": "उपज अनुमान बनाने से पहले मेरे खेत में कम से कम एक खेत जोड़ें।",
+      "errors": {
+        "selectAtLeastOneFarm": "फसल चुनने से पहले कृपया कम से कम एक खेत चुनें।"
+      }
+    },
+    "identify": {
+      "pageTitle": "उपज और खेत की पुष्टि करें – KrishiConnect",
+      "heading": "उपज और खेत की पुष्टि करें",
+      "subtitle": "हर फसल की पुष्टि करें, उसका स्रोत खेत जांचें, गलत नाम सुधारें या नई फसल जोड़ें।",
+      "continueButton": "कटाई-पूर्व अनुमान पर जाएँ"
+    },
+    "estimation": {
+      "pageTitle": "कटाई-पूर्व अनुमान – KrishiConnect",
+      "heading": "कटाई-पूर्व उत्पादन और ग्रेड अनुमान",
+      "subtitle": "प्रत्येक खेत और फसल के लिए अपेक्षित कुल और ग्रेड-वार मात्रा अलग से दर्ज करें। कटाई दर्ज होने तक यह भौतिक स्टॉक नहीं है।",
+      "editHeading": "कटाई-पूर्व अनुमान संपादित करें",
+      "editSubtitle": "बदलाव इतिहास सुरक्षित रखते हुए अपेक्षित मात्रा, ग्रेड, तिथि या दृश्यता अपडेट करें।",
+      "preHarvestTag": "कटाई-पूर्व अनुमान",
+      "varietyLabel": "फसल की किस्म",
+      "varietyPlaceholder": "जैसे: हाइब्रिड / देसी (वैकल्पिक)",
+      "estimatedTotalLabel": "अपेक्षित कुल मात्रा",
+      "gradesHeading": "ग्रेड-वार मात्रा विवरण",
+      "gradeSumLabel": "ग्रेड योग",
+      "harvestEndDateLabel": "अपेक्षित कटाई अवधि की अंतिम तिथि",
+      "conditionLabel": "फसल की स्थिति",
+      "visibilityLabel": "उपज दृश्यता",
+      "validation": {
+        "farmRequired": "कृपया एक मान्य स्रोत खेत चुनें।",
+        "cropRequired": "कृपया एक मान्य फसल चुनें।",
+        "totalRequired": "अपेक्षित कुल मात्रा आवश्यक है।",
+        "totalInvalid": "0 से अधिक मान्य कुल मात्रा दर्ज करें।",
+        "unitRequired": "कृपया माप की इकाई चुनें।",
+        "gradeNegative": "ग्रेड मात्रा नकारात्मक नहीं हो सकती।",
+        "gradeSumMismatch": "ग्रेड-वार मात्राओं का योग अपेक्षित कुल मात्रा के बराबर होना चाहिए।",
+        "harvestDateRequired": "अपेक्षित कटाई तिथि आवश्यक है।",
+        "harvestRangeInvalid": "अंतिम तिथि अपेक्षित कटाई तिथि से पहले नहीं हो सकती।",
+        "conditionRequired": "कृपया फसल की वर्तमान स्थिति चुनें।",
+        "priceInvalid": "प्रति किलोग्राम मान्य (0 या अधिक) अपेक्षित मूल्य दर्ज करें।",
+        "visibilityRequired": "कृपया दृश्यता विकल्प चुनें।"
+      }
+    },
+    "review": {
+      "pageTitle": "अनुमान समीक्षा और जमा करें – KrishiConnect",
+      "heading": "कटाई-पूर्व अनुमानों की समीक्षा करें",
+      "subtitle": "सहेजने से पहले हर खेत का उपज अनुमान, ग्रेड विभाजन, कटाई तिथि और दृश्यता जांच लें।",
+      "submitButton": "पुष्टि करें और अनुमान सहेजें",
+      "successHeading": "उपज अनुमान सहेजे गए!",
+      "successSubtitle": "आपके किसान खाते के लिए {count} कटाई-पूर्व उपज अनुमान सहेजे गए।"
+    },
+    "combined": {
+      "pageTitle": "संयुक्त बिक्री – KrishiConnect",
+      "heading": "अपने खेतों की संयुक्त बिक्री",
+      "subtitle": "प्रत्येक खेत के योगदान और ग्रेड विवरण को सुरक्षित रखते हुए अपने दो या अधिक खेतों की एक ही फसल को एक थोक सूची में जोड़ें।",
+      "selectCropLabel": "1. जोड़ने के लिए फसल चुनें",
+      "displayUnitLabel": "संयुक्त कुल इकाई",
+      "selectContributionsHeading": "2. खेतों का योगदान चुनें (न्यूनतम 2 खेत)",
+      "selectContributionsDesc": "केवल आपके खेतों की असंबद्ध (बची हुई) मात्रा ही पात्र है। एक बार आवंटित मात्रा दोबारा नहीं जोड़ी जा सकती।",
+      "summaryHeading": "3. संयुक्त पेशकश सारांश",
+      "submitButton": "संयुक्त सूची बनाएँ",
+      "existingHeading": "आपकी सक्रिय और सहेजी गई संयुक्त सूचियाँ",
+      "farmsCountSuffix": "खेत",
+      "noEligibleCrops": "कोई पात्र फसल उपलब्ध नहीं",
+      "noEligibleTitle": "अभी कोई पात्र बहु-खेत फसल अनुमान नहीं है",
+      "noEligibleDesc": "संयुक्त करने के लिए अपने कम से कम दो खेतों में एक ही फसल का अनुमान बनाएँ।",
+      "confirmedStockTag": "पुष्ट कटाई स्टॉक",
+      "availableToAllocate": "आवंटन के लिए उपलब्ध",
+      "alreadyCommitted": "पहले से आवंटित",
+      "contributionQtyLabel": "योगदान मात्रा",
+      "summaryEmpty": "संयुक्त पेशकश देखने के लिए ऊपर अपने कम से कम दो खेतों का योगदान चुनें।",
+      "selectedFarmsCountLabel": "योगदान देने वाले खेत",
+      "combinedTotalLabel": "संयुक्त कुल मात्रा",
+      "gradeTotalsLabel": "संयुक्त ग्रेड योग",
+      "contributionsLabel": "खेत-वार योगदान",
+      "noCombinedListings": "अभी कोई संयुक्त सूची नहीं बनाई गई है।",
+      "createSuccess": "आपके चुने हुए खेतों से संयुक्त सूची बनाई गई।",
+      "validation": {
+        "minTwoContributions": "कम से कम दो खेतों से योगदान चुनें।",
+        "minTwoFarms": "संयुक्त बिक्री के लिए आपके खाते के कम से कम दो अलग-अलग खेतों की उपज आवश्यक है।",
+        "duplicateContribution": "एक ही खेत के अनुमान को दो बार नहीं जोड़ा जा सकता।",
+        "closedEstimate": "बंद सूचियों को संयुक्त पेशकश में नहीं जोड़ा जा सकता।",
+        "cropMismatch": "अलग-अलग फसलों को एक संयुक्त फसल मात्रा में नहीं मिलाया जा सकता।",
+        "exceedsAvailable": "चुनी गई मात्रा उस खेत अनुमान में बची उपलब्ध मात्रा से अधिक है।"
+      }
+    },
+    "myProduce": {
+      "pageTitle": "मेरी उपज – KrishiConnect",
+      "heading": "मेरी उपज और सूचियाँ",
+      "subtitle": "अपने व्यक्तिगत खेत अनुमान, वास्तविक कटाई स्टॉक और संयुक्त बहु-खेत सूचियों को फ़िल्टर और प्रबंधित करें।",
+      "filterType": "सूची प्रकार",
+      "filterFarm": "खेत",
+      "filterCrop": "फसल",
+      "filterGrade": "ग्रेड",
+      "filterHarvest": "कटाई स्थिति",
+      "filterVisibility": "दृश्यता",
+      "filterStatus": "सूची स्थिति",
+      "resetFilters": "फ़िल्टर रीसेट करें",
+      "allOption": "सभी",
+      "individualType": "व्यक्तिगत सूची",
+      "combinedType": "संयुक्त सूची",
+      "emptyTitle": "अभी कोई उपज रिकॉर्ड नहीं है",
+      "emptyDesc": "अपना पहला खेत जोड़ें और उपज बेचें में कटाई-पूर्व अनुमान दर्ज करें।",
+      "noFilterMatches": "चुने गए फ़िल्टर से कोई रिकॉर्ड मेल नहीं खाता।",
+      "editEstimateButton": "अनुमान बदलें",
+      "updateHarvestButton": "कटाई अपडेट करें",
+      "pauseButton": "रोकें",
+      "reactivateButton": "फिर सक्रिय करें",
+      "closeButton": "बंद करें",
+      "statusUpdated": "सूची की स्थिति अपडेट की गई।",
+      "historyHeading": "बदलाव और कटाई इतिहास",
+      "closeModal": "बंद करें"
+    },
+    "harvest": {
+      "pageTitle": "कटाई प्रबंधन – KrishiConnect",
+      "heading": "कटाई प्रबंधन",
+      "subtitle": "अपने मूल कटाई-पूर्व अनुमान को सुरक्षित रखते हुए वास्तविक कटाई मात्रा और ग्रेड-वार उपज दर्ज करें।",
+      "emptyTitle": "ट्रैक करने के लिए अभी कोई फसल अनुमान नहीं है",
+      "emptyDesc": "वास्तविक कटाई दर्ज करने के लिए पहले उपज बेचें में कटाई-पूर्व अनुमान बनाएँ।",
+      "selectEstimateLabel": "फसल अनुमान चुनें",
+      "comparisonHeading": "अनुमानित बनाम वास्तविक उत्पादन",
+      "actualTotalLabel": "वास्तविक कटाई",
+      "varianceLabel": "अनुमान से अंतर",
+      "confirmedAvailableLabel": "पुष्ट उपलब्ध स्टॉक",
+      "notYetHarvested": "अभी कटाई नहीं हुई",
+      "updateModeLabel": "कटाई प्रविष्टि मोड",
+      "modeSet": "कुल वास्तविक कटाई दर्ज करें",
+      "modeAdd": "आंशिक कटाई बैच जोड़ें",
+      "statusLabel": "कटाई स्थिति",
+      "actualQtyInputLabel": "कटाई की गई मात्रा",
+      "actualGradesLabel": "वास्तविक ग्रेड-वार मात्राएँ",
+      "saveButton": "कटाई अपडेट सहेजें",
+      "saveSuccess": "वास्तविक कटाई अपडेट सहेजा गया और मूल अनुमान सुरक्षित रखा गया।",
+      "logsHeading": "कटाई अपडेट इतिहास",
+      "noLogs": "अभी कोई कटाई अपडेट दर्ज नहीं है।",
+      "validation": {
+        "actualInvalid": "0 या अधिक मान्य कटाई मात्रा दर्ज करें।",
+        "dateRequired": "वास्तविक कटाई तिथि आवश्यक है।"
+      }
+    },
+    "offers": {
+      "pageTitle": "खरीदार प्रस्ताव और बोलियाँ – KrishiConnect",
+      "heading": "खरीदार प्रस्ताव और बोलियाँ",
+      "subtitle": "खरीदार बाज़ार एकीकरण जुड़ने के बाद आपकी व्यक्तिगत और संयुक्त सूचियों पर आने वाले प्रस्ताव, मोलभाव और समाप्ति विवरण यहाँ दिखेंगे।",
+      "emptyTitle": "अभी कोई खरीदार प्रस्ताव प्राप्त नहीं हुआ है",
+      "emptyDesc": "खरीदार बोलियाँ जुड़ने के लिए तैयार रहने हेतु उपज बेचें में अपने अनुमान प्रकाशित करें।"
+    },
+    "orders": {
+      "pageTitle": "मेरे ऑर्डर – KrishiConnect",
+      "heading": "मेरे ऑर्डर",
+      "subtitle": "पुष्ट खरीदार ऑर्डर, खेत-वार आवंटन और पूर्ति अपडेट यहाँ दिखेंगे। ऑर्डर वास्तविक कटाई स्टॉक से अधिक नहीं हो सकते।",
+      "emptyTitle": "अभी कोई पुष्ट ऑर्डर नहीं है",
+      "emptyDesc": "अगले चरण में ऑर्डर एकीकरण आने तक कटाई प्रबंधन में अपना स्टॉक अपडेट रखें।"
+    },
+    "earnings": {
+      "pageTitle": "आय और लाभ – KrishiConnect",
+      "heading": "आय और लाभ",
+      "subtitle": "बिक्री लेनदेन दर्ज होने के बाद खेत-वार बिक्री, भुगतान स्थिति और वास्तविक लाभ गणना यहाँ दिखेगी।",
+      "emptyTitle": "अभी कोई बिक्री या भुगतान रिकॉर्ड नहीं है",
+      "emptyDesc": "वास्तविक लाभ की गणना केवल सत्यापित बिक्री और व्यय रिकॉर्ड से ही की जाती है।"
+    },
+    "profile": {
+      "pageTitle": "प्रोफ़ाइल और सेटिंग्स – KrishiConnect",
+      "heading": "किसान प्रोफ़ाइल और प्राथमिकताएँ",
+      "subtitle": "अपने पंजीकृत खाते का विवरण, खेत सारांश और सूचना प्राथमिकताएँ देखें।",
+      "prefsHeading": "डेमो सूचना प्राथमिकताएँ",
+      "harvestReminders": "कटाई तिथि अनुस्मारक",
+      "offerAlerts": "खरीदार प्रस्ताव अलर्ट (आगामी बाज़ार सुविधा के लिए)",
+      "savePrefsButton": "प्राथमिकताएँ सहेजें",
+      "prefsSaved": "सूचना प्राथमिकताएँ इस ब्राउज़र में सहेजी गईं।"
+    },
+    "errors": {
+      "storageQuota": "ब्राउज़र localStorage की जगह भर गई है। पुराने रिकॉर्ड हटाकर पुनः प्रयास करें।",
+      "estimateNotFound": "चुना गया उपज अनुमान नहीं मिला।",
+      "combinedNotFound": "चुनी गई संयुक्त सूची नहीं मिली।",
+      "belowCommittedQuantity": "अनुमानित मात्रा को सक्रिय संयुक्त सूचियों में पहले से आवंटित मात्रा से कम नहीं किया जा सकता।",
+      "hasCombinedCommitment": "यह अनुमान एक सक्रिय संयुक्त सूची का हिस्सा है। पहले संयुक्त सूची को बंद करें या हटाएँ।"
+    }
+  },
+  "sellerOffers": {
+    "heading": "खरीदार प्रस्ताव और ऑर्डर",
+    "subtitle": "आने वाले खरीदार खरीद अनुरोधों का उत्तर दें, जवाबी प्रस्ताव भेजें और पुष्ट ऑर्डर प्रबंधित करें।",
+    "emptyTitle": "अभी कोई खरीदार अनुरोध या ऑर्डर नहीं है",
+    "emptyDesc": "जब कोई खरीदार आपकी उपज के लिए खरीद अनुरोध भेजेगा, तो आप यहाँ से स्वीकार या जवाबी प्रस्ताव भेज सकेंगे।",
+    "buyerLabel": "खरीदार",
+    "acceptButton": "अनुरोध स्वीकार करें",
+    "counterofferButton": "जवाबी प्रस्ताव भेजें",
+    "markCompletedButton": "पूर्ण चिह्नित करें",
+    "buyerCounterNotice": "खरीदार ने {qty} {unit} के लिए {price} का जवाबी प्रस्ताव भेजा है। नीचे उत्तर दें।",
+    "waitingBuyerNotice": "जवाबी प्रस्ताव भेजा गया ({qty} {unit}, {price})। खरीदार की प्रतिक्रिया की प्रतीक्षा है।",
+    "acceptedSuccess": "खरीद अनुरोध स्वीकार किया गया और उपज मात्रा आरक्षित की गई।",
+    "rejectedSuccess": "खरीद अनुरोध अस्वीकार किया गया।",
+    "counterSentSuccess": "खरीदार को जवाबी प्रस्ताव भेजा गया।",
+    "confirmedSuccess": "ऑर्डर पुष्ट किया गया।",
+    "completedSuccess": "ऑर्डर पूर्ण चिह्नित किया गया।",
+    "cancelledSuccess": "ऑर्डर रद्द किया गया और आरक्षित स्टॉक मुक्त हो गया।",
+    "reservedLabel": "स्टॉक आरक्षित",
+    "yes": "हाँ",
+    "no": "नहीं",
+    "hasActiveBuyerCommitment": "इस सूची पर एक सक्रिय स्वीकृत या पुष्ट खरीदार ऑर्डर है। पहले ऑर्डर पूरा करें या रद्द करें।"
+  },
+  "buyerPortal": {
+    "nav": {
+      "ariaLabel": "खरीदार पोर्टल नेविगेशन",
+      "home": "होम",
+      "browse": "खोजें",
+      "orders": "मेरे ऑर्डर",
+      "profile": "प्रोफ़ाइल",
+      "notifications": "सूचनाएँ"
+    },
+    "common": {
+      "availableLabel": "उपलब्ध",
+      "farmerLabel": "किसान",
+      "kmAway": "किमी दूर",
+      "localFarmer": "स्थानीय किसान",
+      "negotiablePrice": "मोलभाव योग्य / किसान से संपर्क करें",
+      "newBadge": "नया",
+      "viewAll": "सभी देखें",
+      "viewDetails": "विवरण देखें"
+    },
+    "dashboard": {
+      "profileShortcut": "प्रोफ़ाइल बदलें",
+      "availableCount": "{count} उपलब्ध सूची(याँ)",
+      "exploreButton": "देखें",
+      "recentOrdersHeading": "हाल के खरीद अनुरोध और ऑर्डर",
+      "noOrdersYet": "आपने अभी तक कोई खरीद अनुरोध नहीं भेजा है। शुरू करने के लिए नज़दीकी उपज या थोक उपज देखें।",
+      "recentProduceHeading": "हाल ही में जोड़ी गई उपज",
+      "noProduceYetTitle": "अभी कोई पात्र उपज सूची उपलब्ध नहीं है",
+      "noProduceYetDesc": "50 किमी के भीतर के छोटे किसानों और कर्नाटक भर के किसानों द्वारा सूचियाँ प्रकाशित होते ही ताज़ा उपज यहाँ दिखेगी।"
+    },
+    "nearby": {
+      "title": "नज़दीकी उपज",
+      "pageTitle": "नज़दीकी उपज – KrishiConnect",
+      "heading": "नज़दीकी उपज (50 किमी के भीतर)",
+      "subtitle": "आपके पंजीकृत पते से 50 किमी के भीतर के छोटे किसानों से सीधे ताज़ा उपज।",
+      "dashboardDesc": "आपके स्थान से 50 किमी के भीतर के छोटे किसानों से उपलब्ध ताज़ा उपज।",
+      "buyerLocationIncomplete": "आपका पंजीकृत पता अधूरा है। 50 किमी के भीतर की उपज देखने के लिए अपना गाँव, तालुका, ज़िला या पिन कोड अपडेट करें।",
+      "locationNeededTitle": "नज़दीकी उपज देखने के लिए अपना स्थान पूरा करें",
+      "locationNeededDesc": "हम केवल आपके स्थान से 50 किमी के भीतर सत्यापित छोटे किसानों की उपज दिखाते हैं।",
+      "updateLocationButton": "मेरा स्थान अपडेट करें",
+      "tryBulkButton": "थोक उपज देखें",
+      "emptyTitle": "अभी 50 किमी के भीतर कोई नज़दीकी उपज नहीं है",
+      "emptyDesc": "आपके पते से 50 किमी के भीतर पुष्ट खेत स्थान वाली कोई सक्रिय छोटे किसान सूची नहीं मिली। कर्नाटक भर में थोक उपज देखें।"
+    },
+    "bulk": {
+      "title": "थोक उपज",
+      "pageTitle": "थोक उपज – KrishiConnect",
+      "heading": "कर्नाटक भर में थोक उपज",
+      "subtitle": "कर्नाटक भर के किसानों से बड़ी मात्रा में उपज देखें, जिसमें व्यक्तिगत खेत सूचियाँ और एक ही किसान की संयुक्त सूचियाँ शामिल हैं।",
+      "dashboardDesc": "कर्नाटक भर के किसानों से उपलब्ध बड़ी मात्रा की उपज देखें।",
+      "cropSummaryToggle": "फसल-वार कुल उपलब्ध मात्रा देखें",
+      "emptyTitle": "अभी कोई थोक उपज सूची उपलब्ध नहीं है",
+      "emptyDesc": "कर्नाटक भर के किसानों द्वारा प्रकाशित अनुमान और पुष्ट कटाई सूचियाँ यहाँ दिखेंगी।"
+    },
+    "browse": {
+      "resultsCount": "{count} सूची(याँ) दिख रही हैं",
+      "individualBadge": "व्यक्तिगत",
+      "collectiveBadge": "सामूहिक",
+      "expectedSupplyBadge": "कटाई-पूर्व संभावित आपूर्ति",
+      "confirmedStockBadge": "पुष्ट स्टॉक",
+      "expectedDatePrefix": "संभावित",
+      "harvestedOnPrefix": "कटाई तिथि"
+    },
+    "filters": {
+      "searchPlaceholder": "फसल खोजें (English, ಕನ್ನಡ, हिन्दी)...",
+      "filterButton": "फ़िल्टर",
+      "minQuantityLabel": "न्यूनतम आवश्यक मात्रा",
+      "dateTypeLabel": "तिथि प्रकार",
+      "dateActual": "वास्तविक कटाई तिथि",
+      "dateExpected": "संभावित कटाई तिथि",
+      "availableByLabel": "उपलब्ध होने की अंतिम तिथि",
+      "priceTypeLabel": "मूल्य प्रकार",
+      "priceFixed": "निश्चित संभावित मूल्य",
+      "priceNegotiable": "मोलभाव योग्य / मूल्य दर्ज नहीं",
+      "priceRangeLabel": "मूल्य सीमा (₹ प्रति किग्रा)",
+      "minPricePlaceholder": "न्यूनतम ₹",
+      "maxPricePlaceholder": "अधिकतम ₹",
+      "sortLabel": "क्रमबद्ध करें",
+      "sortOptions": {
+        "latest": "नवीनतम सूचियाँ पहले",
+        "qtyDesc": "सबसे अधिक मात्रा",
+        "qtyAsc": "सबसे कम मात्रा",
+        "priceAsc": "सबसे कम मूल्य",
+        "priceDesc": "सबसे अधिक मूल्य",
+        "nearest": "सबसे नज़दीकी स्थान",
+        "harvestAsc": "सबसे पहली कटाई / उपलब्धता तिथि"
+      },
+      "applyButton": "फ़िल्टर लागू करें",
+      "clearButton": "फ़िल्टर हटाएँ",
+      "noResultsTitle": "आपके फ़िल्टर से कोई सूची मेल नहीं खाती",
+      "noResultsDesc": "फ़िल्टर बदलकर या खोज शब्द हटाकर पुनः प्रयास करें।"
+    },
+    "details": {
+      "pageTitle": "उपज विवरण – KrishiConnect",
+      "listingQtyLabel": "मूल सूची मात्रा",
+      "fulfilmentInfoLabel": "पिकअप और डिलीवरी",
+      "fulfilmentInfoValue": "खेत से पिकअप या किसान के साथ आपसी सहमति से डिलीवरी",
+      "requestToBuyButton": "खरीदने का अनुरोध करें"
+    },
+    "request": {
+      "formHeading": "खरीदने का अनुरोध करें",
+      "formSubtitle": "किसान को खरीद अनुरोध भेजें। संभावित मूल्य वैकल्पिक है — किसान जवाबी प्रस्ताव भेज सकते हैं।",
+      "quantityLabel": "आवश्यक मात्रा",
+      "expectedPriceLabel": "संभावित मूल्य (वैकल्पिक, ₹ प्रति इकाई)",
+      "expectedPricePlaceholder": "मोलभाव के लिए खाली छोड़ें",
+      "fulfilmentLabel": "पिकअप या डिलीवरी प्राथमिकता",
+      "fulfilmentOptions": {
+        "pickup": "खेत से पिकअप",
+        "delivery": "डिलीवरी का अनुरोध"
+      },
+      "messageLabel": "किसान के लिए छोटा संदेश (वैकल्पिक)",
+      "reviewButton": "खरीद अनुरोध की समीक्षा करें",
+      "reviewHeading": "अपने खरीद अनुरोध की समीक्षा करें",
+      "confirmSubmitButton": "पुष्टि करें और अनुरोध भेजें",
+      "successHeading": "खरीद अनुरोध भेजा गया!",
+      "successDesc": "आपका अनुरोध सहेजा गया है और किसान को सूचित कर दिया गया है। किसान के स्वीकार करने पर स्टॉक आरक्षित होगा।",
+      "validation": {
+        "quantityRequired": "कृपया आवश्यक मात्रा दर्ज करें।",
+        "quantityInvalid": "0 से अधिक मान्य मात्रा दर्ज करें।",
+        "exceedsAvailable": "अनुरोधित मात्रा वर्तमान में उपलब्ध स्टॉक से अधिक है।",
+        "priceInvalid": "0 या अधिक मान्य मूल्य दर्ज करें।",
+        "fulfilmentRequired": "कृपया पिकअप या डिलीवरी चुनें।"
+      }
+    },
+    "orderStatuses": {
+      "submitted": "किसान के उत्तर की प्रतीक्षा",
+      "counteroffer": "जवाबी प्रस्ताव प्राप्त",
+      "accepted": "स्वीकृत (स्टॉक आरक्षित)",
+      "confirmed": "ऑर्डर पुष्ट",
+      "completed": "पूर्ण",
+      "rejected": "अस्वीकृत",
+      "cancelled": "रद्द"
+    },
+    "orders": {
+      "pageTitle": "मेरे ऑर्डर – KrishiConnect",
+      "heading": "मेरे खरीद अनुरोध और ऑर्डर",
+      "subtitle": "छोटे किसानों और किसानों की प्रतिक्रियाएँ देखें, जवाबी प्रस्तावों पर मोलभाव करें और ऑर्डर पुष्ट करें।",
+      "emptyTitle": "अभी कोई खरीद अनुरोध या ऑर्डर नहीं है",
+      "emptyDesc": "अपना पहला खरीद अनुरोध भेजने के लिए नज़दीकी उपज या थोक उपज देखें।",
+      "filters": {
+        "pending": "लंबित",
+        "negotiation": "जवाबी प्रस्ताव",
+        "cancelledRejected": "रद्द / अस्वीकृत"
+      },
+      "requestedQtyLabel": "अनुरोधित मात्रा",
+      "agreedQtyLabel": "तय मात्रा",
+      "agreedPriceLabel": "तय मूल्य",
+      "requestedTag": "प्रस्तावित",
+      "requestDateLabel": "अनुरोध तिथि",
+      "counterofferNotice": "किसान ने {qty} {unit} के लिए {price} का प्रस्ताव दिया है। नीचे उत्तर दें।",
+      "viewHistory": "इतिहास देखें",
+      "hideHistory": "इतिहास छिपाएँ",
+      "acceptCounterButton": "जवाबी प्रस्ताव स्वीकार करें",
+      "sendAnotherOffer": "एक और प्रस्ताव भेजें",
+      "rejectButton": "अस्वीकार करें",
+      "confirmOrderButton": "ऑर्डर पुष्ट करें",
+      "cancelOrderButton": "ऑर्डर रद्द करें",
+      "offerUpdated": "प्रस्ताव अपडेट किया गया।",
+      "offerRejectedMsg": "प्रस्ताव अस्वीकार किया गया।",
+      "orderConfirmedMsg": "ऑर्डर पुष्ट किया गया।",
+      "orderCancelledMsg": "ऑर्डर रद्द किया गया और स्टॉक मुक्त किया गया।",
+      "historyActions": {
+        "submitted": "अनुरोध भेजा गया",
+        "accepted": "स्वीकृत",
+        "rejected": "अस्वीकृत",
+        "counteroffer": "जवाबी प्रस्ताव",
+        "confirmed": "ऑर्डर पुष्ट",
+        "completed": "ऑर्डर पूर्ण",
+        "cancelled": "रद्द"
+      }
+    },
+    "notifications": {
+      "pageTitle": "सूचनाएँ – KrishiConnect",
+      "heading": "सूचनाएँ",
+      "subtitle": "नज़दीकी और थोक उपज, किसान की प्रतिक्रिया, जवाबी प्रस्ताव और ऑर्डर पुष्टि के अपडेट।",
+      "markAllReadButton": "सभी को पढ़ा हुआ चिह्नित करें",
+      "markReadButton": "पढ़ा हुआ चिह्नित करें",
+      "openButton": "खोलें",
+      "unreadLabel": "अपठित",
+      "readLabel": "पठित",
+      "emptyTitle": "अभी कोई सूचना नहीं है",
+      "emptyDesc": "नज़दीकी फसल, जवाबी प्रस्ताव और आपके ऑर्डर से जुड़े वास्तविक अपडेट यहाँ दिखेंगे।",
+      "types": {
+        "newNearbyTitle": "नई नज़दीकी उपज: {crop}",
+        "newNearbyBody": "{district} में {crop} उपलब्ध है ({distance} किमी दूर)।",
+        "newBulkTitle": "नई थोक उपज: {crop}",
+        "newBulkBody": "{district} में {crop} के लिए नई थोक सूची उपलब्ध है।",
+        "newPurchaseRequestTitle": "नया खरीद अनुरोध: {crop}",
+        "newPurchaseRequestBody": "{buyerName} ने {quantity} {unit} {crop} का अनुरोध किया है।",
+        "acceptedTitle": "अनुरोध स्वीकृत: {crop}",
+        "acceptedBody": "{sellerName} ने {quantity} {unit} {crop} के लिए आपका अनुरोध स्वीकार किया।",
+        "rejectedTitle": "अनुरोध अस्वीकृत: {crop}",
+        "rejectedBody": "{sellerName} ने {crop} के लिए आपका अनुरोध अस्वीकार किया।",
+        "counterofferTitle": "जवाबी प्रस्ताव प्राप्त: {crop}",
+        "counterofferBody": "{sellerName} ने {quantity} {unit} {crop} के लिए जवाबी प्रस्ताव भेजा है।",
+        "buyerAcceptedTitle": "खरीदार ने ऑर्डर पुष्ट किया: {crop}",
+        "buyerAcceptedBody": "{buyerName} ने {quantity} {unit} {crop} के आपके जवाबी प्रस्ताव को स्वीकार किया।",
+        "confirmedTitle": "ऑर्डर पुष्ट: {crop}",
+        "confirmedBody": "{quantity} {unit} {crop} का आपका ऑर्डर पुष्ट हो गया है।",
+        "completedTitle": "ऑर्डर पूर्ण: {crop}",
+        "completedBody": "{quantity} {unit} {crop} का आपका ऑर्डर पूर्ण हो गया है।",
+        "cancelledTitle": "ऑर्डर रद्द: {crop}",
+        "cancelledBody": "{crop} का ऑर्डर या अनुरोध रद्द कर दिया गया है।"
+      }
+    },
+    "profile": {
+      "pageTitle": "खरीदार प्रोफ़ाइल – KrishiConnect",
+      "heading": "मेरी खरीदार प्रोफ़ाइल और स्थान",
+      "subtitle": "50 किमी के भीतर नज़दीकी उपज सटीक दिखाने के लिए अपना पता अपडेट रखें।",
+      "saveSuccess": "खरीदार प्रोफ़ाइल और स्थान अपडेट किया गया।"
+    },
+    "errors": {
+      "listingUnavailable": "यह सूची अब उपलब्ध नहीं है या पर्याप्त स्टॉक शेष नहीं है।",
+      "requestNotFound": "खरीद अनुरोध नहीं मिला।",
+      "invalidStateTransition": "वर्तमान ऑर्डर स्थिति में यह कार्रवाई नहीं की जा सकती।",
+      "insufficientStock": "इस मात्रा को स्वीकार या पुष्ट करने के लिए पर्याप्त पात्र स्टॉक शेष नहीं है।"
+    }
+  }
+}

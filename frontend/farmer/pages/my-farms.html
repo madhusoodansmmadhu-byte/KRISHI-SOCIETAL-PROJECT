@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n-title="farmerPortal.farms.listPageTitle">My Farms – KrishiConnect</title>
+    <link rel="stylesheet" href="../../shared/css/base.css" />
+    <link rel="stylesheet" href="../../shared/css/onboarding.css" />
+    <link rel="stylesheet" href="../../shared/css/forms.css" />
+    <link rel="stylesheet" href="../../shared/css/dashboard.css" />
+    <link rel="stylesheet" href="../../small-farmer/css/sell-produce.css" />
+    <link rel="stylesheet" href="../css/farmer.css" />
+  </head>
+  <body data-farm-page="list">
+    <header class="kc-topbar">
+      <div class="kc-topbar-inner">
+        <a href="../index.html" class="kc-brand">
+          <img src="../../shared/assets/logo/krishiconnect-logo.svg" alt="" class="kc-brand-logo" />
+          <span data-i18n="common.appName">KrishiConnect</span>
+        </a>
+        <div class="kc-dash-header-actions">
+          <div id="kc-lang-switcher" class="kc-lang-switcher" role="group" data-i18n-aria-label="common.languageLabel"></div>
+          <button type="button" id="kc-logout-btn" class="kc-btn kc-btn-danger-outline">
+            <span data-i18n="common.logout">Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div id="kc-farmer-nav"></div>
+
+    <main id="kc-f-main" class="kc-container kc-f-container" hidden>
+      <div id="kc-page-banner" class="kc-alert" hidden role="alert"></div>
+
+      <section class="kc-card">
+        <div class="kc-my-produce-header">
+          <div>
+            <h1 class="kc-page-title" data-i18n="farmerPortal.farms.listHeading">My Registered Farms</h1>
+            <p class="kc-page-subtitle" data-i18n="farmerPortal.farms.listSubtitle">
+              Manage your owned, leased, or managed farms and cultivated crops.
+            </p>
+          </div>
+          <a href="./add-farm.html" class="kc-btn kc-btn-primary">
+            <span data-i18n="farmerPortal.farms.addButton">Add New Farm</span>
+          </a>
+        </div>
+
+        <div class="kc-field" style="margin-bottom: 1rem;">
+          <label class="kc-label" for="kc-farm-search" data-i18n="farmerPortal.farms.searchLabel">Search Farms</label>
+          <input
+            id="kc-farm-search"
+            type="search"
+            class="kc-input"
+            data-i18n-placeholder="farmerPortal.farms.searchPlaceholder"
+            placeholder="Search by farm name, village, district, or crop..."
+          />
+        </div>
+
+        <div id="kc-farms-feedback" class="kc-alert" hidden role="alert"></div>
+        <div id="kc-farms-list"></div>
+      </section>
+    </main>
+
+    <script type="module" src="../js/farms.js"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="KrishiConnect Logo">
+  <defs>
+    <linearGradient id="kcLeafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#16a34a" />
+      <stop offset="100%" stop-color="#14532d" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#kcLeafGrad)" />
+  <path d="M32 48V26" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
+  <path d="M32 34C23 34 17 28 17 19C26 19 32 25 32 34Z" fill="#dcfce7" />
+  <path d="M32 29C32 20 38 14 47 14C47 23 41 29 32 29Z" fill="#ffffff" />
+  <path d="M21 48H43" stroke="#bbf7d0" stroke-width="3" stroke-linecap="round" />
+</svg>

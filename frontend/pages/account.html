@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n-title="account.pageTitle">Login or Create Account – KrishiConnect</title>
+    <link rel="stylesheet" href="../shared/css/base.css" />
+    <link rel="stylesheet" href="../shared/css/onboarding.css" />
+    <link rel="stylesheet" href="../shared/css/forms.css" />
+  </head>
+  <body>
+    <header class="kc-topbar">
+      <div class="kc-topbar-inner">
+        <a href="../index.html" class="kc-brand">
+          <img src="../shared/assets/logo/krishiconnect-logo.svg" alt="" class="kc-brand-logo" />
+          <span data-i18n="common.appName">KrishiConnect</span>
+        </a>
+        <div
+          id="kc-lang-switcher"
+          class="kc-lang-switcher"
+          role="group"
+          data-i18n-aria-label="common.languageLabel"
+          aria-label="Language"
+        ></div>
+      </div>
+    </header>
+
+    <main class="kc-container">
+      <div id="kc-page-banner" class="kc-alert" hidden role="alert"></div>
+
+      <section class="kc-card">
+        <div class="kc-page-header">
+          <h1 class="kc-page-title" data-i18n="account.heading">Sign in or create a demo account</h1>
+          <p class="kc-page-subtitle" data-i18n="account.subtitle">
+            Use your registered mobile number and password to open your portal, or create a new account.
+          </p>
+        </div>
+
+        <div class="kc-role-banner">
+          <div>
+            <span data-i18n="account.selectedRoleLabel">Selected Portal:</span>
+            <strong id="kc-selected-role-name" class="kc-badge">Small Farmer</strong>
+          </div>
+          <button type="button" id="kc-change-role-btn" class="kc-btn kc-btn-ghost">
+            <span data-i18n="common.changeRole">Change Role</span>
+          </button>
+        </div>
+
+        <div class="kc-account-grid">
+          <!-- Login Panel -->
+          <div class="kc-panel kc-panel-primary">
+            <h2 class="kc-panel-title" data-i18n="account.loginTitle">Login to Existing Account</h2>
+            <p class="kc-panel-desc" data-i18n="account.loginDescription">
+              Enter the mobile number and password registered for this portal.
+            </p>
+
+            <div id="kc-login-error" class="kc-alert kc-alert-error" hidden role="alert"></div>
+
+            <form id="kc-login-form" class="kc-form-grid" novalidate>
+              <div class="kc-field">
+                <label class="kc-label" for="login-mobile">
+                  <span data-i18n="account.mobileLabel">Registered Mobile Number</span>
+                  <span class="kc-required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="login-mobile"
+                  name="mobile"
+                  type="tel"
+                  inputmode="numeric"
+                  maxlength="10"
+                  autocomplete="tel"
+                  class="kc-input"
+                  data-i18n-placeholder="account.mobilePlaceholder"
+                  placeholder="Enter 10-digit mobile number"
+                  required
+                />
+                <span id="login-mobile-error" class="kc-field-error" role="status"></span>
+              </div>
+
+              <div class="kc-field">
+                <label class="kc-label" for="login-password">
+                  <span data-i18n="account.passwordLabel">Password</span>
+                  <span class="kc-required-mark" aria-hidden="true">*</span>
+                </label>
+                <div class="kc-input-group">
+                  <input
+                    id="login-password"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    class="kc-input"
+                    data-i18n-placeholder="account.passwordPlaceholder"
+                    placeholder="Enter your password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="kc-toggle-pw"
+                    data-toggle-password="login-password"
+                    aria-pressed="false"
+                  >
+                    Show
+                  </button>
+                </div>
+                <span id="login-password-error" class="kc-field-error" role="status"></span>
+              </div>
+
+              <button type="submit" class="kc-btn kc-btn-primary kc-btn-lg kc-btn-full">
+                <span data-i18n="account.loginButton">Login to Dashboard</span>
+                <svg class="kc-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+              </button>
+            </form>
+
+            <p class="kc-demo-note" data-i18n="account.demoOtpNote">
+              Demo note: Password sign-in is verified locally in your browser. No real SMS or OTP is sent.
+            </p>
+          </div>
+
+          <!-- Create Account Panel -->
+          <div class="kc-panel">
+            <h2 class="kc-panel-title" data-i18n="account.createTitle">New to KrishiConnect?</h2>
+            <p class="kc-panel-desc" data-i18n="account.createDescription">
+              Create a new demo account for your selected portal in three simple steps.
+            </p>
+
+            <div id="kc-create-error" class="kc-alert kc-alert-error" hidden role="alert"></div>
+
+            <button
+              type="button"
+              id="kc-create-account-btn"
+              class="kc-btn kc-btn-secondary kc-btn-lg kc-btn-full"
+            >
+              <span data-i18n="account.createButton">Create New Account</span>
+              <svg class="kc-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+            </button>
+
+            <p id="kc-account-counts" class="kc-demo-note"></p>
+          </div>
+        </div>
+
+        <div class="kc-actions-row">
+          <button type="button" id="kc-account-back" class="kc-btn kc-btn-secondary">
+            <svg class="kc-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" /></svg>
+            <span data-i18n="common.back">Back</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="../shared/js/onboarding/account.js"></script>
+  </body>
+</html>

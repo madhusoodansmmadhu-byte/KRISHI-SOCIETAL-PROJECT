@@ -3,9 +3,123 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Buyer Portal</title>
+    <title data-i18n-title="dashboard.buyer.pageTitle">Buyer Dashboard – KrishiConnect</title>
+    <link rel="stylesheet" href="../shared/css/base.css" />
+    <link rel="stylesheet" href="../shared/css/onboarding.css" />
+    <link rel="stylesheet" href="../shared/css/dashboard.css" />
+    <link rel="stylesheet" href="./css/buyer.css" />
   </head>
   <body>
-    <main></main>
+    <header class="kc-topbar">
+      <div class="kc-topbar-inner">
+        <a href="./index.html" class="kc-brand">
+          <img src="../shared/assets/logo/krishiconnect-logo.svg" alt="" class="kc-brand-logo" />
+          <span data-i18n="common.appName">KrishiConnect</span>
+        </a>
+        <div class="kc-dash-header-actions">
+          <div id="kc-b-bell-slot"></div>
+          <div
+            id="kc-lang-switcher"
+            class="kc-lang-switcher"
+            role="group"
+            data-i18n-aria-label="common.languageLabel"
+            aria-label="Language"
+          ></div>
+          <button type="button" id="kc-logout-btn" class="kc-btn kc-btn-danger-outline">
+            <span data-i18n="common.logout">Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div id="kc-buyer-nav-desktop"></div>
+
+    <main id="kc-b-main" class="kc-container kc-b-main" hidden>
+      <div id="kc-page-banner" class="kc-alert" hidden role="alert"></div>
+
+      <!-- 1. Welcome, Buyer Name, Registered Location, Profile Shortcut -->
+      <section class="kc-b-hero">
+        <div>
+          <span class="kc-dash-role-pill" data-i18n="roles.buyer.title">Buyer</span>
+          <h1 id="kc-bd-welcome" class="kc-dash-title">Welcome</h1>
+          <p id="kc-bd-location" class="kc-dash-welcome"></p>
+        </div>
+        <div class="kc-b-hero-actions">
+          <a href="./pages/profile.html" class="kc-btn kc-btn-secondary">
+            <span data-i18n="buyerPortal.dashboard.profileShortcut">My Profile</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2 & 3. Nearby Produce & Bulk Produce Marketplace Cards -->
+      <section class="kc-b-market-grid" aria-label="Marketplaces">
+        <article class="kc-b-market-card">
+          <div class="kc-b-market-top">
+            <span class="kc-b-market-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+            </span>
+            <div>
+              <h2 class="kc-b-market-title" data-i18n="buyerPortal.nearby.title">Nearby Produce</h2>
+              <span id="kc-bd-nearby-count" class="kc-b-market-count">0</span>
+            </div>
+          </div>
+          <p class="kc-action-desc" data-i18n="buyerPortal.nearby.dashboardDesc">
+            Fresh produce available from Small Farmers near your location.
+          </p>
+          <a href="./pages/nearby-produce.html" class="kc-btn kc-btn-primary kc-btn-lg kc-btn-full">
+            <span data-i18n="buyerPortal.dashboard.exploreButton">Explore</span>
+          </a>
+        </article>
+
+        <article class="kc-b-market-card">
+          <div class="kc-b-market-top">
+            <span class="kc-b-market-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /></svg>
+            </span>
+            <div>
+              <h2 class="kc-b-market-title" data-i18n="buyerPortal.bulk.title">Bulk Produce</h2>
+              <span id="kc-bd-bulk-count" class="kc-b-market-count">0</span>
+            </div>
+          </div>
+          <p class="kc-action-desc" data-i18n="buyerPortal.bulk.dashboardDesc">
+            Explore larger quantities of produce available from Farmers across Karnataka.
+          </p>
+          <a href="./pages/bulk-produce.html" class="kc-btn kc-btn-primary kc-btn-lg kc-btn-full">
+            <span data-i18n="buyerPortal.dashboard.exploreButton">Explore</span>
+          </a>
+        </article>
+      </section>
+
+      <!-- 4. Recent Orders -->
+      <section class="kc-f-section-card" style="margin-bottom: 1.5rem;" aria-labelledby="kc-bd-orders-heading">
+        <div class="kc-f-section-head">
+          <h2 id="kc-bd-orders-heading" data-i18n="buyerPortal.dashboard.recentOrdersHeading">Recent Orders</h2>
+          <a href="./pages/my-orders.html" class="kc-btn kc-btn-ghost" style="min-height: 34px; padding: 0.25rem 0.65rem;">
+            <span data-i18n="buyerPortal.common.viewAll">View All</span>
+          </a>
+        </div>
+        <div id="kc-bd-recent-orders"></div>
+      </section>
+
+      <!-- 5. Recently Added Produce -->
+      <section aria-labelledby="kc-bd-recent-produce-heading">
+        <div class="kc-f-section-head">
+          <h2 id="kc-bd-recent-produce-heading" data-i18n="buyerPortal.dashboard.recentProduceHeading">
+            Recently Added Produce
+          </h2>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <a href="./pages/nearby-produce.html" class="kc-btn kc-btn-ghost" style="min-height: 34px; padding: 0.25rem 0.65rem;">
+              <span data-i18n="buyerPortal.nearby.title">Nearby Produce</span>
+            </a>
+            <a href="./pages/bulk-produce.html" class="kc-btn kc-btn-ghost" style="min-height: 34px; padding: 0.25rem 0.65rem;">
+              <span data-i18n="buyerPortal.bulk.title">Bulk Produce</span>
+            </a>
+          </div>
+        </div>
+        <div id="kc-bd-recent-produce"></div>
+      </section>
+    </main>
+
+    <div id="kc-buyer-nav-mobile"></div>
+    <script type="module" src="./js/dashboard.js"></script>
   </body>
 </html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n-title="farmerPortal.offers.pageTitle">Buyer Offers &amp; Bids – KrishiConnect</title>
+    <link rel="stylesheet" href="../../shared/css/base.css" />
+    <link rel="stylesheet" href="../../shared/css/onboarding.css" />
+    <link rel="stylesheet" href="../../shared/css/dashboard.css" />
+    <link rel="stylesheet" href="../../small-farmer/css/sell-produce.css" />
+    <link rel="stylesheet" href="../../buyer/css/buyer.css" />
+    <link rel="stylesheet" href="../css/farmer.css" />
+  </head>
+  <body data-farmer-future-page="offers">
+    <header class="kc-topbar">
+      <div class="kc-topbar-inner">
+        <a href="../index.html" class="kc-brand">
+          <img src="../../shared/assets/logo/krishiconnect-logo.svg" alt="" class="kc-brand-logo" />
+          <span data-i18n="common.appName">KrishiConnect</span>
+        </a>
+        <div class="kc-dash-header-actions">
+          <div id="kc-lang-switcher" class="kc-lang-switcher" role="group" data-i18n-aria-label="common.languageLabel"></div>
+          <button type="button" id="kc-logout-btn" class="kc-btn kc-btn-danger-outline"><span data-i18n="common.logout">Logout</span></button>
+        </div>
+      </div>
+    </header>
+    <div id="kc-farmer-nav"></div>
+    <main id="kc-f-main" class="kc-container kc-f-container" hidden>
+      <div id="kc-page-banner" class="kc-alert" hidden role="alert"></div>
+      <section class="kc-card">
+        <div class="kc-page-header">
+          <h1 class="kc-page-title" data-i18n="farmerPortal.offers.heading">Buyer Offers &amp; Bids</h1>
+          <p class="kc-page-subtitle" data-i18n="sellerOffers.subtitle">
+            Respond to incoming Buyer purchase requests, send counteroffers, and manage confirmed orders.
+          </p>
+        </div>
+        <div id="kc-f-offers-feedback" class="kc-alert" hidden role="alert"></div>
+        <div id="kc-f-offers-list"></div>
+      </section>
+    </main>
+    <script type="module" src="../js/future-pages.js"></script>
+  </body>
+</html>

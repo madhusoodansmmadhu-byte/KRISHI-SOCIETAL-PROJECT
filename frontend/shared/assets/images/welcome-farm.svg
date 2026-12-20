@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="400" height="220" role="img" aria-label="KrishiConnect Agriculture Illustration">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f0fdf4" />
+      <stop offset="100%" stop-color="#dcfce7" />
+    </linearGradient>
+    <linearGradient id="hill1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22c55e" />
+      <stop offset="100%" stop-color="#15803d" />
+    </linearGradient>
+    <linearGradient id="hill2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#16a34a" />
+      <stop offset="100%" stop-color="#14532d" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="400" height="220" rx="20" fill="url(#skyGrad)" />
+  <circle cx="325" cy="54" r="24" fill="#fde047" opacity="0.9" />
+  <circle cx="325" cy="54" r="34" fill="#fef08a" opacity="0.4" />
+  <path d="M0 155 Q110 105 225 148 T400 135 L400 220 L0 220 Z" fill="url(#hill1)" opacity="0.9" />
+  <path d="M0 175 Q140 130 270 165 T400 155 L400 220 L0 220 Z" fill="url(#hill2)" />
+  <!-- Crop stalks -->
+  <g stroke="#dcfce7" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <path d="M72 190 V138" />
+    <path d="M72 162 C62 158 58 150 61 143 C68 145 72 152 72 162Z" fill="#bbf7d0" stroke="none" />
+    <path d="M72 154 C82 150 86 142 83 135 C76 137 72 144 72 154Z" fill="#ffffff" stroke="none" />
+    <path d="M120 194 V145" />
+    <path d="M120 168 C110 164 106 156 109 149 C116 151 120 158 120 168Z" fill="#bbf7d0" stroke="none" />
+    <path d="M120 160 C130 156 134 148 131 141 C124 143 120 150 120 160Z" fill="#ffffff" stroke="none" />
+    <path d="M168 192 V142" />
+    <path d="M168 166 C158 162 154 154 157 147 C164 149 168 156 168 166Z" fill="#bbf7d0" stroke="none" />
+    <path d="M168 158 C178 154 182 146 179 139 C172 141 168 148 168 158Z" fill="#ffffff" stroke="none" />
+  </g>
+  <!-- Barn / Market Stall -->
+  <g transform="translate(245, 112)">
+    <rect x="10" y="26" width="76" height="48" rx="4" fill="#ffffff" stroke="#14532d" stroke-width="2.5" />
+    <path d="M2 28 L48 2 L94 28 Z" fill="#15803d" stroke="#14532d" stroke-width="2.5" stroke-linejoin="round" />
+    <rect x="37" y="42" width="22" height="32" rx="2" fill="#dcfce7" stroke="#14532d" stroke-width="2" />
+    <circle cx="48" cy="18" r="5" fill="#fef08a" />
+  </g>
+</svg>

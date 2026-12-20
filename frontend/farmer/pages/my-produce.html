@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n-title="farmerPortal.myProduce.pageTitle">My Produce – KrishiConnect</title>
+    <link rel="stylesheet" href="../../shared/css/base.css" />
+    <link rel="stylesheet" href="../../shared/css/onboarding.css" />
+    <link rel="stylesheet" href="../../shared/css/forms.css" />
+    <link rel="stylesheet" href="../../shared/css/dashboard.css" />
+    <link rel="stylesheet" href="../../small-farmer/css/sell-produce.css" />
+    <link rel="stylesheet" href="../css/farmer.css" />
+  </head>
+  <body>
+    <header class="kc-topbar">
+      <div class="kc-topbar-inner">
+        <a href="../index.html" class="kc-brand">
+          <img src="../../shared/assets/logo/krishiconnect-logo.svg" alt="" class="kc-brand-logo" />
+          <span data-i18n="common.appName">KrishiConnect</span>
+        </a>
+        <div class="kc-dash-header-actions">
+          <div id="kc-lang-switcher" class="kc-lang-switcher" role="group" data-i18n-aria-label="common.languageLabel"></div>
+          <button type="button" id="kc-logout-btn" class="kc-btn kc-btn-danger-outline">
+            <span data-i18n="common.logout">Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div id="kc-farmer-nav"></div>
+
+    <main id="kc-f-main" class="kc-container kc-f-container" hidden>
+      <div id="kc-page-banner" class="kc-alert" hidden role="alert"></div>
+
+      <section class="kc-card">
+        <div class="kc-my-produce-header">
+          <div>
+            <h1 class="kc-page-title" data-i18n="farmerPortal.myProduce.heading">My Produce &amp; Listings</h1>
+            <p class="kc-page-subtitle" data-i18n="farmerPortal.myProduce.subtitle">
+              Filter and manage your individual farm estimates, actual harvest stocks, and combined multi-farm listings.
+            </p>
+          </div>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <a href="./sell-produce.html" class="kc-btn kc-btn-primary">
+              <span data-i18n="farmerPortal.nav.sellProduce">Sell Produce</span>
+            </a>
+            <a href="./combined-selling.html" class="kc-btn kc-btn-secondary">
+              <span data-i18n="farmerPortal.nav.combinedSelling">Combined Selling</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="kc-f-filter-bar">
+          <div class="kc-field">
+            <label class="kc-label" for="flt-type" data-i18n="farmerPortal.myProduce.filterType">Listing Type</label>
+            <select id="flt-type" class="kc-select"></select>
+          </div>
+          <div class="kc-field">
+            <label class="kc-label" for="flt-farm" data-i18n="farmerPortal.myProduce.filterFarm">Farm</label>
+            <select id="flt-farm" class="kc-select"></select>
+          </div>
+          <div class="kc-field">
+            <label class="kc-label" for="flt-crop" data-i18n="farmerPortal.myProduce.filterCrop">Crop</label>
+            <select id="flt-crop" class="kc-select"></select>
+          </div>
+          <div class="kc-field">
+            <label class="kc-label" for="flt-grade" data-i18n="farmerPortal.myProduce.filterGrade">Grade</label>
+            <select id="flt-grade" class="kc-select"></select>
+          </div>
+          <div class="kc-field">
+            <label class="kc-label" for="flt-harvest" data-i18n="farmerPortal.myProduce.filterHarvest">Harvest Status</label>
+            <select id="flt-harvest" class="kc-select"></select>
+          </div>
+          <div class="kc-field">
+            <label class="kc-label" for="flt-visibility" data-i18n="farmerPortal.myProduce.filterVisibility">Visibility</label>
+            <select id="flt-visibility" class="kc-select"></select>
+          </div>
+          <div class="kc-field">
+            <label class="kc-label" for="flt-status" data-i18n="farmerPortal.myProduce.filterStatus">Listing Status</label>
+            <select id="flt-status" class="kc-select"></select>
+          </div>
+          <div class="kc-field" style="justify-content: flex-end;">
+            <button type="button" id="flt-reset" class="kc-btn kc-btn-secondary">
+              <span data-i18n="farmerPortal.myProduce.resetFilters">Reset Filters</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="kc-fmp-feedback" class="kc-alert" hidden role="alert"></div>
+        <div id="kc-fmp-list"></div>
+      </section>
+
+      <!-- History / Details Modal -->
+      <div id="kc-fmp-modal-wrap" class="kc-f-modal-backdrop" hidden>
+        <div class="kc-f-modal" role="dialog" aria-modal="true" aria-labelledby="kc-fmp-modal-title">
+          <div class="kc-review-header">
+            <h2 id="kc-fmp-modal-title" class="kc-review-heading">Details &amp; History</h2>
+            <button type="button" id="kc-fmp-modal-close" class="kc-btn kc-btn-secondary" style="min-height: 36px;">
+              <span data-i18n="farmerPortal.myProduce.closeModal">Close</span>
+            </button>
+          </div>
+          <div id="kc-fmp-modal-body"></div>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="../js/my-produce.js"></script>
+  </body>
+</html>

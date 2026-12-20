@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n-title="roles.pageTitle">Select Your Role – KrishiConnect</title>
+    <link rel="stylesheet" href="../shared/css/base.css" />
+    <link rel="stylesheet" href="../shared/css/onboarding.css" />
+  </head>
+  <body>
+    <header class="kc-topbar">
+      <div class="kc-topbar-inner">
+        <a href="../index.html" class="kc-brand">
+          <img src="../shared/assets/logo/krishiconnect-logo.svg" alt="" class="kc-brand-logo" />
+          <span data-i18n="common.appName">KrishiConnect</span>
+        </a>
+        <div
+          id="kc-lang-switcher"
+          class="kc-lang-switcher"
+          role="group"
+          data-i18n-aria-label="common.languageLabel"
+          aria-label="Language"
+        ></div>
+      </div>
+    </header>
+
+    <main class="kc-container">
+      <div id="kc-page-banner" class="kc-alert" hidden role="alert"></div>
+
+      <section class="kc-card">
+        <div class="kc-page-header">
+          <h1 class="kc-page-title" data-i18n="roles.heading">Who are you joining as?</h1>
+          <p class="kc-page-subtitle" data-i18n="roles.subtitle">
+            Choose the portal that best fits your work. Only one role is selected per account.
+          </p>
+        </div>
+
+        <div id="kc-role-error" class="kc-alert kc-alert-error" hidden role="alert"></div>
+
+        <div class="kc-role-grid" role="radiogroup" data-i18n-aria-label="roles.heading">
+          <button
+            type="button"
+            class="kc-role-card"
+            data-role="small-farmer"
+            role="radio"
+            aria-checked="false"
+          >
+            <span class="kc-role-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21v-7" />
+                <path d="M12 14c-4.5 0-7-2.8-7-7 4.2 0 7 2.5 7 7Z" />
+                <path d="M12 11c0-4.5 2.8-7 7-7 0 4.2-2.5 7-7 7Z" />
+                <path d="M6 21h12" />
+              </svg>
+            </span>
+            <h2 class="kc-role-title" data-i18n="roles.smallFarmer.title">Small Farmer</h2>
+            <p class="kc-role-desc" data-i18n="roles.smallFarmer.description">
+              Cultivate small landholdings, join collective selling groups, and get fair market prices.
+            </p>
+            <span class="kc-role-select-hint">
+              <span data-i18n="roles.smallFarmer.hint">Select Small Farmer</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="kc-role-card"
+            data-role="farmer"
+            role="radio"
+            aria-checked="false"
+          >
+            <span class="kc-role-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 16h12a3 3 0 0 0 3-3V9h-5l-2-4H6v7" />
+                <circle cx="7.5" cy="17.5" r="2.5" />
+                <circle cx="17.5" cy="17.5" r="2.5" />
+                <path d="M2 12h4" />
+              </svg>
+            </span>
+            <h2 class="kc-role-title" data-i18n="roles.farmer.title">Farmer</h2>
+            <p class="kc-role-desc" data-i18n="roles.farmer.description">
+              List farm harvests directly, compare buyer bids, and manage bulk agricultural sales.
+            </p>
+            <span class="kc-role-select-hint">
+              <span data-i18n="roles.farmer.hint">Select Farmer</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="kc-role-card"
+            data-role="buyer"
+            role="radio"
+            aria-checked="false"
+          >
+            <span class="kc-role-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9h18l-1.5 9.5a2 2 0 0 1-2 1.5H6.5a2 2 0 0 1-2-1.5L3 9Z" />
+                <path d="M7 9V6a5 5 0 0 1 10 0v3" />
+                <path d="M9 13h6" />
+              </svg>
+            </span>
+            <h2 class="kc-role-title" data-i18n="roles.buyer.title">Buyer</h2>
+            <p class="kc-role-desc" data-i18n="roles.buyer.description">
+              Source fresh produce directly from farmers and collective groups for personal or business needs.
+            </p>
+            <span class="kc-role-select-hint">
+              <span data-i18n="roles.buyer.hint">Select Buyer</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="kc-actions-row">
+          <button type="button" id="kc-role-back" class="kc-btn kc-btn-secondary">
+            <svg class="kc-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" /></svg>
+            <span data-i18n="common.back">Back</span>
+          </button>
+
+          <button type="button" id="kc-role-continue" class="kc-btn kc-btn-primary kc-btn-lg" disabled>
+            <span data-i18n="roles.continueButton">Continue</span>
+            <svg class="kc-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="../shared/js/onboarding/role-selection.js"></script>
+  </body>
+</html>

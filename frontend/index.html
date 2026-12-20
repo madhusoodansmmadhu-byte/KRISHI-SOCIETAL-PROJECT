@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n-title="welcome.pageTitle">Welcome to KrishiConnect</title>
+    <link rel="stylesheet" href="./shared/css/base.css" />
+    <link rel="stylesheet" href="./shared/css/onboarding.css" />
+  </head>
+  <body>
+    <header class="kc-topbar">
+      <div class="kc-topbar-inner">
+        <a href="./index.html" class="kc-brand">
+          <img src="./shared/assets/logo/krishiconnect-logo.svg" alt="" class="kc-brand-logo" />
+          <span data-i18n="common.appName">KrishiConnect</span>
+        </a>
+        <div
+          id="kc-lang-switcher"
+          class="kc-lang-switcher"
+          role="group"
+          data-i18n-aria-label="common.languageLabel"
+          aria-label="Language"
+        ></div>
+      </div>
+    </header>
+
+    <main class="kc-container kc-container-narrow">
+      <div id="kc-page-banner" class="kc-alert" hidden role="alert"></div>
+
+      <section class="kc-card kc-welcome-card">
+        <div class="kc-welcome-hero">
+          <span class="kc-badge" data-i18n="welcome.badge">Smart Agricultural Marketplace</span>
+
+          <div class="kc-welcome-logo-wrap">
+            <img src="./shared/assets/logo/krishiconnect-logo.svg" alt="" />
+            <span class="kc-welcome-brand-name" data-i18n="common.appName">KrishiConnect</span>
+          </div>
+
+          <img
+            src="./shared/assets/images/welcome-farm.svg"
+            alt="Green agricultural hills and farm market illustration"
+            class="kc-welcome-illustration"
+          />
+
+          <h1 class="kc-page-title" data-i18n="welcome.heading">Welcome to KrishiConnect</h1>
+          <p class="kc-welcome-tagline" data-i18n="welcome.subtitle">
+            Connecting Small Farmers, Farmers, and Buyers directly with simple multilingual onboarding.
+          </p>
+        </div>
+
+        <div class="kc-lang-section">
+          <h2 class="kc-lang-section-title" data-i18n="welcome.selectLanguageHeading">
+            Choose your preferred language
+          </h2>
+
+          <div class="kc-lang-grid" role="group" data-i18n-aria-label="welcome.selectLanguageHeading">
+            <button type="button" class="kc-lang-card" data-lang="en" aria-pressed="true">
+              <span>
+                <span class="kc-lang-native">English</span>
+                <span class="kc-lang-sub" data-i18n="languages.enSub">English</span>
+              </span>
+              <span class="kc-lang-check" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              </span>
+            </button>
+
+            <button type="button" class="kc-lang-card" data-lang="kn" aria-pressed="false">
+              <span>
+                <span class="kc-lang-native">ಕನ್ನಡ</span>
+                <span class="kc-lang-sub" data-i18n="languages.knSub">Kannada</span>
+              </span>
+              <span class="kc-lang-check" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              </span>
+            </button>
+
+            <button type="button" class="kc-lang-card" data-lang="hi" aria-pressed="false">
+              <span>
+                <span class="kc-lang-native">हिन्दी</span>
+                <span class="kc-lang-sub" data-i18n="languages.hiSub">Hindi</span>
+              </span>
+              <span class="kc-lang-check" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              </span>
+            </button>
+          </div>
+
+          <div class="kc-selected-lang-pill" aria-live="polite">
+            <span data-i18n="welcome.selectedLanguagePrefix">Selected language:</span>
+            <strong id="kc-selected-lang-value">English</strong>
+          </div>
+        </div>
+
+        <div class="kc-actions-row" style="justify-content: center;">
+          <button
+            type="button"
+            id="kc-welcome-continue"
+            class="kc-btn kc-btn-primary kc-btn-lg kc-btn-full"
+          >
+            <span data-i18n="welcome.continueButton">Continue to Role Selection</span>
+            <svg class="kc-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+          </button>
+        </div>
+
+        <p class="kc-demo-note" data-i18n="common.demoNotice">
+          Demonstration mode: Accounts are saved locally in this browser using localStorage.
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="./shared/js/onboarding/welcome.js"></script>
+  </body>
+</html>

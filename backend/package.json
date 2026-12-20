@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
+    "test": "node --test tests/*.test.js",
     "lint": "eslint .",
     "format": "prettier --write ."
   },
@@ -14,10 +15,12 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@google/genai": "^3.12.0",
     "@supabase/supabase-js": "^2.120.1",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
   },
   "devDependencies": {
     "eslint": "^10.17.0",

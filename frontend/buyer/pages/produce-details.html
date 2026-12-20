@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n-title="buyerPortal.details.pageTitle">Produce Details – KrishiConnect</title>
+    <link rel="stylesheet" href="../../shared/css/base.css" />
+    <link rel="stylesheet" href="../../shared/css/onboarding.css" />
+    <link rel="stylesheet" href="../../shared/css/forms.css" />
+    <link rel="stylesheet" href="../../shared/css/dashboard.css" />
+    <link rel="stylesheet" href="../../small-farmer/css/sell-produce.css" />
+    <link rel="stylesheet" href="../../farmer/css/farmer.css" />
+    <link rel="stylesheet" href="../css/buyer.css" />
+  </head>
+  <body>
+    <header class="kc-topbar">
+      <div class="kc-topbar-inner">
+        <a href="../index.html" class="kc-brand">
+          <img src="../../shared/assets/logo/krishiconnect-logo.svg" alt="" class="kc-brand-logo" />
+          <span data-i18n="common.appName">KrishiConnect</span>
+        </a>
+        <div class="kc-dash-header-actions">
+          <div id="kc-b-bell-slot"></div>
+          <div id="kc-lang-switcher" class="kc-lang-switcher" role="group" data-i18n-aria-label="common.languageLabel"></div>
+          <button type="button" id="kc-logout-btn" class="kc-btn kc-btn-danger-outline">
+            <span data-i18n="common.logout">Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div id="kc-buyer-nav-desktop"></div>
+
+    <main id="kc-b-main" class="kc-container kc-b-main" hidden>
+      <div id="kc-page-banner" class="kc-alert" hidden role="alert"></div>
+
+      <section id="kc-bdp-unavailable" class="kc-card kc-empty-state" hidden>
+        <p><strong data-i18n="buyerPortal.errors.listingUnavailable">This produce listing is no longer available.</strong></p>
+        <a href="./nearby-produce.html" class="kc-btn kc-btn-primary">
+          <span data-i18n="buyerPortal.nav.browse">Browse</span>
+        </a>
+      </section>
+
+      <section id="kc-bdp-content" class="kc-card" hidden>
+        <div id="kc-bdp-summary"></div>
+
+        <!-- Request to Buy Button -->
+        <div id="kc-bdp-cta-wrap" style="margin-top: 1.25rem;">
+          <button type="button" id="kc-bdp-open-request" class="kc-btn kc-btn-primary kc-btn-lg kc-btn-full">
+            <span data-i18n="buyerPortal.details.requestToBuyButton">Request to Buy</span>
+          </button>
+        </div>
+
+        <!-- Purchase Request Form -->
+        <form id="kc-bdp-request-form" class="kc-sp-panel" hidden novalidate>
+          <h2 class="kc-panel-title" data-i18n="buyerPortal.request.formHeading">Send Purchase Request</h2>
+          <p class="kc-panel-desc" data-i18n="buyerPortal.request.formSubtitle">
+            Submitting a request sends your offer to the farmer without reserving stock until the farmer accepts.
+          </p>
+
+          <div id="kc-bdp-req-error" class="kc-alert kc-alert-error" hidden role="alert"></div>
+
+          <div class="kc-form-grid kc-form-grid-2">
+            <div class="kc-field">
+              <label class="kc-label" for="req-qty">
+                <span data-i18n="buyerPortal.request.quantityLabel">Required Quantity</span>
+                <span class="kc-required-mark" aria-hidden="true">*</span>
+              </label>
+              <input id="req-qty" type="number" step="0.01" min="0.01" class="kc-input" />
+              <span id="req-qty-error" class="kc-field-error" role="status"></span>
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="req-unit" data-i18n="produceDetails.unitLabel">Quantity Unit</label>
+              <select id="req-unit" class="kc-select"></select>
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="req-price">
+                <span data-i18n="buyerPortal.request.expectedPriceLabel">Expected Price per Unit (₹)</span>
+                <span class="kc-optional-tag" data-i18n="common.optional">Optional</span>
+              </label>
+              <input id="req-price" type="number" step="0.5" min="0" class="kc-input" data-i18n-placeholder="buyerPortal.request.expectedPricePlaceholder" placeholder="Leave blank if open to farmer quote" />
+              <span id="req-price-error" class="kc-field-error" role="status"></span>
+            </div>
+
+            <div class="kc-field">
+              <span class="kc-label">
+                <span data-i18n="buyerPortal.request.fulfilmentLabel">Pickup or Delivery Preference</span>
+                <span class="kc-required-mark" aria-hidden="true">*</span>
+              </span>
+              <div class="kc-radio-group kc-radio-group-2">
+                <label class="kc-radio-card">
+                  <input type="radio" name="req-fulfilment" value="pickup" />
+                  <span data-i18n="buyerPortal.request.fulfilmentOptions.pickup">Farm / Collection Pickup</span>
+                </label>
+                <label class="kc-radio-card">
+                  <input type="radio" name="req-fulfilment" value="delivery" />
+                  <span data-i18n="buyerPortal.request.fulfilmentOptions.delivery">Delivery Needed</span>
+                </label>
+              </div>
+              <span id="req-fulfilment-error" class="kc-field-error" role="status"></span>
+            </div>
+
+            <div class="kc-field kc-form-col-span-2">
+              <label class="kc-label" for="req-message">
+                <span data-i18n="buyerPortal.request.messageLabel">Short Message to Farmer</span>
+                <span class="kc-optional-tag" data-i18n="common.optional">Optional</span>
+              </label>
+              <textarea id="req-message" class="kc-textarea" maxlength="300"></textarea>
+            </div>
+          </div>
+
+          <div class="kc-actions-row">
+            <button type="button" id="kc-bdp-cancel-form" class="kc-btn kc-btn-secondary">
+              <span data-i18n="myProduce.confirmDeleteCancel">Cancel</span>
+            </button>
+            <button type="submit" class="kc-btn kc-btn-primary kc-btn-lg">
+              <span data-i18n="buyerPortal.request.reviewButton">Review Request</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Simple Review Step Before Submission -->
+        <div id="kc-bdp-review-box" class="kc-sp-panel" hidden>
+          <h2 class="kc-panel-title" data-i18n="buyerPortal.request.reviewHeading">Confirm Your Purchase Request</h2>
+          <dl id="kc-bdp-review-dl" class="kc-review-dl"></dl>
+          <div class="kc-actions-row">
+            <button type="button" id="kc-bdp-edit-req" class="kc-btn kc-btn-secondary">
+              <span data-i18n="common.edit">Edit</span>
+            </button>
+            <button type="button" id="kc-bdp-confirm-submit" class="kc-btn kc-btn-primary kc-btn-lg">
+              <span data-i18n="buyerPortal.request.confirmSubmitButton">Submit Request</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Submission Success -->
+        <div id="kc-bdp-success-box" class="kc-success-panel" hidden>
+          <div class="kc-success-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12" /></svg>
+          </div>
+          <h2 class="kc-page-title" data-i18n="buyerPortal.request.successHeading">Purchase Request Sent!</h2>
+          <p class="kc-page-subtitle" data-i18n="buyerPortal.request.successDesc">
+            Your request has been sent to the farmer. Check My Orders to track their response or counteroffer.
+          </p>
+          <div class="kc-sp-btn-group" style="margin-top: 1.25rem;">
+            <a href="./my-orders.html" class="kc-btn kc-btn-primary kc-btn-lg">
+              <span data-i18n="buyerPortal.nav.orders">My Orders</span>
+            </a>
+            <a id="kc-bdp-back-browse" href="./nearby-produce.html" class="kc-btn kc-btn-secondary kc-btn-lg">
+              <span data-i18n="buyerPortal.nav.browse">Browse</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="kc-actions-row">
+          <a id="kc-bdp-back-link" href="./nearby-produce.html" class="kc-btn kc-btn-secondary">
+            <span data-i18n="common.back">Back</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <div id="kc-buyer-nav-mobile"></div>
+    <script type="module" src="../js/produce-details.js"></script>
+  </body>
+</html>

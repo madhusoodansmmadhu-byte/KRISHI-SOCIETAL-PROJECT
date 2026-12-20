@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n-title="registration.pageTitle">Registration – KrishiConnect</title>
+    <link rel="stylesheet" href="../shared/css/base.css" />
+    <link rel="stylesheet" href="../shared/css/onboarding.css" />
+    <link rel="stylesheet" href="../shared/css/forms.css" />
+  </head>
+  <body>
+    <header class="kc-topbar">
+      <div class="kc-topbar-inner">
+        <a href="../index.html" class="kc-brand">
+          <img src="../shared/assets/logo/krishiconnect-logo.svg" alt="" class="kc-brand-logo" />
+          <span data-i18n="common.appName">KrishiConnect</span>
+        </a>
+        <div
+          id="kc-lang-switcher"
+          class="kc-lang-switcher"
+          role="group"
+          data-i18n-aria-label="common.languageLabel"
+          aria-label="Language"
+        ></div>
+      </div>
+    </header>
+
+    <main class="kc-container kc-container-narrow">
+      <div id="kc-page-banner" class="kc-alert" hidden role="alert"></div>
+
+      <section class="kc-card">
+        <div class="kc-role-banner">
+          <div>
+            <span data-i18n="account.selectedRoleLabel">Selected Portal:</span>
+            <strong id="kc-reg-role-badge" class="kc-badge">Small Farmer</strong>
+          </div>
+          <span id="kc-step-counter" class="kc-step-counter">Step 1 of 3</span>
+        </div>
+
+        <div class="kc-stepper" aria-label="Registration progress">
+          <ol class="kc-step-list">
+            <li id="kc-stepper-item-1" class="kc-step-item is-active">
+              <div class="kc-step-bar"></div>
+              <span class="kc-step-label" data-i18n="registration.steps.step1Short">Personal</span>
+            </li>
+            <li id="kc-stepper-item-2" class="kc-step-item">
+              <div class="kc-step-bar"></div>
+              <span class="kc-step-label" data-i18n="registration.steps.step2Short">Address</span>
+            </li>
+            <li id="kc-stepper-item-3" class="kc-step-item">
+              <div class="kc-step-bar"></div>
+              <span class="kc-step-label" data-i18n="registration.steps.step3Short">Role Details</span>
+            </li>
+          </ol>
+        </div>
+
+        <div id="kc-reg-error" class="kc-alert kc-alert-error" hidden role="alert"></div>
+
+        <form id="kc-registration-form" novalidate>
+          <!-- Step 1: Account & Personal Information -->
+          <div id="kc-step-1">
+            <div class="kc-page-header">
+              <h1 class="kc-page-title" data-i18n="registration.step1.heading">
+                Account &amp; Personal Information
+              </h1>
+              <p class="kc-page-subtitle" data-i18n="registration.step1.subtitle">
+                Enter your basic contact details and choose a password.
+              </p>
+            </div>
+
+            <div class="kc-form-grid kc-form-grid-2">
+              <div class="kc-field kc-form-col-span-2">
+                <label class="kc-label" for="reg-fullName">
+                  <span data-i18n="registration.step1.fullNameLabel">Full Name</span>
+                  <span class="kc-required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="reg-fullName"
+                  name="fullName"
+                  type="text"
+                  autocomplete="name"
+                  class="kc-input"
+                  data-i18n-placeholder="registration.step1.fullNamePlaceholder"
+                  placeholder="Enter your full name"
+                />
+                <span id="reg-fullName-error" class="kc-field-error" role="status"></span>
+              </div>
+
+              <div class="kc-field">
+                <label class="kc-label" for="reg-mobile">
+                  <span data-i18n="registration.step1.mobileLabel">Mobile Number</span>
+                  <span class="kc-required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="reg-mobile"
+                  name="mobile"
+                  type="tel"
+                  inputmode="numeric"
+                  maxlength="10"
+                  autocomplete="tel"
+                  class="kc-input"
+                  data-i18n-placeholder="registration.step1.mobilePlaceholder"
+                  placeholder="10-digit mobile number"
+                />
+                <span class="kc-field-hint" data-i18n="registration.step1.mobileHint">
+                  Used for login. Each mobile number can register only once.
+                </span>
+                <span id="reg-mobile-error" class="kc-field-error" role="status"></span>
+              </div>
+
+              <div class="kc-field">
+                <label class="kc-label" for="reg-email">
+                  <span data-i18n="registration.step1.emailLabel">Email Address</span>
+                  <span class="kc-optional-tag" data-i18n="common.optional">Optional</span>
+                </label>
+                <input
+                  id="reg-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  class="kc-input"
+                  data-i18n-placeholder="registration.step1.emailPlaceholder"
+                  placeholder="name@example.com (optional)"
+                />
+                <span id="reg-email-error" class="kc-field-error" role="status"></span>
+              </div>
+
+              <div class="kc-field">
+                <label class="kc-label" for="reg-password">
+                  <span data-i18n="registration.step1.passwordLabel">Password</span>
+                  <span class="kc-required-mark" aria-hidden="true">*</span>
+                </label>
+                <div class="kc-input-group">
+                  <input
+                    id="reg-password"
+                    name="password"
+                    type="password"
+                    autocomplete="new-password"
+                    class="kc-input"
+                    data-i18n-placeholder="registration.step1.passwordPlaceholder"
+                    placeholder="Minimum 6 characters"
+                  />
+                  <button
+                    type="button"
+                    class="kc-toggle-pw"
+                    data-toggle-password="reg-password"
+                    aria-pressed="false"
+                  >
+                    Show
+                  </button>
+                </div>
+                <span id="reg-password-error" class="kc-field-error" role="status"></span>
+              </div>
+
+              <div class="kc-field">
+                <label class="kc-label" for="reg-confirmPassword">
+                  <span data-i18n="registration.step1.confirmPasswordLabel">Confirm Password</span>
+                  <span class="kc-required-mark" aria-hidden="true">*</span>
+                </label>
+                <div class="kc-input-group">
+                  <input
+                    id="reg-confirmPassword"
+                    name="confirmPassword"
+                    type="password"
+                    autocomplete="new-password"
+                    class="kc-input"
+                    data-i18n-placeholder="registration.step1.confirmPasswordPlaceholder"
+                    placeholder="Re-enter your password"
+                  />
+                  <button
+                    type="button"
+                    class="kc-toggle-pw"
+                    data-toggle-password="reg-confirmPassword"
+                    aria-pressed="false"
+                  >
+                    Show
+                  </button>
+                </div>
+                <span id="reg-confirmPassword-error" class="kc-field-error" role="status"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Complete Address -->
+          <div id="kc-step-2" hidden>
+            <div class="kc-page-header">
+              <h1 class="kc-page-title" data-i18n="registration.step2.heading">Complete Address</h1>
+              <p class="kc-page-subtitle" data-i18n="registration.step2.subtitle">
+                Provide your residential or farm/business address details.
+              </p>
+            </div>
+
+            <div class="kc-form-grid kc-form-grid-2">
+              <div class="kc-field">
+                <label class="kc-label" for="reg-doorNumber">
+                  <span data-i18n="registration.step2.doorNumberLabel">House / Door Number</span>
+                  <span class="kc-required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="reg-doorNumber"
+                  name="doorNumber"
+                  type="text"
+                  class="kc-input"
+                  data-i18n-placeholder="registration.step2.doorNumberPlaceholder"
+                  placeholder="e.g., #12, 2nd Cross"
+                />
+                <span id="reg-doorNumber-error" class="kc-field-error" role="status"></span>
+              </div>
+
+              <div class="kc-field">
+                <label class="kc-label" for="reg-street">
+                  <span data-i18n="registration.step2.streetLabel">Street / Area</span>
+                  <span class="kc-required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="reg-street"
+                  name="street"
+                  type="text"
+                  class="kc-input"
+                  data-i18n-placeholder="registration.step2.streetPlaceholder"
+                  placeholder="Street or locality name"
+                />
+                <span id="reg-street-error" class="kc-field-error" role="status"></span>
+              </div>
+
+              <div class="kc-field">
+                <label class="kc-label" for="reg-villageCity">
+                  <span data-i18n="registration.step2.villageCityLabel">Village / Town / City</span>
+                  <span class="kc-required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="reg-villageCity"
+                  name="villageCity"
+                  type="text"
+                  class="kc-input"
+                  data-i18n-placeholder="registration.step2.villageCityPlaceholder"
+                  placeholder="Enter village, town, or city"
+                />
+                <span id="reg-villageCity-error" class="kc-field-error" role="status"></span>
+              </div>
+
+              <div class="kc-field">
+                <label class="kc-label" for="reg-taluk">
+                  <span data-i18n="registration.step2.talukLabel">Taluk</span>
+                  <span class="kc-required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="reg-taluk"
+                  name="taluk"
+                  type="text"
+                  class="kc-input"
+                  data-i18n-placeholder="registration.step2.talukPlaceholder"
+                  placeholder="Enter taluk name"
+                />
+                <span id="reg-taluk-error" class="kc-field-error" role="status"></span>
+              </div>
+
+              <div class="kc-field">
+                <label class="kc-label" for="reg-district">
+                  <span data-i18n="registration.step2.districtLabel">District</span>
+                  <span class="kc-required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="reg-district"
+                  name="district"
+                  type="text"
+                  class="kc-input"
+                  data-i18n-placeholder="registration.step2.districtPlaceholder"
+                  placeholder="Enter district name"
+                />
+                <span id="reg-district-error" class="kc-field-error" role="status"></span>
+              </div>
+
+              <div class="kc-field">
+                <label class="kc-label" for="reg-state">
+                  <span data-i18n="registration.step2.stateLabel">State</span>
+                  <span class="kc-required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="reg-state"
+                  name="state"
+                  type="text"
+                  class="kc-input"
+                  data-i18n-placeholder="registration.step2.statePlaceholder"
+                  placeholder="Enter state name"
+                />
+                <span id="reg-state-error" class="kc-field-error" role="status"></span>
+              </div>
+
+              <div class="kc-field">
+                <label class="kc-label" for="reg-pinCode">
+                  <span data-i18n="registration.step2.pinCodeLabel">PIN Code</span>
+                  <span class="kc-required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="reg-pinCode"
+                  name="pinCode"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="6"
+                  class="kc-input"
+                  data-i18n-placeholder="registration.step2.pinCodePlaceholder"
+                  placeholder="6-digit PIN code"
+                />
+                <span id="reg-pinCode-error" class="kc-field-error" role="status"></span>
+              </div>
+
+              <div class="kc-field">
+                <label class="kc-label" for="reg-landmark">
+                  <span data-i18n="registration.step2.landmarkLabel">Nearby Landmark</span>
+                  <span class="kc-optional-tag" data-i18n="common.optional">Optional</span>
+                </label>
+                <input
+                  id="reg-landmark"
+                  name="landmark"
+                  type="text"
+                  class="kc-input"
+                  data-i18n-placeholder="registration.step2.landmarkPlaceholder"
+                  placeholder="School, temple, bus stop (optional)"
+                />
+                <span id="reg-landmark-error" class="kc-field-error" role="status"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Role-Specific Information -->
+          <div id="kc-step-3" hidden>
+            <div class="kc-page-header">
+              <h1 id="kc-step3-heading" class="kc-page-title">Farm Details</h1>
+              <p id="kc-step3-subtitle" class="kc-page-subtitle">
+                Tell us your total farming land area.
+              </p>
+            </div>
+
+            <!-- Small Farmer & Farmer Fields -->
+            <div id="kc-step3-farmer" class="kc-form-grid kc-form-grid-2">
+              <div class="kc-field">
+                <label class="kc-label" for="reg-landArea">
+                  <span data-i18n="registration.step3.landAreaLabel">Farming Land Area</span>
+                  <span class="kc-required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="reg-landArea"
+                  name="landArea"
+                  type="number"
+                  step="0.01"
+                  min="0.01"
+                  inputmode="decimal"
+                  class="kc-input"
+                  data-i18n-placeholder="registration.step3.landAreaPlaceholder"
+                  placeholder="e.g., 2.5"
+                />
+                <span id="reg-landArea-error" class="kc-field-error" role="status"></span>
+              </div>
+
+              <div class="kc-field">
+                <span class="kc-label">
+                  <span data-i18n="registration.step3.landUnitLabel">Land Area Unit</span>
+                  <span class="kc-required-mark" aria-hidden="true">*</span>
+                </span>
+                <div class="kc-radio-group kc-radio-group-2" id="reg-landUnit">
+                  <label class="kc-radio-card">
+                    <input type="radio" name="landUnit" value="acre" checked />
+                    <span data-i18n="registration.step3.units.acre">Acre</span>
+                  </label>
+                  <label class="kc-radio-card">
+                    <input type="radio" name="landUnit" value="hectare" />
+                    <span data-i18n="registration.step3.units.hectare">Hectare</span>
+                  </label>
+                </div>
+                <span id="reg-landUnit-error" class="kc-field-error" role="status"></span>
+              </div>
+            </div>
+
+            <!-- Buyer Fields -->
+            <div id="kc-step3-buyer" class="kc-form-grid" hidden>
+              <div class="kc-field">
+                <span class="kc-label">
+                  <span data-i18n="registration.step3.buyerTypeLabel">Buyer Type</span>
+                  <span class="kc-required-mark" aria-hidden="true">*</span>
+                </span>
+                <div class="kc-radio-group kc-radio-group-2" id="reg-buyerType">
+                  <label class="kc-radio-card">
+                    <input type="radio" name="buyerType" value="individual" />
+                    <span data-i18n="registration.step3.buyerTypes.individual">Individual</span>
+                  </label>
+                  <label class="kc-radio-card">
+                    <input type="radio" name="buyerType" value="business" />
+                    <span data-i18n="registration.step3.buyerTypes.business">Business</span>
+                  </label>
+                </div>
+                <span id="reg-buyerType-error" class="kc-field-error" role="status"></span>
+              </div>
+
+              <div id="kc-buyer-business-fields" class="kc-conditional-box kc-form-grid kc-form-grid-2" hidden>
+                <div class="kc-field">
+                  <label class="kc-label" for="reg-businessName">
+                    <span data-i18n="registration.step3.businessNameLabel">Business / Shop Name</span>
+                    <span class="kc-required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="reg-businessName"
+                    name="businessName"
+                    type="text"
+                    class="kc-input"
+                    data-i18n-placeholder="registration.step3.businessNamePlaceholder"
+                    placeholder="Enter shop or business name"
+                  />
+                  <span id="reg-businessName-error" class="kc-field-error" role="status"></span>
+                </div>
+
+                <div class="kc-field">
+                  <label class="kc-label" for="reg-businessCategory">
+                    <span data-i18n="registration.step3.businessCategoryLabel">Business Category</span>
+                    <span class="kc-required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="reg-businessCategory" name="businessCategory" class="kc-select">
+                    <option value="" data-i18n="registration.step3.businessCategoryPlaceholder">
+                      Select a business category
+                    </option>
+                    <option value="retailer" data-i18n="registration.step3.categories.retailer">
+                      Retailer
+                    </option>
+                    <option value="hotel" data-i18n="registration.step3.categories.hotel">
+                      Hotel
+                    </option>
+                    <option value="restaurant" data-i18n="registration.step3.categories.restaurant">
+                      Restaurant
+                    </option>
+                    <option value="supermarket" data-i18n="registration.step3.categories.supermarket">
+                      Supermarket
+                    </option>
+                    <option value="wholesaler" data-i18n="registration.step3.categories.wholesaler">
+                      Wholesaler
+                    </option>
+                    <option value="other" data-i18n="registration.step3.categories.other">
+                      Other
+                    </option>
+                  </select>
+                  <span id="reg-businessCategory-error" class="kc-field-error" role="status"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kc-actions-row">
+            <button type="button" id="kc-reg-back" class="kc-btn kc-btn-secondary">
+              <svg class="kc-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" /></svg>
+              <span data-i18n="common.back">Back</span>
+            </button>
+
+            <button type="submit" id="kc-reg-next" class="kc-btn kc-btn-primary kc-btn-lg">
+              <span data-i18n="common.continue">Continue</span>
+              <svg class="kc-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="../shared/js/onboarding/registration.js"></script>
+  </body>
+</html>

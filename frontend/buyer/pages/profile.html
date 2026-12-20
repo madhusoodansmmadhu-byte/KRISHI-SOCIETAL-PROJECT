@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n-title="buyerPortal.profile.pageTitle">Buyer Profile – KrishiConnect</title>
+    <link rel="stylesheet" href="../../shared/css/base.css" />
+    <link rel="stylesheet" href="../../shared/css/onboarding.css" />
+    <link rel="stylesheet" href="../../shared/css/forms.css" />
+    <link rel="stylesheet" href="../../shared/css/dashboard.css" />
+    <link rel="stylesheet" href="../../farmer/css/farmer.css" />
+    <link rel="stylesheet" href="../css/buyer.css" />
+  </head>
+  <body>
+    <header class="kc-topbar">
+      <div class="kc-topbar-inner">
+        <a href="../index.html" class="kc-brand">
+          <img src="../../shared/assets/logo/krishiconnect-logo.svg" alt="" class="kc-brand-logo" />
+          <span data-i18n="common.appName">KrishiConnect</span>
+        </a>
+        <div class="kc-dash-header-actions">
+          <div id="kc-b-bell-slot"></div>
+          <div id="kc-lang-switcher" class="kc-lang-switcher" role="group" data-i18n-aria-label="common.languageLabel"></div>
+          <button type="button" id="kc-logout-btn" class="kc-btn kc-btn-danger-outline">
+            <span data-i18n="common.logout">Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div id="kc-buyer-nav-desktop"></div>
+
+    <main id="kc-b-main" class="kc-container kc-container-narrow kc-b-main" hidden>
+      <div id="kc-page-banner" class="kc-alert" hidden role="alert"></div>
+
+      <section class="kc-card">
+        <div class="kc-my-produce-header">
+          <div>
+            <h1 class="kc-page-title" data-i18n="buyerPortal.profile.heading">Buyer Profile</h1>
+            <p class="kc-page-subtitle" data-i18n="buyerPortal.profile.subtitle">
+              Your registered location is used to find Nearby Produce within 50 km.
+            </p>
+          </div>
+          <button type="button" id="kc-bp-edit-btn" class="kc-btn kc-btn-secondary">
+            <span data-i18n="common.edit">Edit</span>
+          </button>
+        </div>
+
+        <div id="kc-bp-feedback" class="kc-alert" hidden role="alert"></div>
+
+        <!-- Read View -->
+        <div id="kc-bp-view">
+          <dl id="kc-bp-dl" class="kc-review-dl"></dl>
+        </div>
+
+        <!-- Edit Form -->
+        <form id="kc-bp-form" hidden novalidate>
+          <div class="kc-form-grid kc-form-grid-2">
+            <div class="kc-field">
+              <label class="kc-label" for="bp-fullName">
+                <span data-i18n="registration.step1.fullNameLabel">Full Name</span>
+                <span class="kc-required-mark" aria-hidden="true">*</span>
+              </label>
+              <input id="bp-fullName" type="text" class="kc-input" />
+              <span id="bp-fullName-error" class="kc-field-error" role="status"></span>
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="bp-email">
+                <span data-i18n="registration.step1.emailLabel">Email Address</span>
+                <span class="kc-optional-tag" data-i18n="common.optional">Optional</span>
+              </label>
+              <input id="bp-email" type="email" class="kc-input" />
+              <span id="bp-email-error" class="kc-field-error" role="status"></span>
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="bp-doorNumber">
+                <span data-i18n="registration.step2.doorNumberLabel">House / Door Number</span>
+                <span class="kc-required-mark" aria-hidden="true">*</span>
+              </label>
+              <input id="bp-doorNumber" type="text" class="kc-input" />
+              <span id="bp-doorNumber-error" class="kc-field-error" role="status"></span>
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="bp-street">
+                <span data-i18n="registration.step2.streetLabel">Street / Area</span>
+                <span class="kc-required-mark" aria-hidden="true">*</span>
+              </label>
+              <input id="bp-street" type="text" class="kc-input" />
+              <span id="bp-street-error" class="kc-field-error" role="status"></span>
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="bp-villageCity">
+                <span data-i18n="registration.step2.villageCityLabel">Village / Town / City</span>
+                <span class="kc-required-mark" aria-hidden="true">*</span>
+              </label>
+              <input id="bp-villageCity" type="text" class="kc-input" />
+              <span id="bp-villageCity-error" class="kc-field-error" role="status"></span>
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="bp-taluk">
+                <span data-i18n="registration.step2.talukLabel">Taluk</span>
+                <span class="kc-required-mark" aria-hidden="true">*</span>
+              </label>
+              <input id="bp-taluk" type="text" class="kc-input" />
+              <span id="bp-taluk-error" class="kc-field-error" role="status"></span>
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="bp-district">
+                <span data-i18n="registration.step2.districtLabel">District</span>
+                <span class="kc-required-mark" aria-hidden="true">*</span>
+              </label>
+              <input id="bp-district" type="text" class="kc-input" />
+              <span id="bp-district-error" class="kc-field-error" role="status"></span>
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="bp-state">
+                <span data-i18n="registration.step2.stateLabel">State</span>
+                <span class="kc-required-mark" aria-hidden="true">*</span>
+              </label>
+              <input id="bp-state" type="text" class="kc-input" />
+              <span id="bp-state-error" class="kc-field-error" role="status"></span>
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="bp-pinCode">
+                <span data-i18n="registration.step2.pinCodeLabel">PIN Code</span>
+                <span class="kc-required-mark" aria-hidden="true">*</span>
+              </label>
+              <input id="bp-pinCode" type="text" inputmode="numeric" maxlength="6" class="kc-input" />
+              <span id="bp-pinCode-error" class="kc-field-error" role="status"></span>
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="bp-lang" data-i18n="common.languageLabel">Language</label>
+              <select id="bp-lang" class="kc-select">
+                <option value="en">English</option>
+                <option value="kn">ಕನ್ನಡ</option>
+                <option value="hi">हिन्दी</option>
+              </select>
+            </div>
+
+            <div class="kc-field kc-form-col-span-2">
+              <span class="kc-label" data-i18n="registration.step3.buyerTypeLabel">Buyer Type</span>
+              <div class="kc-radio-group kc-radio-group-2">
+                <label class="kc-radio-card">
+                  <input type="radio" name="bp-buyerType" value="individual" />
+                  <span data-i18n="registration.step3.buyerTypes.individual">Individual</span>
+                </label>
+                <label class="kc-radio-card">
+                  <input type="radio" name="bp-buyerType" value="business" />
+                  <span data-i18n="registration.step3.buyerTypes.business">Business</span>
+                </label>
+              </div>
+            </div>
+
+            <div id="kc-bp-business-wrap" class="kc-conditional-box kc-form-col-span-2 kc-form-grid kc-form-grid-2" hidden>
+              <div class="kc-field">
+                <label class="kc-label" for="bp-businessName" data-i18n="registration.step3.businessNameLabel">Business / Shop Name</label>
+                <input id="bp-businessName" type="text" class="kc-input" />
+                <span id="bp-businessName-error" class="kc-field-error" role="status"></span>
+              </div>
+              <div class="kc-field">
+                <label class="kc-label" for="bp-businessCategory" data-i18n="registration.step3.businessCategoryLabel">Business Category</label>
+                <select id="bp-businessCategory" class="kc-select">
+                  <option value="" data-i18n="registration.step3.businessCategoryPlaceholder">Select a business category</option>
+                  <option value="retailer" data-i18n="registration.step3.categories.retailer">Retailer</option>
+                  <option value="hotel" data-i18n="registration.step3.categories.hotel">Hotel</option>
+                  <option value="restaurant" data-i18n="registration.step3.categories.restaurant">Restaurant</option>
+                  <option value="supermarket" data-i18n="registration.step3.categories.supermarket">Supermarket</option>
+                  <option value="wholesaler" data-i18n="registration.step3.categories.wholesaler">Wholesaler</option>
+                  <option value="other" data-i18n="registration.step3.categories.other">Other</option>
+                </select>
+                <span id="bp-businessCategory-error" class="kc-field-error" role="status"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="kc-actions-row">
+            <button type="button" id="kc-bp-cancel" class="kc-btn kc-btn-secondary">
+              <span data-i18n="myProduce.confirmDeleteCancel">Cancel</span>
+            </button>
+            <button type="submit" class="kc-btn kc-btn-primary kc-btn-lg">
+              <span data-i18n="produceDetails.saveChangesButton">Save Changes</span>
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <div id="kc-buyer-nav-mobile"></div>
+    <script type="module" src="../js/profile.js"></script>
+  </body>
+</html>

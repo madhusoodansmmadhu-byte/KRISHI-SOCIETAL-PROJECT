@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n-title="farmerPortal.farms.editPageTitle">Edit Farm – KrishiConnect</title>
+    <link rel="stylesheet" href="../../shared/css/base.css" />
+    <link rel="stylesheet" href="../../shared/css/onboarding.css" />
+    <link rel="stylesheet" href="../../shared/css/forms.css" />
+    <link rel="stylesheet" href="../../shared/css/dashboard.css" />
+    <link rel="stylesheet" href="../../small-farmer/css/sell-produce.css" />
+    <link rel="stylesheet" href="../css/farmer.css" />
+  </head>
+  <body data-farm-page="edit">
+    <header class="kc-topbar">
+      <div class="kc-topbar-inner">
+        <a href="../index.html" class="kc-brand">
+          <img src="../../shared/assets/logo/krishiconnect-logo.svg" alt="" class="kc-brand-logo" />
+          <span data-i18n="common.appName">KrishiConnect</span>
+        </a>
+        <div class="kc-dash-header-actions">
+          <div id="kc-lang-switcher" class="kc-lang-switcher" role="group" data-i18n-aria-label="common.languageLabel"></div>
+          <button type="button" id="kc-logout-btn" class="kc-btn kc-btn-danger-outline">
+            <span data-i18n="common.logout">Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div id="kc-farmer-nav"></div>
+
+    <main id="kc-f-main" class="kc-container kc-container-narrow" hidden>
+      <div id="kc-page-banner" class="kc-alert" hidden role="alert"></div>
+
+      <section class="kc-card">
+        <div class="kc-page-header">
+          <h1 class="kc-page-title" data-i18n="farmerPortal.farms.editHeading">Edit Farm Details</h1>
+          <p class="kc-page-subtitle" data-i18n="farmerPortal.farms.formSubtitle">
+            Add farm location, cultivated area, management type, and crops grown.
+          </p>
+        </div>
+
+        <div id="kc-farm-form-error" class="kc-alert kc-alert-error" hidden role="alert"></div>
+
+        <form id="kc-farm-form" novalidate>
+          <div class="kc-form-grid kc-form-grid-2">
+            <div class="kc-field">
+              <label class="kc-label" for="farm-name">
+                <span data-i18n="farmerPortal.farms.nameLabel">Farm Name</span>
+                <span class="kc-required-mark" aria-hidden="true">*</span>
+              </label>
+              <input id="farm-name" type="text" class="kc-input" />
+              <span id="farm-name-error" class="kc-field-error" role="status"></span>
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="farm-farmCode">
+                <span data-i18n="farmerPortal.farms.codeLabel">Farm ID / Code</span>
+                <span class="kc-optional-tag" data-i18n="common.optional">Optional</span>
+              </label>
+              <input id="farm-farmCode" type="text" class="kc-input" />
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="farm-area">
+                <span data-i18n="farmerPortal.farms.areaLabel">Farm Area</span>
+                <span class="kc-required-mark" aria-hidden="true">*</span>
+              </label>
+              <input id="farm-area" type="number" step="0.01" min="0.01" class="kc-input" />
+              <span id="farm-area-error" class="kc-field-error" role="status"></span>
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="farm-areaUnit">
+                <span data-i18n="farmerPortal.farms.areaUnitLabel">Area Unit</span>
+                <span class="kc-required-mark" aria-hidden="true">*</span>
+              </label>
+              <select id="farm-areaUnit" class="kc-select"></select>
+              <span id="farm-areaUnit-error" class="kc-field-error" role="status"></span>
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="farm-managementType">
+                <span data-i18n="farmerPortal.farms.managementLabel">Management Type</span>
+                <span class="kc-required-mark" aria-hidden="true">*</span>
+              </label>
+              <select id="farm-managementType" class="kc-select"></select>
+              <span id="farm-managementType-error" class="kc-field-error" role="status"></span>
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="farm-season" data-i18n="farmerPortal.farms.seasonLabel">Cultivation Season</label>
+              <select id="farm-season" class="kc-select"></select>
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="farm-village">
+                <span data-i18n="farmerPortal.farms.villageLabel">Village / Town</span>
+                <span class="kc-required-mark" aria-hidden="true">*</span>
+              </label>
+              <input id="farm-village" type="text" class="kc-input" />
+              <span id="farm-village-error" class="kc-field-error" role="status"></span>
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="farm-taluk">
+                <span data-i18n="registration.step2.talukLabel">Taluk</span>
+                <span class="kc-required-mark" aria-hidden="true">*</span>
+              </label>
+              <input id="farm-taluk" type="text" class="kc-input" />
+              <span id="farm-taluk-error" class="kc-field-error" role="status"></span>
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="farm-district">
+                <span data-i18n="registration.step2.districtLabel">District</span>
+                <span class="kc-required-mark" aria-hidden="true">*</span>
+              </label>
+              <input id="farm-district" type="text" class="kc-input" />
+              <span id="farm-district-error" class="kc-field-error" role="status"></span>
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="farm-state">
+                <span data-i18n="registration.step2.stateLabel">State</span>
+                <span class="kc-required-mark" aria-hidden="true">*</span>
+              </label>
+              <input id="farm-state" type="text" class="kc-input" />
+              <span id="farm-state-error" class="kc-field-error" role="status"></span>
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="farm-pinCode">
+                <span data-i18n="registration.step2.pinCodeLabel">PIN Code</span>
+                <span class="kc-optional-tag" data-i18n="common.optional">Optional</span>
+              </label>
+              <input id="farm-pinCode" type="text" inputmode="numeric" maxlength="6" class="kc-input" />
+              <span id="farm-pinCode-error" class="kc-field-error" role="status"></span>
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="farm-sowingDate">
+                <span data-i18n="farmerPortal.farms.sowingDateLabel">Sowing / Planting Date</span>
+                <span class="kc-optional-tag" data-i18n="common.optional">Optional</span>
+              </label>
+              <input id="farm-sowingDate" type="date" class="kc-input" />
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="farm-expectedHarvestDate">
+                <span data-i18n="farmerPortal.farms.expectedHarvestLabel">Expected Harvest Date</span>
+                <span class="kc-optional-tag" data-i18n="common.optional">Optional</span>
+              </label>
+              <input id="farm-expectedHarvestDate" type="date" class="kc-input" />
+              <span id="farm-expectedHarvestDate-error" class="kc-field-error" role="status"></span>
+            </div>
+
+            <div class="kc-field kc-form-col-span-2">
+              <span class="kc-label">
+                <span data-i18n="farmerPortal.farms.cropsLabel">Crops Cultivated</span>
+                <span class="kc-required-mark" aria-hidden="true">*</span>
+              </span>
+              <div id="kc-farm-crop-cats" class="kc-sp-cat-grid"></div>
+              <div id="kc-farm-crop-list" class="kc-sp-crop-grid"></div>
+              <div class="kc-sp-selected-list">
+                <strong data-i18n="sellProduce.selectedCropsLabel">Selected Crops:</strong>
+                <div id="kc-farm-selected-crops" class="kc-sp-pill-list"></div>
+              </div>
+              <span id="farm-crops-error" class="kc-field-error" role="status"></span>
+            </div>
+
+            <div class="kc-field kc-form-col-span-2">
+              <label class="kc-label" for="kc-farm-photo-input">
+                <span data-i18n="farmerPortal.farms.photoLabel">Farm Photograph</span>
+                <span class="kc-optional-tag" data-i18n="common.optional">Optional</span>
+              </label>
+              <input id="kc-farm-photo-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="kc-input" />
+              <div id="kc-farm-photo-preview-wrap" class="kc-sp-preview-frame" style="margin-top: 0.65rem;" hidden>
+                <img id="kc-farm-photo-preview" class="kc-sp-preview-img" style="max-height: 200px;" alt="Farm preview" />
+                <button type="button" id="kc-farm-remove-photo" class="kc-btn kc-btn-danger-outline">
+                  <span data-i18n="sellProduce.removePhotoButton">Remove Photo</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="kc-field kc-form-col-span-2">
+              <label class="kc-label" for="farm-notes">
+                <span data-i18n="farmerPortal.farms.notesLabel">Additional Notes</span>
+                <span class="kc-optional-tag" data-i18n="common.optional">Optional</span>
+              </label>
+              <textarea id="farm-notes" class="kc-textarea" maxlength="400"></textarea>
+            </div>
+          </div>
+
+          <div class="kc-actions-row">
+            <a href="./my-farms.html" class="kc-btn kc-btn-secondary">
+              <span data-i18n="common.back">Back</span>
+            </a>
+            <button type="submit" class="kc-btn kc-btn-primary kc-btn-lg">
+              <span data-i18n="produceDetails.saveChangesButton">Save Changes</span>
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="../js/farms.js"></script>
+  </body>
+</html>

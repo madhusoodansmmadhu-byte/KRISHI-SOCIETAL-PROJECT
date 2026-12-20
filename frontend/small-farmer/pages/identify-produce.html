@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n-title="identifyProduce.pageTitle">Identify &amp; Confirm Produce – KrishiConnect</title>
+    <link rel="stylesheet" href="../../shared/css/base.css" />
+    <link rel="stylesheet" href="../../shared/css/onboarding.css" />
+    <link rel="stylesheet" href="../../shared/css/forms.css" />
+    <link rel="stylesheet" href="../../shared/css/dashboard.css" />
+    <link rel="stylesheet" href="../css/sell-produce.css" />
+  </head>
+  <body>
+    <header class="kc-topbar">
+      <div class="kc-topbar-inner">
+        <a href="../index.html" class="kc-brand">
+          <img src="../../shared/assets/logo/krishiconnect-logo.svg" alt="" class="kc-brand-logo" />
+          <span data-i18n="common.appName">KrishiConnect</span>
+        </a>
+        <div class="kc-dash-header-actions">
+          <div
+            id="kc-lang-switcher"
+            class="kc-lang-switcher"
+            role="group"
+            data-i18n-aria-label="common.languageLabel"
+            aria-label="Language"
+          ></div>
+          <button type="button" id="kc-logout-btn" class="kc-btn kc-btn-danger-outline">
+            <span data-i18n="common.logout">Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="kc-sp-main" class="kc-container" hidden>
+      <div id="kc-page-banner" class="kc-alert" hidden role="alert"></div>
+
+      <section class="kc-card">
+        <nav class="kc-sp-stepper" aria-label="Sell produce steps">
+          <ol class="kc-sp-step-list">
+            <li class="kc-sp-step-item is-done">
+              <div class="kc-sp-step-bar"></div>
+              <span class="kc-sp-step-label" data-i18n="sellProduce.steps.step1">1. Select</span>
+            </li>
+            <li class="kc-sp-step-item is-active">
+              <div class="kc-sp-step-bar"></div>
+              <span class="kc-sp-step-label" data-i18n="sellProduce.steps.step2">2. Identify</span>
+            </li>
+            <li class="kc-sp-step-item">
+              <div class="kc-sp-step-bar"></div>
+              <span class="kc-sp-step-label" data-i18n="sellProduce.steps.step3">3. Details</span>
+            </li>
+            <li class="kc-sp-step-item">
+              <div class="kc-sp-step-bar"></div>
+              <span class="kc-sp-step-label" data-i18n="sellProduce.steps.step4">4. Submit</span>
+            </li>
+          </ol>
+        </nav>
+
+        <div class="kc-page-header">
+          <h1 class="kc-page-title" data-i18n="identifyProduce.heading">Confirm Identified Produce</h1>
+          <p class="kc-page-subtitle" data-i18n="identifyProduce.subtitle">
+            Review each item separately. Confirm correct crops, fix wrong names, remove unwanted items, or add more crops.
+          </p>
+        </div>
+
+        <div id="kc-id-error" class="kc-alert kc-alert-error" hidden role="alert"></div>
+        <div id="kc-id-notes" class="kc-alert kc-alert-warning" hidden role="note"></div>
+
+        <!-- Photo thumbnail reference when photo mode -->
+        <div id="kc-id-photo-wrap" class="kc-sp-preview-frame" style="margin-bottom: 1rem;" hidden>
+          <img id="kc-id-photo-img" class="kc-sp-preview-img" style="max-height: 200px;" alt="Uploaded produce photograph" />
+          <a href="./sell-produce.html" class="kc-btn kc-btn-secondary">
+            <span data-i18n="identifyProduce.retryPhotoButton">Use Another Photo</span>
+          </a>
+        </div>
+
+        <div id="kc-id-items" class="kc-sp-items-stack"></div>
+
+        <!-- Add additional crop manually -->
+        <div class="kc-sp-panel" style="margin-top: 1.25rem;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+            <div>
+              <h2 class="kc-panel-title" style="margin-bottom: 0.2rem;" data-i18n="identifyProduce.addManualTitle">
+                Add Another Crop Manually
+              </h2>
+              <p class="kc-panel-desc" style="margin-bottom: 0;" data-i18n="identifyProduce.addManualDesc">
+                Add any missed crop or extra produce item to list separately.
+              </p>
+            </div>
+            <button type="button" id="kc-id-toggle-add" class="kc-btn kc-btn-secondary">
+              <span data-i18n="identifyProduce.addManualButton">Add Crop</span>
+            </button>
+          </div>
+
+          <div id="kc-id-add-panel" style="margin-top: 1rem;" hidden>
+            <div class="kc-form-grid kc-form-grid-2">
+              <div class="kc-field">
+                <label class="kc-label" for="kc-add-category" data-i18n="produceDetails.categoryLabel">Category</label>
+                <select id="kc-add-category" class="kc-select"></select>
+              </div>
+              <div class="kc-field">
+                <label class="kc-label" for="kc-add-crop" data-i18n="produceDetails.cropLabel">Crop Name</label>
+                <select id="kc-add-crop" class="kc-select"></select>
+              </div>
+            </div>
+            <div style="margin-top: 0.85rem;">
+              <button type="button" id="kc-id-confirm-add" class="kc-btn kc-btn-primary">
+                <span data-i18n="identifyProduce.addToListButton">Add to Produce List</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="kc-actions-row">
+          <a href="./sell-produce.html" class="kc-btn kc-btn-secondary">
+            <span data-i18n="common.back">Back</span>
+          </a>
+          <button type="button" id="kc-id-continue" class="kc-btn kc-btn-primary kc-btn-lg">
+            <span data-i18n="identifyProduce.continueButton">Continue to Produce Details</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="../js/identify-produce.js"></script>
+  </body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n-title="buyerPortal.nearby.pageTitle">Nearby Produce – KrishiConnect</title>
+    <link rel="stylesheet" href="../../shared/css/base.css" />
+    <link rel="stylesheet" href="../../shared/css/onboarding.css" />
+    <link rel="stylesheet" href="../../shared/css/forms.css" />
+    <link rel="stylesheet" href="../../shared/css/dashboard.css" />
+    <link rel="stylesheet" href="../../farmer/css/farmer.css" />
+    <link rel="stylesheet" href="../css/buyer.css" />
+  </head>
+  <body>
+    <header class="kc-topbar">
+      <div class="kc-topbar-inner">
+        <a href="../index.html" class="kc-brand">
+          <img src="../../shared/assets/logo/krishiconnect-logo.svg" alt="" class="kc-brand-logo" />
+          <span data-i18n="common.appName">KrishiConnect</span>
+        </a>
+        <div class="kc-dash-header-actions">
+          <div id="kc-b-bell-slot"></div>
+          <div id="kc-lang-switcher" class="kc-lang-switcher" role="group" data-i18n-aria-label="common.languageLabel"></div>
+          <button type="button" id="kc-logout-btn" class="kc-btn kc-btn-danger-outline">
+            <span data-i18n="common.logout">Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div id="kc-buyer-nav-desktop"></div>
+
+    <main id="kc-b-main" class="kc-container kc-b-main" hidden>
+      <div id="kc-page-banner" class="kc-alert" hidden role="alert"></div>
+
+      <section class="kc-card">
+        <div class="kc-b-tabs" role="tablist" aria-label="Marketplace switcher">
+          <a href="./nearby-produce.html" class="kc-b-tab is-active" aria-current="page" data-i18n="buyerPortal.nearby.title">
+            Nearby Produce
+          </a>
+          <a href="./bulk-produce.html" class="kc-b-tab" data-i18n="buyerPortal.bulk.title">
+            Bulk Produce
+          </a>
+        </div>
+
+        <div class="kc-page-header">
+          <h1 class="kc-page-title" data-i18n="buyerPortal.nearby.heading">Nearby Produce (Within 50 km)</h1>
+          <p class="kc-page-subtitle" data-i18n="buyerPortal.nearby.subtitle">
+            Fresh produce from Small Farmers whose confirmed farm location is within 50 km of your registered location.
+          </p>
+        </div>
+
+        <div id="kc-bn-location-alert" class="kc-alert kc-alert-warning" hidden role="alert"></div>
+
+        <div id="kc-b-filter-toolbar"></div>
+        <p id="kc-bn-results-count" class="kc-page-subtitle" style="margin-bottom: 0.85rem;"></p>
+        <div id="kc-bn-listings"></div>
+      </section>
+    </main>
+
+    <div id="kc-buyer-nav-mobile"></div>
+    <script type="module" src="../js/nearby-produce.js"></script>
+  </body>
+</html>
