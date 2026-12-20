@@ -11,6 +11,7 @@ import {
   renderPageStatusBanner,
 } from "../../shared/js/components/language-switcher.js";
 import { renderIcon } from "../../shared/js/components/icons.js";
+import { initVoiceAssistant } from "../../shared/js/components/voice-assistant.js";
 
 const activeObjectUrls = new Set();
 
@@ -103,6 +104,8 @@ export async function initFarmerPage(options = {}) {
       logoutDemoUser();
     });
   }
+
+  initVoiceAssistant({ portalRole: "farmer", account: active.account });
 
   onLanguageChange(async () => {
     renderFarmerNavigation(options.activeNav || "dashboard");

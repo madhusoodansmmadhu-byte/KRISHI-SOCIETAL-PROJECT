@@ -9,7 +9,10 @@ export function notFoundHandler(request, response) {
 export function errorHandler(error, _request, response, _next) {
   const status = Number.isInteger(error.status) ? error.status : 500;
 
-  const isSafeAppError = error.name === "ProduceAiError";
+  const isSafeAppError =
+    error.name === "ProduceAiError" ||
+    error.name === "VoiceLiveError" ||
+    error.name === "RouteServiceError";
 
   if (status >= 500 && !isSafeAppError) {
     console.error(`[${error.code ?? "SERVER_ERROR"}]`, error.message);

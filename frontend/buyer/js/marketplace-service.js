@@ -353,6 +353,14 @@ export function getEligibleBulkListings() {
         district: loc.district ?? "",
         state: loc.state ?? "",
         pinCode: loc.pinCode ?? "",
+        lat:
+          loc.lat !== null && loc.lat !== undefined && String(loc.lat).trim() !== "" && Number.isFinite(Number(loc.lat))
+            ? Number(loc.lat)
+            : null,
+        lng:
+          loc.lng !== null && loc.lng !== undefined && String(loc.lng).trim() !== "" && Number.isFinite(Number(loc.lng))
+            ? Number(loc.lng)
+            : null,
       },
       distanceKm: null,
       description: est.notes || "",
@@ -441,6 +449,14 @@ export function getEligibleBulkListings() {
         district: firstLoc.district ?? "",
         state: firstLoc.state ?? "",
         pinCode: firstLoc.pinCode ?? "",
+        lat:
+          firstLoc.lat !== null && firstLoc.lat !== undefined && String(firstLoc.lat).trim() !== "" && Number.isFinite(Number(firstLoc.lat))
+            ? Number(firstLoc.lat)
+            : null,
+        lng:
+          firstLoc.lng !== null && firstLoc.lng !== undefined && String(firstLoc.lng).trim() !== "" && Number.isFinite(Number(firstLoc.lng))
+            ? Number(firstLoc.lng)
+            : null,
       },
       distanceKm: null,
       description: cl.notes || "",

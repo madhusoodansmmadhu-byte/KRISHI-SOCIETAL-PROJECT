@@ -97,6 +97,10 @@ export function sellerAcceptRequest(sellerAccount, requestId, message = "") {
     }
 
     const agreedPrice = req.latestOfferedPricePerUnit ?? req.expectedPricePerUnit ?? null;
+    const agreedPriceUnit =
+      agreedPrice !== null
+        ? (req.latestOfferedPriceUnit ?? req.priceUnit ?? offerUnit)
+        : null;
     return {
       ok: true,
       updated: {
@@ -107,6 +111,7 @@ export function sellerAcceptRequest(sellerAccount, requestId, message = "") {
         agreedUnit: offerUnit,
         agreedQuantityKg: offerKg,
         agreedPricePerUnit: agreedPrice,
+        agreedPriceUnit,
         negotiationHistory: [
           ...(req.negotiationHistory ?? []),
           {
@@ -232,6 +237,7 @@ export function sellerSendCounteroffer(sellerAccount, requestId, { quantity, uni
         latestOfferedQuantity: qtyNum,
         latestOfferedUnit: chosenUnit,
         latestOfferedPricePerUnit: priceNum,
+        latestOfferedPriceUnit: priceNum !== null ? chosenUnit : null,
         negotiationHistory: [
           ...(req.negotiationHistory ?? []),
           {
@@ -300,6 +306,10 @@ export function buyerAcceptCounteroffer(buyerAccount, requestId, message = "") {
         agreedUnit: offerUnit,
         agreedQuantityKg: offerKg,
         agreedPricePerUnit: req.latestOfferedPricePerUnit ?? null,
+        agreedPriceUnit:
+          req.latestOfferedPricePerUnit !== null && req.latestOfferedPricePerUnit !== undefined
+            ? (req.latestOfferedPriceUnit ?? req.priceUnit ?? offerUnit)
+            : null,
         negotiationHistory: [
           ...(req.negotiationHistory ?? []),
           {
@@ -421,6 +431,7 @@ export function buyerSubmitCounteroffer(buyerAccount, requestId, { quantity, uni
         latestOfferedQuantity: qtyNum,
         latestOfferedUnit: chosenUnit,
         latestOfferedPricePerUnit: priceNum,
+        latestOfferedPriceUnit: priceNum !== null ? chosenUnit : null,
         negotiationHistory: [
           ...(req.negotiationHistory ?? []),
           {

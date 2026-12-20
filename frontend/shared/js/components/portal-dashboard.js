@@ -7,6 +7,7 @@ import { initLanguage, onLanguageChange, getRoleDisplayName, t } from "../onboar
 import { logoutDemoUser, requireRoleSession } from "../onboarding/authentication.js";
 import { mountLanguageSwitcher, renderPageStatusBanner } from "./language-switcher.js";
 import { renderIcon } from "./icons.js";
+import { initVoiceAssistant } from "./voice-assistant.js";
 
 const PORTAL_CONFIG = Object.freeze({
   "small-farmer": {
@@ -224,6 +225,10 @@ export async function initPortalDashboard(expectedRole, options = {}) {
     logoutBtn.addEventListener("click", () => {
       logoutDemoUser();
     });
+  }
+
+  if (expectedRole === "small-farmer" || expectedRole === "farmer") {
+    initVoiceAssistant({ portalRole: expectedRole, account: active.account });
   }
 
   return active;

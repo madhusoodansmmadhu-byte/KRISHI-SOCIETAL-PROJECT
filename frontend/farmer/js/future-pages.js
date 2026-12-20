@@ -6,6 +6,7 @@
 import { showBanner } from "../../shared/js/components/language-switcher.js";
 import { renderSellerOffersPanel } from "../../shared/js/components/seller-offers.js";
 import { getRoleDisplayName } from "../../shared/js/onboarding/language.js";
+import { createFarmerOfferAnalyzer } from "./offer-price-analyzer.js";
 import { getFarmsForAccount } from "./farm-storage.js";
 import {
   getCombinedListingsForAccount,
@@ -85,6 +86,7 @@ async function initProfilePage() {
 
 async function initOffersOrOrdersPage(mode) {
   let accountRef = null;
+  let analyzer = null;
   const activeNav = mode === "offers" ? "offers" : "orders";
   const containerId = mode === "offers" ? "kc-f-offers-list" : "kc-f-orders-list";
   const feedbackId = mode === "offers" ? "kc-f-offers-feedback" : "kc-f-orders-feedback";
@@ -93,14 +95,28 @@ async function initOffersOrOrdersPage(mode) {
     activeNav,
     onLanguageUpdated: () => {
       if (accountRef) {
-        renderSellerOffersPanel(containerId, accountRef, { mode, feedbackId });
+        renderSellerOffersPanel(containerId, accountRef, {
+          mode,
+          feedbackId,
+          enableFarmerPriceCalculator: true,
+          onAnalyzeOffer: (req) => analyzer?.openForRequest(req),
+          onChanged: () => analyzer?.refresh(),
+        });
+        analyzer?.refresh();
       }
     },
   });
   if (!active) return;
 
   accountRef = active.account;
-  renderSellerOffersPanel(containerId, accountRef, { mode, feedbackId });
+  analyzer = createFarmerOfferAnalyzer("kc-f-price-analyzer-slot", accountRef);
+  renderSellerOffersPanel(containerId, accountRef, {
+    mode,
+    feedbackId,
+    enableFarmerPriceCalculator: true,
+    onAnalyzeOffer: (req) => analyzer?.openForRequest(req),
+    onChanged: () => analyzer?.refresh(),
+  });
 }
 
 if (pageType === "profile") {

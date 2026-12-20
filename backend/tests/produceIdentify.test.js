@@ -11,6 +11,7 @@ import {
   ProduceAiError,
   identifyProduceFromImage,
 } from "../src/services/geminiProduce.service.js";
+import { env } from "../src/config/env.js";
 import app from "../src/app.js";
 
 const VALID_JPEG_HEADER = Buffer.from([
@@ -291,19 +292,25 @@ test("HTTP POST /api/produce/identify validates uploads and returns safe JSON er
     assert.equal(badJson.error.code, "UNSUPPORTED_IMAGE_FORMAT");
 
     // Valid PNG upload with unconfigured GEMINI_API_KEY returns 503 MISSING_API_KEY cleanly
-    const validForm = new FormData();
-    validForm.append(
-      "image",
-      new Blob([VALID_PNG_HEADER], { type: "image/png" }),
-      "tomato.png",
-    );
-    const aiResp = await fetch(`${baseUrl}/api/produce/identify`, {
-      method: "POST",
-      body: validForm,
-    });
-    assert.ok([500, 502, 503].includes(aiResp.status));
-    const aiJson = await aiResp.json();
-    assert.ok(aiJson.error && aiJson.error.code);
+    const prevKey = env.geminiApiKey;
+    env.geminiApiKey = "";
+    try {
+      const validForm = new FormData();
+      validForm.append(
+        "image",
+        new Blob([VALID_PNG_HEADER], { type: "image/png" }),
+        "tomato.png",
+      );
+      const aiResp = await fetch(`${baseUrl}/api/produce/identify`, {
+        method: "POST",
+        body: validForm,
+      });
+      assert.equal(aiResp.status, 503);
+      const aiJson = await aiResp.json();
+      assert.equal(aiJson.error.code, "MISSING_API_KEY");
+    } finally {
+      env.geminiApiKey = prevKey;
+    }
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

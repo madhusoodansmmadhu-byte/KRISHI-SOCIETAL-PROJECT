@@ -179,6 +179,12 @@ export function getFarmById(accountId, farmId) {
   return state.farms.find((f) => f.id === farmId) ?? null;
 }
 
+function parseCoord(val) {
+  if (val === null || val === undefined || String(val).trim() === "") return null;
+  const num = Number(val);
+  return Number.isFinite(num) ? num : null;
+}
+
 export function createFarm(accountId, input) {
   if (!accountId) {
     return { ok: false, errorKey: "errors.unauthorizedDashboard" };
@@ -205,6 +211,9 @@ export function createFarm(accountId, input) {
       district: String(input.location?.district ?? "").trim(),
       state: String(input.location?.state ?? "").trim(),
       pinCode: String(input.location?.pinCode ?? "").trim(),
+      lat: parseCoord(input.location?.lat),
+      lng: parseCoord(input.location?.lng),
+      gpsConfirmedAt: input.location?.gpsConfirmedAt ? String(input.location.gpsConfirmedAt) : "",
     },
     area: Number(input.area),
     areaUnit: input.areaUnit,
@@ -251,6 +260,18 @@ export function updateFarm(accountId, farmId, input) {
       district: String(input.location?.district ?? "").trim(),
       state: String(input.location?.state ?? "").trim(),
       pinCode: String(input.location?.pinCode ?? "").trim(),
+      lat:
+        input.location && Object.prototype.hasOwnProperty.call(input.location, "lat")
+          ? parseCoord(input.location.lat)
+          : parseCoord(existing.location?.lat),
+      lng:
+        input.location && Object.prototype.hasOwnProperty.call(input.location, "lng")
+          ? parseCoord(input.location.lng)
+          : parseCoord(existing.location?.lng),
+      gpsConfirmedAt:
+        input.location && Object.prototype.hasOwnProperty.call(input.location, "gpsConfirmedAt")
+          ? String(input.location.gpsConfirmedAt ?? "")
+          : (existing.location?.gpsConfirmedAt ?? ""),
     },
     area: Number(input.area),
     areaUnit: input.areaUnit,

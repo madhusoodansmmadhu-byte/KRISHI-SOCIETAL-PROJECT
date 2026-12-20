@@ -8,7 +8,7 @@
 
 **Project Name:** KrishiConnect  
 **Tagline / Theme:** Multilingual Farm-to-Buyer Marketplace & Agricultural Produce Management Platform (Green + White, Mobile-First)  
-**Supported Languages:** English (`en`), Kannada (`kn` – ಕನ್ನಡ), Hindi (`hi` – हिन्दी) — **867** synchronized translation keys per language.  
+**Supported Languages:** English (`en`), Kannada (`kn` – ಕನ್ನಡ), Hindi (`hi` – हिन्दी) — **992** synchronized translation keys per language.  
 **User Portals (Strictly 3 Roles — No Admin Portal):**
 1. **Small Farmer Portal** (`frontend/small-farmer/`) — Quick selling of harvested smallholding produce with AI photo recognition, optional confirmed farm location, and direct Buyer request handling.
 2. **Farmer Portal** (`frontend/farmer/`) — Multi-farm management, pre-harvest grade-wise production estimation, actual harvest tracking, same-farmer multi-farm combined selling, and Buyer offer/order management.
@@ -28,8 +28,9 @@
 1. **Unified 3-Role Onboarding & Strict Role Isolation**: Single onboarding pipeline (`Welcome → Language → Role → Account → 3-Step Registration → Review → Dashboard`) with role-guarded routes (`requireRoleSession()`).
 2. **AI + Manual Hybrid Produce Entry (`POST /api/produce/identify`)**: Backend Express proxy using `@google/genai` with `multer` in-memory upload, magic-byte validation (`JPEG`/`PNG`/`WEBP`, 8 MB), canonical 34-crop mapping, structured JSON schema validation, 25s timeout, and zero secret exposure.
 3. **Strict 50 km Nearby Geo-Matching (`location-matcher.js`)**: Uses offline Karnataka district/taluk/PIN-prefix coordinates and the Haversine formula strictly between `listing.farmLocation` and Buyer's registered address — never substituting farmer home address or fabricating distances.
-4. **Pre-Harvest vs. Confirmed Stock + Combined Inventory Protection**: Keeps pre-harvest estimates visually separate from confirmed harvest stock, validates `sum(grades) === total`, converts units (`1 Quintal = 100 kg`, `1 Tonne = 1,000 kg`), subtracts combined allocations from individual estimates to prevent double-counting, and reserves stock **only upon Seller/Buyer offer acceptance/confirmation** (releasing stock automatically on cancellation/rejection).
-5. **Multilingual Search Across All 3 Languages**: Buyers can search crop names in English, Kannada, or Hindi regardless of active UI language.
+4. **Pre-Harvest vs. Confirmed Stock + Combined Inventory Protection + Deterministic Price & Profit Engine**: Keeps pre-harvest estimates separate from confirmed harvest stock, validates `sum(grades) === total`, converts units (`1 Quintal = 100 kg`, `1 Tonne = 1,000 kg`), subtracts combined allocations to prevent double-counting, reserves stock only upon offer acceptance/confirmation, and calculates Gross Revenue, Net Sale Proceeds, Net Profit, and OSRM road-route legs deterministically (`price-profit-engine.mjs`).
+5. **Native Audio-to-Audio Gemini Live Voice Assistants**: Available on every Small Farmer and Farmer page (and excluded from Buyer Portal) via single-use backend ephemeral tokens (`POST /api/voice/token`, `gemini-live-1`), streaming `16 kHz` PCM audio in and `24 kHz` PCM audio out in Kannada, Hindi, and English with read-only context/calculator tools.
+6. **Multilingual Search Across All 3 Languages**: Buyers can search crop names in English, Kannada, or Hindi regardless of active UI language.
 
 ---
 

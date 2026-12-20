@@ -1,7 +1,7 @@
 # KrishiConnect – Implementation Status Report
 
 **Date:** 2026-12-20  
-**Scope:** Multilingual onboarding (`en`, `kn`, `hi`), `localStorage` + `IndexedDB` demo persistence, **Small Farmer Portal** (Sell Produce + My Produce + Buyer Offers), **Farmer Portal** (My Farms, Multi-Farm Sell Produce, Pre-Harvest Estimation, Individual & Multi-Farm Combined Selling, My Produce, Harvest Management, Buyer Offers & My Orders, Profile), **Unified Buyer Portal** (Dashboard, Nearby Produce within 50 km, Bulk Produce across Karnataka, Search & Filter, Produce Details, Request to Buy, Negotiations & My Orders, In-App Notifications, Profile), and **Google Gemini AI** backend endpoint (`POST /api/produce/identify`).
+**Scope:** Multilingual onboarding (`en`, `kn`, `hi`), `localStorage` + `IndexedDB` demo persistence, **Small Farmer Portal** (Sell Produce + My Produce + Buyer Offers + Native Gemini Live Voice Assistant), **Farmer Portal** (My Farms + GPS, Multi-Farm Sell Produce, Pre-Harvest Estimation, Combined Selling, My Produce, Harvest Management, Buyer Offers & My Orders, **Deterministic Price & Profit Engine + OSRM Routing**, **Native Gemini Live Voice Assistant**), **Unified Buyer Portal** (Dashboard, Nearby Produce within 50 km, Bulk Produce across Karnataka, Search & Filter, Produce Details, Request to Buy, Negotiations & My Orders, In-App Notifications, Profile + optional Delivery GPS, **NO AI assistant**), and **Google Gemini AI / OSRM** backend endpoints (`POST /api/produce/identify`, `POST /api/voice/token`, `GET /api/route/driving`, `POST /api/route/legs`).
 
 > **Important Demonstration & Security Notice:**
 > - **`localStorage` and `IndexedDB` are used for browser-local demo persistence.** Data resides inside the current browser and is not shared across devices or different browsers.
@@ -16,7 +16,7 @@
 
 1. **Multilingual Onboarding & Three Portals (`en`, `kn`, `hi`)**
    - Welcome, Role Selection (strictly 3 roles: Small Farmer, Farmer, Buyer — zero Admin portal), Login/Account, 3-Step Registration, Review & Success, and role-protected entry dashboards.
-   - Extended `en.json`, `kn.json`, and `hi.json` to **867** identical matching keys.
+   - Extended `en.json`, `kn.json`, and `hi.json` to **992** identical matching keys.
 2. **Backend Gemini Produce Identification API (`POST /api/produce/identify`)**
    - `@google/genai` + `multer` in-memory upload, magic-byte validation (`JPEG`/`PNG`/`WEBP`, `8 MB` limit), canonical crop mapping, structured JSON validation, `25s` timeout, and safe error handling.
 3. **Small Farmer Portal (`frontend/small-farmer/`)**
@@ -34,7 +34,15 @@
    - **Reusable Produce Details & Purchase Request Workflow (`buyer/pages/produce-details.html`, `js/produce-details.js`, `js/purchase-requests.js`)**: Displays photos, crop/category/grade, confirmed vs expected stock, farm location & distance (or combined farm contributions), and the **Request to Buy** form (mandatory quantity, optional expected price, pickup/delivery preference, optional message, review summary step). Submitting a request does NOT reserve stock (`stockReserved: false`).
    - **Negotiation, Stock Reservation & Order Lifecycle (`js/negotiations.js`, `buyer/pages/my-orders.html`, `js/my-orders.js`)**: Supports Buyer/Seller counteroffers on the same linked request, Accept/Reject, Confirm, Complete, and Cancel. Stock is reserved (`stockReserved: true`) ONLY upon acceptance/confirmation after re-checking live available kg, and released automatically on cancel/reject. Includes status filter chips and expandable negotiation timeline.
    - **In-App Notifications (`buyer/pages/notifications.html`, `js/notifications.js`)**: Deduplicated event alerts for relevant new Nearby/Bulk produce, request responses, counteroffers, confirmations, completions, and cancellations, with unread badge count, Mark as Read, and Mark All as Read.
-   - **Buyer Profile (`buyer/pages/profile.html`, `js/profile.js`)**: Safe profile & address updates (`updateDemoAccountProfile` preserving `id`, `role`, `mobile`, `password`), plus Logout.
+   - **Buyer Profile (`buyer/pages/profile.html`, `js/profile.js`)**: Safe profile & address updates (`updateDemoAccountProfile` preserving `id`, `role`, `mobile`, `password`), optional delivery GPS capture with confirmation, plus Logout.
+6. **Small Farmer & Farmer Native AI Voice Assistants (`voice-assistant.js`, `voice-live-client.js`, `voice-tools.js`, `POST /api/voice/token`)**
+   - Mounted strictly on every authenticated **Small Farmer** and **Farmer** page via shared initializers (`portal-dashboard.js`, `sell-produce-shared.js`, `farmer-shared.js`), and strictly absent from all Buyer pages.
+   - Uses direct native audio-to-audio **Gemini Live API** (`gemini-live-1`, `v1alpha`, `BidiGenerateContentConstrained` WebSocket with `responseModalities: ["AUDIO"]`, `16 kHz` PCM input / `24 kHz` PCM output), independent Mic & Speaker mute controls, interruption/barge-in handling, session resumption, and short-lived single-use backend ephemeral tokens.
+   - Role-isolated read-only tools explain current page context, listings, farms, estimates, combined offerings, Buyer offers/orders, and call the deterministic Price & Profit Engine for Farmers (never autonomously executing transactions).
+7. **Farmer Deterministic Price & Profit Engine + GPS & OSRM Routing (`price-profit-engine.mjs`, `offer-price-analyzer.js`, `osrmRoute.service.js`)**
+   - Added explicit user-confirmed GPS coordinate capture (`location.lat`, `location.lng`) on Farmer Add/Edit Farm and optional delivery GPS on Buyer Profile (snapped onto new Purchase Requests), safely handling `null` coordinates without `0, 0` coercion.
+   - Added backend OpenStreetMap / OSRM driving distance service (`GET /api/route/driving`, `POST /api/route/legs`) with `lng,lat` ordering, bounded pair caching, timeout handling, and zero straight-line fallback.
+   - Integrated `calculatePriceAndProfit()`, delivery scenario distinctions (`farmer_delivers` vs `buyer_collects`), Net Sale Proceeds vs Net Profit (only when production cost exists), multi-farm combined leg attribution, missing-input detection, and compatible crop+grade offer comparison into Farmer `buyer-offers.html` and `my-orders.html`.
 
 ---
 

@@ -8,6 +8,7 @@ import {
   mountLanguageSwitcher,
   renderPageStatusBanner,
 } from "../../shared/js/components/language-switcher.js";
+import { initVoiceAssistant } from "../../shared/js/components/voice-assistant.js";
 
 const activeObjectUrls = new Set();
 
@@ -68,6 +69,8 @@ export async function initSmallFarmerPage(options = {}) {
       options.onLanguageUpdated();
     });
   }
+
+  initVoiceAssistant({ portalRole: "small-farmer", account: active.account });
 
   return active;
 }

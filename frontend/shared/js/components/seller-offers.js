@@ -219,6 +219,12 @@ export function renderSellerOffersPanel(containerId, sellerAccount, options = {}
           </button>
 
           ${
+            options.enableFarmerPriceCalculator
+              ? `<button type="button" class="kc-btn kc-btn-secondary" data-so-analyze="${r.id}">${escapeHtml(t("priceEngine.analyzeButton"))}</button>`
+              : ""
+          }
+
+          ${
             canSellerRespond
               ? `
             <button type="button" class="kc-btn kc-btn-primary" data-so-accept="${r.id}">${escapeHtml(t("sellerOffers.acceptButton"))}</button>
@@ -405,6 +411,15 @@ export function renderSellerOffersPanel(containerId, sellerAccount, options = {}
         cancelOrderOrRequest(sellerAccount, cancelBtn.dataset.soCancel),
         "sellerOffers.cancelledSuccess",
       );
+      return;
+    }
+
+    const analyzeBtn = event.target.closest("[data-so-analyze]");
+    if (analyzeBtn && typeof options.onAnalyzeOffer === "function") {
+      const target = (getRequestsForSeller(sellerAccount.id).requests ?? []).find(
+        (x) => x.id === analyzeBtn.dataset.soAnalyze,
+      );
+      if (target) options.onAnalyzeOffer(target);
     }
   };
 

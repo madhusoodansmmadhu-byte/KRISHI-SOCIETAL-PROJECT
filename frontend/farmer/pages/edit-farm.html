@@ -137,6 +137,31 @@
               <span id="farm-pinCode-error" class="kc-field-error" role="status"></span>
             </div>
 
+            <div class="kc-field kc-form-col-span-2 kc-conditional-box">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+                <div>
+                  <strong data-i18n="farmerPortal.farms.gpsHeading">Farm GPS Coordinates (For Road Route &amp; Delivery Cost)</strong>
+                  <p class="kc-field-hint" style="margin: 0.2rem 0 0;" data-i18n="farmerPortal.farms.gpsHint">
+                    Capture your current device GPS only when standing at this farm, and confirm below.
+                  </p>
+                </div>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                  <button type="button" id="kc-farm-gps-btn" class="kc-btn kc-btn-secondary">
+                    <span data-i18n="farmerPortal.farms.useCurrentGpsButton">Use Current Farm Location</span>
+                  </button>
+                  <button type="button" id="kc-farm-gps-clear" class="kc-btn kc-btn-danger-outline" hidden>
+                    <span data-i18n="farmerPortal.farms.clearGpsButton">Clear GPS</span>
+                  </button>
+                </div>
+              </div>
+              <p id="kc-farm-gps-readout" class="kc-field-hint" style="margin-top: 0.5rem;"></p>
+              <label id="kc-farm-gps-confirm-wrap" class="kc-checkbox-row" hidden style="margin-top: 0.5rem;">
+                <input type="checkbox" id="farm-gps-confirmed" />
+                <span data-i18n="farmerPortal.farms.gpsConfirmLabel">I confirm this GPS position represents this farm's actual location.</span>
+              </label>
+              <span id="farm-gps-error" class="kc-field-error" role="status"></span>
+            </div>
+
             <div class="kc-field">
               <label class="kc-label" for="farm-sowingDate">
                 <span data-i18n="farmerPortal.farms.sowingDateLabel">Sowing / Planting Date</span>

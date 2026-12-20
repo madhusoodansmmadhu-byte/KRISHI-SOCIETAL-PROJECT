@@ -111,6 +111,27 @@ export function submitPurchaseRequest({
     ]
       .filter(Boolean)
       .join(", "),
+    buyerDeliveryLocation: {
+      village: buyerAccount.address?.villageCity ?? "",
+      taluk: buyerAccount.address?.taluk ?? "",
+      district: buyerAccount.address?.district ?? "",
+      state: buyerAccount.address?.state ?? "",
+      pinCode: buyerAccount.address?.pinCode ?? "",
+      lat:
+        buyerAccount.address?.lat !== null &&
+        buyerAccount.address?.lat !== undefined &&
+        String(buyerAccount.address?.lat).trim() !== "" &&
+        Number.isFinite(Number(buyerAccount.address?.lat))
+          ? Number(buyerAccount.address.lat)
+          : null,
+      lng:
+        buyerAccount.address?.lng !== null &&
+        buyerAccount.address?.lng !== undefined &&
+        String(buyerAccount.address?.lng).trim() !== "" &&
+        Number.isFinite(Number(buyerAccount.address?.lng))
+          ? Number(buyerAccount.address.lng)
+          : null,
+    },
     sellerId: listing.sellerId,
     sellerName: listing.sellerName,
     sellerRole: listing.sellerRole,
@@ -131,18 +152,21 @@ export function submitPurchaseRequest({
     requestedUnit: unit,
     requestedQuantityKg: qtyKg,
     expectedPricePerUnit: priceNum,
+    priceUnit: priceNum !== null ? unit : null,
     fulfilmentPreference,
     buyerMessage: String(buyerMessage ?? "").trim(),
     agreedQuantity: null,
     agreedUnit: unit,
     agreedQuantityKg: null,
     agreedPricePerUnit: null,
+    agreedPriceUnit: null,
     stockReserved: false,
     status: "submitted",
     latestOfferBy: "buyer",
     latestOfferedQuantity: qtyNum,
     latestOfferedUnit: unit,
     latestOfferedPricePerUnit: priceNum,
+    latestOfferedPriceUnit: priceNum !== null ? unit : null,
     negotiationHistory: [
       {
         timestamp: now,

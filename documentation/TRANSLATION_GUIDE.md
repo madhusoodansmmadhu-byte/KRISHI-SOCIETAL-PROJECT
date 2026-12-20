@@ -6,9 +6,9 @@ KrishiConnect supports three languages using project-owned JSON dictionaries:
 
 | Language | Code | Translation File | Keys |
 |---|---|---|---:|
-| English | `en` | `frontend/shared/translations/en.json` | 867 |
-| Kannada | `kn` | `frontend/shared/translations/kn.json` | 867 |
-| Hindi | `hi` | `frontend/shared/translations/hi.json` | 867 |
+| English | `en` | `frontend/shared/translations/en.json` | 992 |
+| Kannada | `kn` | `frontend/shared/translations/kn.json` | 992 |
+| Hindi | `hi` | `frontend/shared/translations/hi.json` | 992 |
 
 All fixed UI text across onboarding, Small Farmer portal, Farmer portal, Shared Seller Offers, and **Unified Buyer Portal** is loaded from these files by `frontend/shared/js/onboarding/language.js`.
 
@@ -32,6 +32,8 @@ User-entered information (farmer/buyer names, farm names, addresses, varieties, 
 - `farmerPortal`: Complete Farmer Portal keys (`nav`, `dashboard`, `stats`, `units`, `grades`, `conditions`, `visibility`, `harvestStatuses`, `listingStatuses`, `farms`, `sell`, `identify`, `estimation`, `review`, `combined`, `myProduce`, `harvest`, `offers`, `orders`, `earnings`, `profile`, `errors`).
 - `sellerOffers`: Shared Seller Offer & Order response strings used across Small Farmer Dashboard and Farmer `buyer-offers.html` / `my-orders.html`.
 - `buyerPortal`: Complete Unified Buyer Portal keys (`nav`, `common`, `dashboard`, `nearby`, `bulk`, `browse`, `filters`, `details`, `request`, `orderStatuses`, `orders`, `notifications`, `profile`, `errors`).
+- `voiceAssistant`: Small Farmer & Farmer Native Gemini Live Voice Assistant UI controls, states, captions, and error messages.
+- `priceEngine`: Farmer Price, Route & Profit Engine inputs, OSRM route status labels, missing-input guidance, and offer comparison labels.
 
 ---
 

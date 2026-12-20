@@ -21,6 +21,30 @@ async function runBuyerProfilePage() {
   const formEl = document.getElementById("kc-bp-form");
   const editBtn = document.getElementById("kc-bp-edit-btn");
   const businessWrap = document.getElementById("kc-bp-business-wrap");
+  const gpsBtn = document.getElementById("bp-gps-btn");
+  const gpsClearBtn = document.getElementById("bp-gps-clear");
+  const gpsReadout = document.getElementById("bp-gps-readout");
+  const gpsConfirmWrap = document.getElementById("bp-gps-confirm-wrap");
+  const gpsConfirmCheckbox = document.getElementById("bp-gps-confirmed");
+  const gpsErrorEl = document.getElementById("bp-gps-error");
+  let capturedCoords = { lat: null, lng: null, confirmedAt: "" };
+
+  function renderBuyerGpsStatus() {
+    if (!gpsReadout) return;
+    if (capturedCoords.lat !== null && capturedCoords.lng !== null) {
+      gpsReadout.textContent = `${t("farmerPortal.farms.gpsCapturedPrefix")}: ${capturedCoords.lat.toFixed(5)}, ${capturedCoords.lng.toFixed(5)}`;
+      if (gpsConfirmWrap) gpsConfirmWrap.hidden = false;
+      if (gpsClearBtn) gpsClearBtn.hidden = false;
+      if (gpsConfirmCheckbox && capturedCoords.confirmedAt) {
+        gpsConfirmCheckbox.checked = true;
+      }
+    } else {
+      gpsReadout.textContent = t("farmerPortal.farms.gpsNotCaptured");
+      if (gpsConfirmWrap) gpsConfirmWrap.hidden = true;
+      if (gpsClearBtn) gpsClearBtn.hidden = true;
+      if (gpsConfirmCheckbox) gpsConfirmCheckbox.checked = false;
+    }
+  }
 
   function renderProfileReadView() {
     if (!accountRef) return;
@@ -87,6 +111,26 @@ async function runBuyerProfilePage() {
     document.getElementById("bp-businessName").value = accountRef.roleDetails?.businessName ?? "";
     document.getElementById("bp-businessCategory").value = accountRef.roleDetails?.businessCategory ?? "";
     if (businessWrap) businessWrap.hidden = bType !== "business";
+    if (
+      accountRef.address?.lat !== null &&
+      accountRef.address?.lat !== undefined &&
+      String(accountRef.address?.lat).trim() !== "" &&
+      accountRef.address?.lng !== null &&
+      accountRef.address?.lng !== undefined &&
+      String(accountRef.address?.lng).trim() !== "" &&
+      Number.isFinite(Number(accountRef.address?.lat)) &&
+      Number.isFinite(Number(accountRef.address?.lng))
+    ) {
+      capturedCoords = {
+        lat: Number(accountRef.address.lat),
+        lng: Number(accountRef.address.lng),
+        confirmedAt: accountRef.address.gpsConfirmedAt || accountRef.updatedAt || "",
+      };
+    } else {
+      capturedCoords = { lat: null, lng: null, confirmedAt: "" };
+    }
+    if (gpsErrorEl) gpsErrorEl.textContent = "";
+    renderBuyerGpsStatus();
   }
 
   function clearErrors() {
@@ -134,10 +178,50 @@ async function runBuyerProfilePage() {
     });
   });
 
+  gpsBtn?.addEventListener("click", () => {
+    if (gpsErrorEl) gpsErrorEl.textContent = "";
+    if (!navigator.geolocation) {
+      if (gpsErrorEl) gpsErrorEl.textContent = t("farmerPortal.farms.gpsUnsupported");
+      return;
+    }
+    gpsBtn.disabled = true;
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        gpsBtn.disabled = false;
+        capturedCoords = {
+          lat: Math.round(pos.coords.latitude * 1e6) / 1e6,
+          lng: Math.round(pos.coords.longitude * 1e6) / 1e6,
+          confirmedAt: "",
+        };
+        if (gpsConfirmCheckbox) gpsConfirmCheckbox.checked = false;
+        renderBuyerGpsStatus();
+      },
+      () => {
+        gpsBtn.disabled = false;
+        if (gpsErrorEl) gpsErrorEl.textContent = t("farmerPortal.farms.gpsCaptureFailed");
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 },
+    );
+  });
+
+  gpsClearBtn?.addEventListener("click", () => {
+    capturedCoords = { lat: null, lng: null, confirmedAt: "" };
+    if (gpsErrorEl) gpsErrorEl.textContent = "";
+    renderBuyerGpsStatus();
+  });
+
   formEl?.addEventListener("submit", async (e) => {
     e.preventDefault();
     clearErrors();
+    if (gpsErrorEl) gpsErrorEl.textContent = "";
     showBanner(feedbackEl, "error", "");
+
+    const hasCaptured = capturedCoords.lat !== null && capturedCoords.lng !== null;
+    if (hasCaptured && gpsConfirmCheckbox && !gpsConfirmCheckbox.checked) {
+      if (gpsErrorEl) gpsErrorEl.textContent = t("buyerPortal.profile.gpsConfirmRequired");
+      showBanner(feedbackEl, "error", t("validation.fixErrors"));
+      return;
+    }
 
     const fullName = document.getElementById("bp-fullName").value.trim();
     const email = document.getElementById("bp-email").value.trim();
@@ -150,6 +234,9 @@ async function runBuyerProfilePage() {
       state: document.getElementById("bp-state").value.trim(),
       pinCode: document.getElementById("bp-pinCode").value.trim(),
       landmark: accountRef.address?.landmark ?? "",
+      lat: hasCaptured ? capturedCoords.lat : null,
+      lng: hasCaptured ? capturedCoords.lng : null,
+      gpsConfirmedAt: hasCaptured ? capturedCoords.confirmedAt || new Date().toISOString() : "",
     };
     const buyerType = document.querySelector('input[name="bp-buyerType"]:checked')?.value || "individual";
     const roleDetails = {

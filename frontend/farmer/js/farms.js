@@ -276,6 +276,7 @@ async function initFarmForm(mode) {
   let selectedCropIds = new Set();
   let activeCategoryId = PRODUCE_CATEGORIES[0].id;
   let currentImageId = null;
+  let capturedCoords = { lat: null, lng: null, confirmedAt: "" };
   let lastErrors = {};
 
   const active = await initFarmerPage({
@@ -284,6 +285,7 @@ async function initFarmForm(mode) {
       renderSelectOptions();
       renderCropSelector();
       renderSelectedCropPills();
+      renderGpsStatus();
       applyFormErrors(lastErrors);
     },
   });
@@ -298,6 +300,22 @@ async function initFarmForm(mode) {
     }
     selectedCropIds = new Set(existingFarm.crops ?? []);
     currentImageId = existingFarm.imageId ?? null;
+    if (
+      existingFarm.location?.lat !== null &&
+      existingFarm.location?.lat !== undefined &&
+      String(existingFarm.location?.lat).trim() !== "" &&
+      existingFarm.location?.lng !== null &&
+      existingFarm.location?.lng !== undefined &&
+      String(existingFarm.location?.lng).trim() !== "" &&
+      Number.isFinite(Number(existingFarm.location?.lat)) &&
+      Number.isFinite(Number(existingFarm.location?.lng))
+    ) {
+      capturedCoords = {
+        lat: Number(existingFarm.location.lat),
+        lng: Number(existingFarm.location.lng),
+        confirmedAt: existingFarm.location.gpsConfirmedAt || existingFarm.updatedAt || "",
+      };
+    }
   }
 
   const form = document.getElementById("kc-farm-form");
@@ -306,6 +324,29 @@ async function initFarmForm(mode) {
   const photoPreviewWrap = document.getElementById("kc-farm-photo-preview-wrap");
   const photoPreviewImg = document.getElementById("kc-farm-photo-preview");
   const removePhotoBtn = document.getElementById("kc-farm-remove-photo");
+  const gpsBtn = document.getElementById("kc-farm-gps-btn");
+  const gpsClearBtn = document.getElementById("kc-farm-gps-clear");
+  const gpsReadout = document.getElementById("kc-farm-gps-readout");
+  const gpsConfirmWrap = document.getElementById("kc-farm-gps-confirm-wrap");
+  const gpsConfirmCheckbox = document.getElementById("farm-gps-confirmed");
+  const gpsErrorEl = document.getElementById("farm-gps-error");
+
+  function renderGpsStatus() {
+    if (!gpsReadout) return;
+    if (capturedCoords.lat !== null && capturedCoords.lng !== null) {
+      gpsReadout.textContent = `${t("farmerPortal.farms.gpsCapturedPrefix")}: ${capturedCoords.lat.toFixed(5)}, ${capturedCoords.lng.toFixed(5)}`;
+      if (gpsConfirmWrap) gpsConfirmWrap.hidden = false;
+      if (gpsClearBtn) gpsClearBtn.hidden = false;
+      if (gpsConfirmCheckbox && capturedCoords.confirmedAt) {
+        gpsConfirmCheckbox.checked = true;
+      }
+    } else {
+      gpsReadout.textContent = t("farmerPortal.farms.gpsNotCaptured");
+      if (gpsConfirmWrap) gpsConfirmWrap.hidden = true;
+      if (gpsClearBtn) gpsClearBtn.hidden = true;
+      if (gpsConfirmCheckbox) gpsConfirmCheckbox.checked = false;
+    }
+  }
 
   function renderSelectOptions() {
     const unitSel = document.getElementById("farm-areaUnit");
@@ -401,6 +442,39 @@ async function initFarmForm(mode) {
   renderSelectOptions();
   renderCropSelector();
   renderSelectedCropPills();
+  renderGpsStatus();
+
+  gpsBtn?.addEventListener("click", () => {
+    if (gpsErrorEl) gpsErrorEl.textContent = "";
+    if (!navigator.geolocation) {
+      if (gpsErrorEl) gpsErrorEl.textContent = t("farmerPortal.farms.gpsUnsupported");
+      return;
+    }
+    gpsBtn.disabled = true;
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        gpsBtn.disabled = false;
+        capturedCoords = {
+          lat: Math.round(pos.coords.latitude * 1e6) / 1e6,
+          lng: Math.round(pos.coords.longitude * 1e6) / 1e6,
+          confirmedAt: "",
+        };
+        if (gpsConfirmCheckbox) gpsConfirmCheckbox.checked = false;
+        renderGpsStatus();
+      },
+      () => {
+        gpsBtn.disabled = false;
+        if (gpsErrorEl) gpsErrorEl.textContent = t("farmerPortal.farms.gpsCaptureFailed");
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 },
+    );
+  });
+
+  gpsClearBtn?.addEventListener("click", () => {
+    capturedCoords = { lat: null, lng: null, confirmedAt: "" };
+    if (gpsErrorEl) gpsErrorEl.textContent = "";
+    renderGpsStatus();
+  });
 
   if (existingFarm) {
     document.getElementById("farm-name").value = existingFarm.name ?? "";
@@ -501,6 +575,14 @@ async function initFarmForm(mode) {
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
     showBanner(errorBanner, "error", "");
+    if (gpsErrorEl) gpsErrorEl.textContent = "";
+
+    const hasCaptured = capturedCoords.lat !== null && capturedCoords.lng !== null;
+    if (hasCaptured && gpsConfirmCheckbox && !gpsConfirmCheckbox.checked) {
+      if (gpsErrorEl) gpsErrorEl.textContent = t("farmerPortal.farms.gpsConfirmRequired");
+      showBanner(errorBanner, "error", t("validation.fixErrors"));
+      return;
+    }
 
     const payload = {
       name: document.getElementById("farm-name").value,
@@ -514,6 +596,9 @@ async function initFarmForm(mode) {
         district: document.getElementById("farm-district").value,
         state: document.getElementById("farm-state").value,
         pinCode: document.getElementById("farm-pinCode").value,
+        lat: hasCaptured ? capturedCoords.lat : null,
+        lng: hasCaptured ? capturedCoords.lng : null,
+        gpsConfirmedAt: hasCaptured ? capturedCoords.confirmedAt || new Date().toISOString() : "",
       },
       crops: [...selectedCropIds],
       season: document.getElementById("farm-season").value,
@@ -595,8 +680,22 @@ async function initFarmDetails() {
       .join(", ");
 
     const dl = document.getElementById("fd-details-dl");
+    const hasGps =
+      farm.location?.lat !== null &&
+      farm.location?.lat !== undefined &&
+      String(farm.location?.lat).trim() !== "" &&
+      farm.location?.lng !== null &&
+      farm.location?.lng !== undefined &&
+      String(farm.location?.lng).trim() !== "" &&
+      Number.isFinite(Number(farm.location?.lat)) &&
+      Number.isFinite(Number(farm.location?.lng));
+    const gpsText = hasGps
+      ? `${Number(farm.location.lat).toFixed(5)}, ${Number(farm.location.lng).toFixed(5)}`
+      : t("review.notProvided");
+
     const rows = [
       [t("farmerPortal.farms.locationLabel"), locText],
+      [t("farmerPortal.farms.gpsHeading"), gpsText],
       [t("farmerPortal.farms.areaLabel"), `${formatNumber(farm.area)} ${t(`registration.step3.units.${farm.areaUnit}`)}`],
       [t("farmerPortal.farms.managementLabel"), t(`farmerPortal.farms.managementTypes.${farm.managementType}`)],
       [t("farmerPortal.farms.seasonLabel"), t(`farmerPortal.farms.seasons.${farm.season || "kharif"}`)],

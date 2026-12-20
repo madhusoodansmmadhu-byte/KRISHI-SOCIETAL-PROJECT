@@ -145,6 +145,31 @@
               </select>
             </div>
 
+            <div class="kc-field kc-form-col-span-2 kc-conditional-box">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+                <div>
+                  <strong data-i18n="buyerPortal.profile.gpsHeading">Delivery GPS Coordinates (Optional)</strong>
+                  <p class="kc-field-hint" style="margin: 0.2rem 0 0;" data-i18n="buyerPortal.profile.gpsHint">
+                    Used when calculating Farmer road delivery distance for your purchase requests.
+                  </p>
+                </div>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                  <button type="button" id="bp-gps-btn" class="kc-btn kc-btn-secondary">
+                    <span data-i18n="buyerPortal.profile.captureGpsButton">Use Current Delivery Location</span>
+                  </button>
+                  <button type="button" id="bp-gps-clear" class="kc-btn kc-btn-danger-outline" hidden>
+                    <span data-i18n="farmerPortal.farms.clearGpsButton">Clear GPS</span>
+                  </button>
+                </div>
+              </div>
+              <p id="bp-gps-readout" class="kc-field-hint" style="margin-top: 0.5rem;"></p>
+              <label id="bp-gps-confirm-wrap" class="kc-checkbox-row" hidden style="margin-top: 0.5rem;">
+                <input type="checkbox" id="bp-gps-confirmed" />
+                <span data-i18n="buyerPortal.profile.gpsConfirmLabel">I confirm this GPS position represents my delivery location.</span>
+              </label>
+              <span id="bp-gps-error" class="kc-field-error" role="status"></span>
+            </div>
+
             <div class="kc-field kc-form-col-span-2">
               <span class="kc-label" data-i18n="registration.step3.buyerTypeLabel">Buyer Type</span>
               <div class="kc-radio-group kc-radio-group-2">

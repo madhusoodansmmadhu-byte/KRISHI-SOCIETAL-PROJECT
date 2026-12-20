@@ -179,7 +179,16 @@ function lookupPlace(value) {
 export function resolveLocationCoordinates(loc) {
   if (!loc || typeof loc !== "object") return null;
 
-  if (Number.isFinite(Number(loc.lat)) && Number.isFinite(Number(loc.lng))) {
+  if (
+    loc.lat !== null &&
+    loc.lat !== undefined &&
+    String(loc.lat).trim() !== "" &&
+    loc.lng !== null &&
+    loc.lng !== undefined &&
+    String(loc.lng).trim() !== "" &&
+    Number.isFinite(Number(loc.lat)) &&
+    Number.isFinite(Number(loc.lng))
+  ) {
     return { coords: [Number(loc.lat), Number(loc.lng)], precision: "exact" };
   }
 

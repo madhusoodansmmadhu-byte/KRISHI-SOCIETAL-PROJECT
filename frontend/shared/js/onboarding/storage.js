@@ -305,6 +305,18 @@ export function updateDemoAccountProfile(accountId, profileInput) {
       state: String(profileInput?.address?.state ?? existing.address?.state ?? "").trim(),
       pinCode: String(profileInput?.address?.pinCode ?? existing.address?.pinCode ?? "").trim(),
       landmark: String(profileInput?.address?.landmark ?? "").trim(),
+      lat:
+        profileInput?.address && Object.prototype.hasOwnProperty.call(profileInput.address, "lat")
+          ? profileInput.address.lat
+          : (existing.address?.lat ?? null),
+      lng:
+        profileInput?.address && Object.prototype.hasOwnProperty.call(profileInput.address, "lng")
+          ? profileInput.address.lng
+          : (existing.address?.lng ?? null),
+      gpsConfirmedAt:
+        profileInput?.address && Object.prototype.hasOwnProperty.call(profileInput.address, "gpsConfirmedAt")
+          ? profileInput.address.gpsConfirmedAt
+          : (existing.address?.gpsConfirmedAt ?? ""),
     },
     roleDetails: {
       ...(existing.roleDetails ?? {}),
