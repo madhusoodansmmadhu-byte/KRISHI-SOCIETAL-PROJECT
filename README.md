@@ -163,7 +163,7 @@ KrishiConnect/
 ## 9. Environment Variables
 
 Defined in `.env.example`:
-- `PORT` (default `3000`)
+- `PORT` (default `4173`)
 - `NODE_ENV` (default `development`)
 - `SUPABASE_URL`, `SUPABASE_ANON_KEY` (preserved for future phase; unused now)
 - `GEMINI_API_KEY` (required on backend for live Gemini crop recognition)
@@ -171,23 +171,20 @@ Defined in `.env.example`:
 
 ## 10. Installation & Running Instructions
 
-### 1. Start the Backend (Required for Gemini Crop Recognition)
+### Start the Complete Application
+
+From the repository root:
 
 ```bash
-cd backend
 npm install
-npm run dev
+npm run start:all
 ```
 
-Verify health endpoint: `http://localhost:3000/api/health`
+This starts the existing Express backend and serves the existing frontend through the same origin:
 
-### 2. Start the Frontend (Local HTTP Server)
+`http://localhost:4173`
 
-> Serve `frontend/` over HTTP (e.g., VS Code **Live Server**). Do **not** open HTML files via `file://`.
-
-1. Open `KrishiConnect` in Visual Studio Code.
-2. Start Live Server on `frontend/index.html` (or serve `frontend/` on `http://127.0.0.1:4173`).
-3. Onboarding and manual produce listing work even if the backend is stopped; photo AI identification calls `http://<host>:3000/api/produce/identify` automatically when running locally on ports other than `3000`.
+The command waits for the frontend to become ready, opens the default external browser once, and keeps the application running until you press `Ctrl + C`. Frontend API requests use same-origin `/api/...` paths. The backend is not exposed on a separate browser-facing port.
 
 ## 11. Testing & Verification
 
@@ -216,3 +213,4 @@ Verify health endpoint: `http://localhost:3000/api/health`
 - [documentation/USER_WORKFLOW.md](documentation/USER_WORKFLOW.md)
 - [documentation/TRANSLATION_GUIDE.md](documentation/TRANSLATION_GUIDE.md)
 - [documentation/IMPLEMENTATION_STATUS.md](documentation/IMPLEMENTATION_STATUS.md)
+# KRISHI-SOCIETAL-PROJECT-2
