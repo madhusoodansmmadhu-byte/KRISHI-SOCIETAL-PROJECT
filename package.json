@@ -1,0 +1,10 @@
+{
+  "name": "krishiconnect",
+  "private": true,
+  "scripts": {
+    "start:all": "node scripts/start-all.js"
+  },
+  "devDependencies": {
+    "supabase": "^3.7.0"
+  }
+}

@@ -45,21 +45,22 @@ async function runFarmerSellProduce() {
 
   const active = await initFarmerPage({
     activeNav: "sell",
-    onLanguageUpdated: () => {
+    onLanguageUpdated: async () => {
       renderFarmsSelector();
       renderTargetFarmSelect();
       renderManualCategories();
       renderManualCrops();
-      renderSelectedPills();
+      await renderSelectedPills();
       renderPhotoMeta();
     },
   });
   if (!active) return;
 
   const { account } = active;
-  farms = getFarmsForAccount(account.id).farms;
+  const farmsResult = await getFarmsForAccount(account.id);
+  farms = farmsResult.farms;
 
-  draft = getFarmerSellDraft(account.id) ?? {
+  draft = (await getFarmerSellDraft(account.id)) ?? {
     accountId: account.id,
     selectedFarmIds: [],
     mode: "photo",
@@ -107,9 +108,9 @@ async function runFarmerSellProduce() {
   const btnRetake = document.getElementById("kc-fs-retake");
   const btnRemovePhoto = document.getElementById("kc-fs-remove-photo");
 
-  function persistDraft() {
+  async function persistDraft() {
     draft.selectedFarmIds = [...selectedFarmIds];
-    saveFarmerSellDraft(account.id, draft);
+    await saveFarmerSellDraft(account.id, draft);
   }
 
   function renderFarmsSelector() {
@@ -229,7 +230,7 @@ async function runFarmerSellProduce() {
       .join("");
   }
 
-  function renderSelectedPills() {
+  async function renderSelectedPills() {
     const listEl = document.getElementById("kc-fs-selected-pills");
     if (!listEl) return;
 
@@ -240,9 +241,12 @@ async function runFarmerSellProduce() {
     }
 
     btnManualContinue.disabled = false;
+    const farms = await Promise.all(
+      manualEntries.map((entry) => getFarmById(account.id, entry.farmId)),
+    );
     listEl.innerHTML = manualEntries
       .map((entry, idx) => {
-        const farm = getFarmById(account.id, entry.farmId);
+        const farm = farms[idx];
         const crop = findCropById(entry.cropId);
         const label = `${farm?.name ?? ""} — ${getCropDisplayName(crop ?? entry, t)}`;
         return `
@@ -256,20 +260,20 @@ async function runFarmerSellProduce() {
 
     const spans = listEl.querySelectorAll(".kc-sp-selected-pill > span");
     manualEntries.forEach((entry, idx) => {
-      const farm = getFarmById(account.id, entry.farmId);
+      const farm = farms[idx];
       const crop = findCropById(entry.cropId);
       spans[idx].textContent = `${farm?.name ?? ""} — ${getCropDisplayName(crop ?? entry, t)}`;
     });
   }
 
-  function showManualMode() {
+  async function showManualMode() {
     setMethodHighlight("manual");
     photoPanel.hidden = true;
     manualPanel.hidden = false;
     renderTargetFarmSelect();
     renderManualCategories();
     renderManualCrops();
-    renderSelectedPills();
+    await renderSelectedPills();
   }
 
   async function handleChosenFile(file, sourceKind) {
@@ -287,6 +291,7 @@ async function runFarmerSellProduce() {
       fileName: file.name,
       mimeType: file.type,
       size: file.size,
+      farmId: selectedFarmIds.values().next().value,
     });
     if (!saved.ok) {
       showBanner(errorBanner, "error", t(saved.errorKey));
@@ -305,7 +310,7 @@ async function runFarmerSellProduce() {
       imageMimeType: file.type || "image/jpeg",
       imageSize: file.size,
     };
-    persistDraft();
+    await persistDraft();
     setMethodHighlight(sourceKind);
     await showPreviewFromImageId(saved.imageId);
   }
@@ -314,19 +319,19 @@ async function runFarmerSellProduce() {
   renderTargetFarmSelect();
 
   if (draft.mode === "manual" || (manualEntries.length > 0 && !draft.imageId)) {
-    showManualMode();
+    await showManualMode();
   } else if (draft.imageId) {
     setMethodHighlight("gallery");
     await showPreviewFromImageId(draft.imageId);
   }
 
-  farmsContainer?.addEventListener("change", (e) => {
+  farmsContainer?.addEventListener("change", async (e) => {
     const chk = e.target.closest("[data-farm-check]");
     if (!chk) return;
     const farmId = chk.getAttribute("data-farm-check");
     if (chk.checked) selectedFarmIds.add(farmId);
     else selectedFarmIds.delete(farmId);
-    persistDraft();
+    await persistDraft();
     renderTargetFarmSelect();
     renderManualCrops();
   });
@@ -361,10 +366,10 @@ async function runFarmerSellProduce() {
     galleryInput.click();
   });
 
-  btnManual?.addEventListener("click", () => {
+  btnManual?.addEventListener("click", async () => {
     if (!ensureFarmSelected()) return;
     showBanner(errorBanner, "error", "");
-    showManualMode();
+    await showManualMode();
   });
 
   cameraInput?.addEventListener("change", async (e) => {
@@ -399,7 +404,7 @@ async function runFarmerSellProduce() {
       imageSize: 0,
       aiResult: null,
     };
-    persistDraft();
+    await persistDraft();
     if (oldId) await deleteFarmerImageBlob(oldId);
     previewImg.removeAttribute("src");
     photoPanel.hidden = true;
@@ -453,7 +458,7 @@ async function runFarmerSellProduce() {
         source: "gemini",
         useUploadedImage: true,
       }));
-      persistDraft();
+      await persistDraft();
       window.location.href = "./identify-produce.html";
     } catch (error) {
       const key = mapFarmerApiErrorKey(error?.code);
@@ -468,9 +473,9 @@ async function runFarmerSellProduce() {
     }
   });
 
-  document.getElementById("kc-fs-switch-manual")?.addEventListener("click", () => {
+  document.getElementById("kc-fs-switch-manual")?.addEventListener("click", async () => {
     if (!ensureFarmSelected()) return;
-    showManualMode();
+    await showManualMode();
   });
 
   targetFarmSel?.addEventListener("change", () => {
@@ -487,7 +492,7 @@ async function runFarmerSellProduce() {
 
   searchInput?.addEventListener("input", renderManualCrops);
 
-  document.getElementById("kc-fs-crops")?.addEventListener("click", (e) => {
+  document.getElementById("kc-fs-crops")?.addEventListener("click", async (e) => {
     const chip = e.target.closest("[data-crop-id]");
     if (!chip || !ensureFarmSelected()) return;
     const cropId = chip.getAttribute("data-crop-id");
@@ -514,23 +519,23 @@ async function runFarmerSellProduce() {
     }
     draft.mode = "manual";
     draft.items = manualEntries;
-    persistDraft();
+    await persistDraft();
     renderManualCrops();
-    renderSelectedPills();
+    await renderSelectedPills();
   });
 
-  document.getElementById("kc-fs-selected-pills")?.addEventListener("click", (e) => {
+  document.getElementById("kc-fs-selected-pills")?.addEventListener("click", async (e) => {
     const rm = e.target.closest("[data-remove-entry]");
     if (!rm) return;
     const idx = Number(rm.getAttribute("data-remove-entry"));
     manualEntries.splice(idx, 1);
     draft.items = manualEntries;
-    persistDraft();
+    await persistDraft();
     renderManualCrops();
-    renderSelectedPills();
+    await renderSelectedPills();
   });
 
-  btnManualContinue?.addEventListener("click", () => {
+  btnManualContinue?.addEventListener("click", async () => {
     if (!ensureFarmSelected()) return;
     if (manualEntries.length === 0) {
       showBanner(errorBanner, "error", t("sellProduce.errors.selectAtLeastOneManual"));
@@ -539,7 +544,7 @@ async function runFarmerSellProduce() {
     draft.mode = "manual";
     draft.aiResult = null;
     draft.items = manualEntries;
-    persistDraft();
+    await persistDraft();
     window.location.href = "./identify-produce.html";
   });
 }

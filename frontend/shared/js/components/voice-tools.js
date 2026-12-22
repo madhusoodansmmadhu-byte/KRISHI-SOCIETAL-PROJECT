@@ -7,7 +7,6 @@
 
 import { apiRequest } from "../services/api-client.js";
 import { getCurrentLanguage } from "../onboarding/language.js";
-import { isStorageAvailable } from "../onboarding/storage.js";
 
 let enginePromise = null;
 async function loadPriceProfitEngine() {
@@ -35,15 +34,53 @@ function hasValidCoordsLocal(loc) {
   );
 }
 
-function readArraySafe(key) {
-  if (!isStorageAvailable()) return [];
+async function readBusinessArray(resource) {
   try {
-    const raw = window.localStorage.getItem(key);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
+    const result = await apiRequest(`/business/${resource}`);
+    return Array.isArray(result?.data) ? result.data : [];
   } catch {
     return [];
   }
+}
+
+function mapSmallFarmerListing(item) {
+  return {
+    id: item.id,
+    cropId: item.crop_id,
+    produceName: item.produce_name,
+    categoryId: item.category_id,
+    quantity: item.quantity,
+    unit: item.unit,
+    grade: item.grade,
+    expectedPricePerKg: item.expected_price_per_kg,
+    sellingPreference: item.selling_preference,
+    harvestDate: item.harvest_date,
+    hasConfirmedFarmLocation: Boolean(
+      item.farm_location?.village ||
+        item.farm_location?.district ||
+        item.farm_location?.pinCode,
+    ),
+    status: item.status,
+  };
+}
+
+function mapBuyerRequest(request) {
+  return {
+    id: request.id,
+    buyerName: "",
+    cropName: "",
+    gradeId: "",
+    requestedQuantity: request.requested_quantity,
+    requestedUnit: request.requested_unit,
+    expectedPricePerUnit: request.expected_price_per_unit,
+    latestOfferedQuantity: request.latest_offered_quantity,
+    latestOfferedUnit: request.latest_offered_unit,
+    latestOfferedPricePerUnit: request.latest_offered_price_per_unit,
+    latestOfferBy: request.latest_offer_by,
+    status: request.status,
+    stockReserved: Boolean(request.stock_reserved),
+    fulfilmentPreference: request.fulfilment_preference,
+  };
 }
 
 function getPageContextSummary(portalRole) {
@@ -132,45 +169,18 @@ export async function executeVoiceToolCall({ portalRole, account, name, args = {
 
   if (portalRole === "small-farmer") {
     if (name === "get_small_farmer_listings") {
-      const listings = readArraySafe("krishiconnect_small_farmer_produce")
-        .filter((item) => item && item.accountId === account.id)
-        .map((item) => ({
-          id: item.id,
-          cropId: item.crop_id,
-          produceName: item.produce_name,
-          categoryId: item.category_id,
-          quantity: item.quantity,
-          unit: item.unit,
-          grade: item.grade,
-          expectedPricePerKg: item.expectedPricePerKg,
-          sellingPreference: item.sellingPreference,
-          harvestDate: item.harvestDate,
-          hasConfirmedFarmLocation: Boolean(
-            item.farmLocation?.village || item.farmLocation?.district || item.farmLocation?.pinCode,
-          ),
-          status: item.status,
-        }));
+      const listings = (await readBusinessArray("produce"))
+        .filter((item) => item?.owner_profile_id === account.id)
+        .map(mapSmallFarmerListing);
       return { ok: true, count: listings.length, listings };
     }
 
     if (name === "get_small_farmer_buyer_offers") {
-      const offers = readArraySafe("krishiconnect_purchase_requests")
-        .filter((r) => r && r.sellerId === account.id)
+      const offers = (await readBusinessArray("requests"))
+        .filter((r) => r?.seller_profile_id === account.id)
         .map((r) => ({
+          ...mapBuyerRequest(r),
           requestId: r.id,
-          buyerName: r.buyerName,
-          cropName: r.cropName,
-          gradeId: r.gradeId,
-          requestedQuantity: r.requestedQuantity,
-          requestedUnit: r.requestedUnit,
-          expectedPricePerUnit: r.expectedPricePerUnit,
-          latestOfferedQuantity: r.latestOfferedQuantity,
-          latestOfferedUnit: r.latestOfferedUnit,
-          latestOfferedPricePerUnit: r.latestOfferedPricePerUnit,
-          latestOfferBy: r.latestOfferBy,
-          status: r.status,
-          stockReserved: Boolean(r.stockReserved),
-          fulfilmentPreference: r.fulfilmentPreference,
         }));
       return { ok: true, count: offers.length, offers };
     }
@@ -179,12 +189,89 @@ export async function executeVoiceToolCall({ portalRole, account, name, args = {
   }
 
   if (portalRole === "farmer") {
-    const farms = readArraySafe("krishiconnect_farmer_farms").filter((f) => f.accountId === account.id);
-    const estimates = readArraySafe("krishiconnect_farmer_estimates").filter((e) => e.accountId === account.id);
-    const combinedListings = readArraySafe("krishiconnect_farmer_combined_listings").filter(
-      (c) => c.accountId === account.id,
-    );
-    const requests = readArraySafe("krishiconnect_purchase_requests").filter((r) => r.sellerId === account.id);
+    const [farmRows, estimateRows, combinedRows, requestRows, contributionRows] =
+      await Promise.all([
+        readBusinessArray("farms"),
+        readBusinessArray("estimates"),
+        readBusinessArray("combined"),
+        readBusinessArray("requests"),
+        readBusinessArray("combined_contributions"),
+      ]);
+    const farms = farmRows
+      .filter((f) => f?.owner_profile_id === account.id)
+      .map((f) => ({
+        id: f.id,
+        name: f.name,
+        farmCode: f.farm_code,
+        area: f.area,
+        areaUnit: f.area_unit,
+        managementType: f.management_type,
+        location: f.location,
+        crops: f.crops,
+        season: f.season,
+      }));
+    const estimates = estimateRows
+      .filter((e) => e?.owner_profile_id === account.id)
+      .map((e) => ({
+        id: e.id,
+        farmId: e.farm_id,
+        farmSnapshot: { name: "", location: {} },
+        cropId: e.crop_id,
+        cropName: e.crop_name,
+        estimatedTotalQuantity: e.estimated_total_quantity,
+        actualHarvestedQuantity: e.actual_harvested_quantity,
+        soldQuantity: e.sold_quantity,
+        unit: e.unit,
+        expectedPricePerKg: e.expected_price_per_kg,
+        expectedHarvestDate: e.expected_harvest_date,
+        visibility: e.visibility,
+        harvestStatus: e.harvest_status,
+        listingStatus: e.listing_status,
+      }));
+    const combinedListings = combinedRows
+      .filter((c) => c?.owner_profile_id === account.id)
+      .map((c) => ({
+        id: c.id,
+        cropId: c.crop_id,
+        cropName: c.crop_name,
+        totalEstimatedQuantity: c.total_estimated_quantity,
+        totalActualQuantity: c.total_actual_quantity,
+        displayUnit: c.display_unit,
+        expectedPricePerKg: c.expected_price_per_kg,
+        visibility: c.visibility,
+        harvestStatus: c.harvest_status,
+        listingStatus: c.listing_status,
+        contributions: contributionRows
+          .filter((x) => x.combined_listing_id === c.id)
+          .map((x) => ({
+            farmId: x.farm_id,
+            farmName: x.farm_name,
+            quantity: x.quantity,
+            unit: x.unit,
+            farmLocation: x.farm_location,
+          })),
+      }));
+    const requests = requestRows
+      .filter((r) => r?.seller_profile_id === account.id)
+      .map((r) => ({
+        ...mapBuyerRequest(r),
+        listingKind: r.listing_kind,
+        listingId:
+          r.produce_listing_id ??
+          r.harvest_estimate_id ??
+          r.combined_listing_id ??
+          "",
+        cropId: "",
+        gradeId: "",
+        gradeNamespace: "farmer",
+        agreedQuantity: r.agreed_quantity,
+        agreedUnit: r.agreed_unit,
+        agreedPricePerUnit: r.agreed_price_per_unit,
+        agreedPriceUnit: r.agreed_price_unit,
+        latestOfferedPriceUnit: r.latest_offered_price_unit,
+        priceUnit: r.price_unit,
+        buyerDeliveryLocation: null,
+      }));
 
     if (name === "get_farmer_farms") {
       return {

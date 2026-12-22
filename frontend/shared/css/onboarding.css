@@ -260,7 +260,7 @@
   color: var(--kc-text-muted);
 }
 
-.kc-demo-note {
+.kc-secure-note {
   margin-top: 1rem;
   padding: 0.75rem 0.9rem;
   border-radius: var(--kc-radius-sm);

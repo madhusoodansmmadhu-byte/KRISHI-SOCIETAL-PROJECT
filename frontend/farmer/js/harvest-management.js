@@ -51,8 +51,8 @@ async function runHarvestManagement() {
   const dateInput = document.getElementById("hm-date");
   const logsWrap = document.getElementById("kc-hm-logs");
 
-  function renderSelectors() {
-    const estimates = getEstimatesForAccount(account.id).estimates;
+  async function renderSelectors() {
+    const estimates = (await getEstimatesForAccount(account.id)).estimates;
     if (estimates.length === 0) {
       if (emptyWrap) emptyWrap.hidden = false;
       if (formEl) formEl.hidden = true;
@@ -62,7 +62,7 @@ async function runHarvestManagement() {
     if (emptyWrap) emptyWrap.hidden = true;
     if (formEl) formEl.hidden = false;
 
-    const farms = getFarmsForAccount(account.id).farms;
+    const farms = (await getFarmsForAccount(account.id)).farms;
     const farmIdsWithEst = new Set(estimates.map((e) => e.farmId));
     const eligibleFarms = farms.filter((f) => farmIdsWithEst.has(f.id));
 
@@ -90,15 +90,15 @@ async function runHarvestManagement() {
       })
       .join("");
 
-    const est = getEstimateById(account.id, selectedEstimateId);
+    const est = await getEstimateById(account.id, selectedEstimateId);
     const curStatus = est?.harvestStatus || "harvested";
     statusSel.innerHTML = HARVEST_STATUSES.map(
       (s) => `<option value="${s}" ${s === curStatus ? "selected" : ""}>${t(`farmerPortal.harvestStatuses.${s}`)}</option>`,
     ).join("");
   }
 
-  function updateMeter() {
-    const est = getEstimateById(account.id, selectedEstimateId);
+  async function updateMeter() {
+    const est = await getEstimateById(account.id, selectedEstimateId);
     if (!est || !gradeMeter) return;
     const total = Number(actualTotalInput.value || 0);
     let sum = 0;
@@ -112,12 +112,12 @@ async function runHarvestManagement() {
     gradeMeter.textContent = `${t("farmerPortal.estimation.gradeSumLabel")}: ${formatNumber(rounded)} / ${formatNumber(total)} ${unitLabel}`;
   }
 
-  function renderComparisonAndGrades() {
-    const est = getEstimateById(account.id, selectedEstimateId);
+  async function renderComparisonAndGrades() {
+    const est = await getEstimateById(account.id, selectedEstimateId);
     if (!est) return;
 
     const unitLabel = getUnitDisplayName(est.unit, t);
-    const metrics = computeEstimateMetrics(est, account.id);
+    const metrics = await computeEstimateMetrics(est, account.id);
     const estGradesText = (est.estimatedGrades ?? [])
       .map((g) => `${getGradeDisplayName(g.gradeId, t)}: ${formatNumber(g.quantity)} ${unitLabel}`)
       .join(" | ");
@@ -163,13 +163,13 @@ async function runHarvestManagement() {
       })
       .join("");
 
-    updateMeter();
+    await updateMeter();
   }
 
-  function renderLogs() {
+  async function renderLogs() {
     if (!logsWrap) return;
     const lang = getCurrentLanguage();
-    const logs = getHarvestLogsForAccount(account.id);
+    const logs = await getHarvestLogsForAccount(account.id);
     if (logs.length === 0) {
       logsWrap.innerHTML = `<p class="kc-page-subtitle">${t("farmerPortal.harvest.noLogs")}</p>`;
       return;
@@ -210,31 +210,37 @@ async function runHarvestManagement() {
     `;
   }
 
-  renderSelectors();
-  renderComparisonAndGrades();
-  renderLogs();
+  await renderSelectors();
+  await renderComparisonAndGrades();
+  await renderLogs();
 
-  farmSel?.addEventListener("change", () => {
+  farmSel?.addEventListener("change", async () => {
     selectedFarmId = farmSel.value;
     selectedEstimateId = "";
-    renderSelectors();
-    renderComparisonAndGrades();
+    await renderSelectors();
+    await renderComparisonAndGrades();
   });
 
-  estSel?.addEventListener("change", () => {
+  estSel?.addEventListener("change", async () => {
     selectedEstimateId = estSel.value;
-    renderSelectors();
-    renderComparisonAndGrades();
+    await renderSelectors();
+    await renderComparisonAndGrades();
   });
 
   document.querySelectorAll('input[name="hm-mode"]').forEach((r) => {
-    r.addEventListener("change", renderComparisonAndGrades);
+    r.addEventListener("change", async () => {
+      await renderComparisonAndGrades();
+    });
   });
 
-  actualTotalInput?.addEventListener("input", updateMeter);
-  gradesGrid?.addEventListener("input", updateMeter);
+  actualTotalInput?.addEventListener("input", async () => {
+    await updateMeter();
+  });
+  gradesGrid?.addEventListener("input", async () => {
+    await updateMeter();
+  });
 
-  formEl?.addEventListener("submit", (event) => {
+  formEl?.addEventListener("submit", async (event) => {
     event.preventDefault();
     showBanner(errorBanner, "error", "");
     showBanner(successBanner, "success", "");
@@ -248,7 +254,7 @@ async function runHarvestManagement() {
     });
 
     const updateMode = document.querySelector('input[name="hm-mode"]:checked')?.value || "set";
-    const res = recordHarvestUpdate(account.id, selectedEstimateId, {
+    const res = await recordHarvestUpdate(account.id, selectedEstimateId, {
       updateMode,
       actualHarvestedQuantity: actualTotalInput.value,
       actualGrades,
@@ -264,9 +270,9 @@ async function runHarvestManagement() {
 
     document.getElementById("hm-notes").value = "";
     showBanner(successBanner, "success", t("farmerPortal.harvest.saveSuccess"));
-    renderSelectors();
-    renderComparisonAndGrades();
-    renderLogs();
+    await renderSelectors();
+    await renderComparisonAndGrades();
+    await renderLogs();
   });
 }
 

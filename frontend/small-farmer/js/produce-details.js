@@ -76,7 +76,7 @@ async function runProduceDetailsPage() {
   const stepper = document.getElementById("kc-pd-stepper");
 
   if (isEditMode) {
-    const existing = getListingById(account.id, editListingId);
+    const existing = await getListingById(account.id, editListingId);
     if (!existing) {
       window.location.href = "../index.html#kc-my-produce-section";
       return;
@@ -85,7 +85,7 @@ async function runProduceDetailsPage() {
     if (stepper) stepper.hidden = true;
     if (backLink) backLink.href = "../index.html#kc-my-produce-section";
   } else {
-    draft = getSellProduceDraft(account.id);
+    draft = await getSellProduceDraft(account.id);
     if (!draft || !Array.isArray(draft.items) || draft.items.length === 0) {
       window.location.href = "./sell-produce.html";
       return;
@@ -114,7 +114,7 @@ async function runProduceDetailsPage() {
     }
   }
 
-  function syncItemsFromDom() {
+  async function syncItemsFromDom() {
     items.forEach((item, index) => {
       const prefix = `pd-${index}`;
       const qtyEl = document.getElementById(`${prefix}-quantity`);
@@ -152,7 +152,7 @@ async function runProduceDetailsPage() {
 
     if (!isEditMode && draft) {
       draft.items = items;
-      saveSellProduceDraft(account.id, draft);
+      await saveSellProduceDraft(account.id, draft);
     }
   }
 
@@ -373,9 +373,13 @@ async function runProduceDetailsPage() {
   renderAllItemCards();
 
   const form = document.getElementById("kc-pd-form");
-  form?.addEventListener("input", syncItemsFromDom);
-  form?.addEventListener("change", syncItemsFromDom);
-  form?.addEventListener("click", (event) => {
+  form?.addEventListener("input", async () => {
+    await syncItemsFromDom();
+  });
+  form?.addEventListener("change", async () => {
+    await syncItemsFromDom();
+  });
+  form?.addEventListener("click", async (event) => {
     const fillBtn = event.target.closest("[data-fill-farm-addr]");
     if (!fillBtn) return;
     const idx = Number(fillBtn.getAttribute("data-fill-farm-addr"));
@@ -390,12 +394,12 @@ async function runProduceDetailsPage() {
     setVal(`${prefix}-farmDistrict`, addr.district);
     setVal(`${prefix}-farmState`, addr.state);
     setVal(`${prefix}-farmPin`, addr.pinCode);
-    syncItemsFromDom();
+    await syncItemsFromDom();
   });
 
-  form?.addEventListener("submit", (event) => {
+  form?.addEventListener("submit", async (event) => {
     event.preventDefault();
-    syncItemsFromDom();
+    await syncItemsFromDom();
     showBanner(errorBanner, "error", "");
 
     const nextValidationMap = {};
@@ -417,7 +421,7 @@ async function runProduceDetailsPage() {
     }
 
     if (isEditMode) {
-      const updated = updateProduceListing(account.id, editListingId, items[0]);
+      const updated = await updateProduceListing(account.id, editListingId, items[0]);
       if (!updated.ok) {
         showBanner(errorBanner, "error", t(updated.errorKey || "produceErrors.listingNotFound"));
         return;
@@ -427,9 +431,9 @@ async function runProduceDetailsPage() {
     }
 
     draft.items = items;
-    const saved = saveSellProduceDraft(account.id, draft);
+    const saved = await saveSellProduceDraft(account.id, draft);
     if (!saved.ok) {
-      showBanner(errorBanner, "error", t(saved.errorKey || "errors.storageUnavailable"));
+      showBanner(errorBanner, "error", t(saved.errorKey || "errors.backendUnavailable"));
       return;
     }
     window.location.href = "./review-submit.html";

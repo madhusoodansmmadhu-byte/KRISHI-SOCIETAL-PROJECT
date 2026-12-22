@@ -54,7 +54,7 @@ async function initRoleSelectionPage() {
   const errorBanner = document.getElementById("kc-role-error");
 
   document.querySelectorAll(".kc-role-card[data-role]").forEach((card) => {
-    card.addEventListener("click", () => {
+    card.addEventListener("click", async () => {
       const candidate = card.getAttribute("data-role");
       if (!isValidRole(candidate)) {
         showBanner(errorBanner, "error", t("validation.invalidRole"));
@@ -63,19 +63,19 @@ async function initRoleSelectionPage() {
       currentFlash = null;
       showBanner(errorBanner, "error", "");
       selectedRole = candidate;
-      selectRole(candidate);
+      await selectRole(candidate);
       syncRoleSelectionUI(selectedRole);
     });
   });
 
   const continueBtn = document.getElementById("kc-role-continue");
   if (continueBtn) {
-    continueBtn.addEventListener("click", () => {
+    continueBtn.addEventListener("click", async () => {
       if (!isValidRole(selectedRole)) {
         showBanner(errorBanner, "error", t("validation.roleRequired"));
         return;
       }
-      selectRole(selectedRole);
+      await selectRole(selectedRole);
       navigateTo("pages/account.html");
     });
   }

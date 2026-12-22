@@ -5,9 +5,7 @@
 import {
   VALID_LANGUAGES,
   consumeFlashNotice,
-  getAccountsState,
-  isStorageAvailable,
-} from "../onboarding/storage.js";
+} from "../onboarding/onboarding-state.js";
 import {
   getCurrentLanguage,
   getRoleDisplayName,
@@ -115,17 +113,6 @@ export function renderPageStatusBanner() {
   const banner = document.getElementById("kc-page-banner");
   if (!banner) {
     return null;
-  }
-
-  if (!isStorageAvailable()) {
-    showBanner(banner, "error", t("errors.storageUnavailable"));
-    return { type: "error", key: "errors.storageUnavailable" };
-  }
-
-  const accountsState = getAccountsState();
-  if (accountsState.corrupted) {
-    showBanner(banner, "warning", t("errors.storageCorrupted"));
-    return { type: "warning", key: "errors.storageCorrupted" };
   }
 
   const flash = consumeFlashNotice();

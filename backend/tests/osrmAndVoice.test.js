@@ -12,6 +12,7 @@ import {
   buildVoiceSystemInstruction,
   buildVoiceToolDeclarations,
   createLiveVoiceEphemeralToken,
+  getVoiceGreetingPrompt,
 } from "../src/services/geminiLiveToken.service.js";
 import { resetVoiceTokenRateLimit } from "../src/controllers/liveVoice.controller.js";
 
@@ -108,7 +109,7 @@ test("getDrivingRoute handles OSRM timeouts and provider errors without straight
 
 test("Gemini Live config separates GEMINI_LIVE_MODEL from GEMINI_MODEL and forbids buyer/admin roles", async () => {
   assert.notEqual(env.geminiLiveModel, "");
-  assert.equal(env.geminiLiveApiVersion, "v1alpha");
+  assert.equal(env.geminiLiveApiVersion, "v1beta");
 
   const sfInstr = buildVoiceSystemInstruction("small-farmer", "kn");
   const fInstr = buildVoiceSystemInstruction("farmer", "hi");
@@ -140,6 +141,13 @@ test("Gemini Live config separates GEMINI_LIVE_MODEL from GEMINI_MODEL and forbi
   );
 });
 
+test("English Gemini Live greeting uses the required welcome phrase", () => {
+  assert.equal(
+    getVoiceGreetingPrompt("en"),
+    "Welcome to KrishiConnect. Welcome to the Krishi Portal. How can I help you?",
+  );
+});
+
 test("createLiveVoiceEphemeralToken creates constrained single-use ephemeral token without leaking API key", async () => {
   let capturedParams = null;
   const mockClient = {
@@ -163,6 +171,27 @@ test("createLiveVoiceEphemeralToken creates constrained single-use ephemeral tok
   assert.equal(result.websocketUrl.includes("AIzaFakeDoNotLeak"), false);
   assert.equal(capturedParams.config.uses, 1);
   assert.deepEqual(capturedParams.config.liveConnectConstraints.config.responseModalities, ["AUDIO"]);
+  assert.equal(result.apiVersion, "v1beta");
+  assert.match(result.websocketUrl, /generativelanguage\.v1beta\.GenerativeService\.BidiGenerateContentConstrained/);
+});
+
+test("Gemini Live accepts English, Kannada, and Hindi for both seller portals", async () => {
+  for (const portalRole of ["small-farmer", "farmer"]) {
+    for (const language of ["en", "kn", "hi"]) {
+      const result = await createLiveVoiceEphemeralToken(
+        { portalRole, language },
+        {
+          apiKey: "synthetic-test-key",
+          liveModel: "gemini-live-1",
+          aiClient: { authTokens: { create: async () => ({ name: "auth_tokens/test" }) } },
+        },
+      );
+      assert.equal(result.portalRole, portalRole);
+      assert.equal(result.language, language);
+      assert.equal(result.apiVersion, "v1beta");
+      assert.ok(result.greetingText);
+    }
+  }
 });
 
 test("HTTP /api/voice/token and /api/route/driving enforce validation and fail closed", async () => {

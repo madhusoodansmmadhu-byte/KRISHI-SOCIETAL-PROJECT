@@ -28,15 +28,15 @@ async function renderMyProduceSection(account) {
   }
 
   releaseAllObjectUrls();
-  const state = getListingsForAccount(account.id);
+  const state = await getListingsForAccount(account.id);
   if (!state.ok) {
-    showBanner(feedbackEl, "error", t(state.errorKey || "errors.storageUnavailable"));
+    showBanner(feedbackEl, "error", t(state.errorKey || "errors.backendUnavailable"));
     container.innerHTML = "";
     return;
   }
 
   if (state.corrupted) {
-    showBanner(feedbackEl, "warning", t("errors.storageCorrupted"));
+    showBanner(feedbackEl, "warning", t("errors.backendUnavailable"));
   }
 
   if (state.listings.length === 0) {
@@ -201,7 +201,7 @@ async function renderMyProduceSection(account) {
 initPortalDashboard("small-farmer", {
   onDashboardRender: async ({ account }) => {
     await renderMyProduceSection(account);
-    renderSellerOffersPanel("kc-sf-offers-list", account, {
+    await renderSellerOffersPanel("kc-sf-offers-list", account, {
       mode: "all",
       feedbackId: "kc-sf-offers-feedback",
       onChanged: async () => {

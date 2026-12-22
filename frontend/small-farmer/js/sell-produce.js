@@ -36,7 +36,7 @@ async function runSellProducePage() {
   if (!active) return;
 
   const { account } = active;
-  let draft = getSellProduceDraft(account.id) ?? {
+  let draft = (await getSellProduceDraft(account.id)) ?? {
     accountId: account.id,
     mode: "photo",
     imageId: null,
@@ -123,13 +123,13 @@ async function runSellProducePage() {
       return;
     }
 
-    // Store blob in IndexedDB so previews survive refreshes and downstream stages
+    // Upload the image for the current Supabase-backed draft.
     const previousImageId = draft.imageId;
     const saved = await saveProduceImageBlob(file, {
       fileName: file.name,
       mimeType: file.type,
       size: file.size,
-    });
+    }, account.id);
     if (!saved.ok) {
       showBanner(errorBanner, "error", t(saved.errorKey));
       return;
@@ -148,7 +148,7 @@ async function runSellProducePage() {
       imageMimeType: file.type || "image/jpeg",
       imageSize: file.size,
     };
-    saveSellProduceDraft(account.id, draft);
+    await saveSellProduceDraft(account.id, draft);
 
     setMethodHighlight(sourceKind);
     await showPreviewFromImageId(saved.imageId);
@@ -294,7 +294,7 @@ async function runSellProducePage() {
       imageSize: 0,
       aiResult: null,
     };
-    saveSellProduceDraft(account.id, draft);
+    await saveSellProduceDraft(account.id, draft);
     if (oldId) {
       await deleteProduceImageBlob(oldId);
     }
@@ -354,7 +354,7 @@ async function runSellProducePage() {
         },
         items: mappedItems,
       };
-      saveSellProduceDraft(account.id, draft);
+      await saveSellProduceDraft(account.id, draft);
       window.location.href = "./identify-produce.html";
     } catch (error) {
       const key = mapApiErrorToTranslationKey(error?.code);
@@ -402,7 +402,7 @@ async function runSellProducePage() {
     renderSelectedManualPills();
   });
 
-  btnManualContinue.addEventListener("click", () => {
+  btnManualContinue.addEventListener("click", async () => {
     if (selectedManualIds.size === 0) {
       showBanner(errorBanner, "error", t("sellProduce.errors.selectAtLeastOneManual"));
       return;
@@ -431,7 +431,7 @@ async function runSellProducePage() {
       aiResult: null,
       items: manualItems,
     };
-    saveSellProduceDraft(account.id, draft);
+    await saveSellProduceDraft(account.id, draft);
     window.location.href = "./identify-produce.html";
   });
 }

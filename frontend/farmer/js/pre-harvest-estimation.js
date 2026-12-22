@@ -72,19 +72,20 @@ async function runPreHarvestEstimation() {
 
   const active = await initFarmerPage({
     activeNav: isEditMode ? "produce" : "sell",
-    onLanguageUpdated: () => {
+    onLanguageUpdated: async () => {
       updateHeaderTexts();
-      renderItemCards();
+      await renderItemCards();
       applyErrors(lastErrorsMap);
     },
   });
   if (!active) return;
 
   const { account } = active;
-  farms = getFarmsForAccount(account.id).farms;
+  const farmsResult = await getFarmsForAccount(account.id);
+  farms = farmsResult.farms;
 
   if (isEditMode) {
-    const existing = getEstimateById(account.id, editId);
+    const existing = await getEstimateById(account.id, editId);
     if (!existing) {
       window.location.href = "./my-produce.html";
       return;
@@ -95,7 +96,7 @@ async function runPreHarvestEstimation() {
     const backLink = document.getElementById("kc-fe-back-link");
     if (backLink) backLink.href = "./my-produce.html";
   } else {
-    draft = getFarmerSellDraft(account.id);
+    draft = await getFarmerSellDraft(account.id);
     if (!draft || !Array.isArray(draft.items) || draft.items.length === 0) {
       window.location.href = "./sell-produce.html";
       return;
@@ -126,7 +127,7 @@ async function runPreHarvestEstimation() {
     }
   }
 
-  function syncFromDom() {
+  async function syncFromDom() {
     items.forEach((item, idx) => {
       const p = `fe-${idx}`;
       const farmSel = document.getElementById(`${p}-farmId`);
@@ -163,7 +164,7 @@ async function runPreHarvestEstimation() {
 
     if (!isEditMode && draft) {
       draft.items = items;
-      saveFarmerSellDraft(account.id, draft);
+      await saveFarmerSellDraft(account.id, draft);
     }
   }
 
@@ -206,14 +207,17 @@ async function runPreHarvestEstimation() {
     });
   }
 
-  function renderItemCards() {
+  async function renderItemCards() {
     if (!itemsWrap) return;
     const hasPhoto = !isEditMode && Boolean(draft?.imageId);
 
+    const farms = await Promise.all(
+      items.map((item) => getFarmById(account.id, item.farmId)),
+    );
     itemsWrap.innerHTML = items
       .map((item, idx) => {
         const p = `fe-${idx}`;
-        const farm = getFarmById(account.id, item.farmId);
+        const farm = farms[idx];
         const cropLabel = getCropDisplayName({ crop_id: item.cropId, produce_name: item.cropName }, t);
         const catLabel = getCategoryDisplayName(item.categoryId, t);
 
@@ -380,15 +384,19 @@ async function runPreHarvestEstimation() {
   }
 
   updateHeaderTexts();
-  renderItemCards();
+  await renderItemCards();
 
   const form = document.getElementById("kc-fe-form");
-  form?.addEventListener("input", syncFromDom);
-  form?.addEventListener("change", syncFromDom);
+  form?.addEventListener("input", async () => {
+    await syncFromDom();
+  });
+  form?.addEventListener("change", async () => {
+    await syncFromDom();
+  });
 
-  form?.addEventListener("submit", (event) => {
+  form?.addEventListener("submit", async (event) => {
     event.preventDefault();
-    syncFromDom();
+    await syncFromDom();
     showBanner(errorBanner, "error", "");
 
     const nextErrs = {};
@@ -410,7 +418,7 @@ async function runPreHarvestEstimation() {
     }
 
     if (isEditMode) {
-      const res = updateFarmerEstimate(account.id, editId, items[0]);
+      const res = await updateFarmerEstimate(account.id, editId, items[0]);
       if (!res.ok) {
         showBanner(errorBanner, "error", t(res.errorKey || "validation.fixErrors"));
         return;
@@ -420,9 +428,9 @@ async function runPreHarvestEstimation() {
     }
 
     draft.items = items;
-    const saved = saveFarmerSellDraft(account.id, draft);
+    const saved = await saveFarmerSellDraft(account.id, draft);
     if (!saved.ok) {
-      showBanner(errorBanner, "error", t(saved.errorKey || "errors.storageUnavailable"));
+      showBanner(errorBanner, "error", t(saved.errorKey || "errors.backendUnavailable"));
       return;
     }
     window.location.href = "./review-submit.html";

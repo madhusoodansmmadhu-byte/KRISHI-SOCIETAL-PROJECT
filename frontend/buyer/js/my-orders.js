@@ -70,7 +70,7 @@ async function runBuyerOrdersPage() {
     releaseAllBuyerObjectUrls();
     const lang = getCurrentLanguage();
 
-    const state = getRequestsForBuyer(accountRef.id);
+    const state = await getRequestsForBuyer(accountRef.id);
     const all = state.requests ?? [];
 
     const filtered = all.filter((r) => {
@@ -342,7 +342,7 @@ async function runBuyerOrdersPage() {
       const qty = document.getElementById(`bc-qty-${id}`)?.value;
       const price = document.getElementById(`bc-price-${id}`)?.value;
       const msg = document.getElementById(`bc-msg-${id}`)?.value;
-      const res = buyerSubmitCounteroffer(accountRef, id, {
+      const res = await buyerSubmitCounteroffer(accountRef, id, {
         quantity: qty,
         pricePerUnit: price,
         message: msg,
@@ -358,17 +358,17 @@ async function runBuyerOrdersPage() {
 
     const acceptBtn = e.target.closest("[data-accept-counter]");
     if (acceptBtn) {
-      const res = buyerAcceptCounteroffer(accountRef, acceptBtn.getAttribute("data-accept-counter"));
+      const res = await buyerAcceptCounteroffer(accountRef, acceptBtn.getAttribute("data-accept-counter"));
       if (!res.ok) showBanner(feedbackEl, "error", t(res.errorKey));
       else showBanner(feedbackEl, "success", t("buyerPortal.orders.orderConfirmedMsg"));
-      refreshHeaderNotificationBadge(accountRef.id);
+      await refreshHeaderNotificationBadge(accountRef.id);
       await renderOrdersList();
       return;
     }
 
     const rejectBtn = e.target.closest("[data-reject-counter]");
     if (rejectBtn) {
-      const res = buyerRejectCounteroffer(accountRef, rejectBtn.getAttribute("data-reject-counter"));
+      const res = await buyerRejectCounteroffer(accountRef, rejectBtn.getAttribute("data-reject-counter"));
       if (!res.ok) showBanner(feedbackEl, "error", t(res.errorKey));
       else showBanner(feedbackEl, "info", t("buyerPortal.orders.offerRejectedMsg"));
       await renderOrdersList();
@@ -377,20 +377,20 @@ async function runBuyerOrdersPage() {
 
     const confirmBtn = e.target.closest("[data-confirm-order]");
     if (confirmBtn) {
-      const res = confirmAcceptedOrder(accountRef, confirmBtn.getAttribute("data-confirm-order"));
+      const res = await confirmAcceptedOrder(accountRef, confirmBtn.getAttribute("data-confirm-order"));
       if (!res.ok) showBanner(feedbackEl, "error", t(res.errorKey));
       else showBanner(feedbackEl, "success", t("buyerPortal.orders.orderConfirmedMsg"));
-      refreshHeaderNotificationBadge(accountRef.id);
+      await refreshHeaderNotificationBadge(accountRef.id);
       await renderOrdersList();
       return;
     }
 
     const cancelBtn = e.target.closest("[data-cancel-order]");
     if (cancelBtn) {
-      const res = cancelOrderOrRequest(accountRef, cancelBtn.getAttribute("data-cancel-order"));
+      const res = await cancelOrderOrRequest(accountRef, cancelBtn.getAttribute("data-cancel-order"));
       if (!res.ok) showBanner(feedbackEl, "error", t(res.errorKey));
       else showBanner(feedbackEl, "info", t("buyerPortal.orders.orderCancelledMsg"));
-      refreshHeaderNotificationBadge(accountRef.id);
+      await refreshHeaderNotificationBadge(accountRef.id);
       await renderOrdersList();
     }
   });

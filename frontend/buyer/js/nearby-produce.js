@@ -27,7 +27,7 @@ async function runNearbyProducePage() {
   if (!active) return;
 
   accountRef = active.account;
-  currentFilters = getSavedBuyerFilters(accountRef.id, "nearby") ?? {};
+  currentFilters = await getSavedBuyerFilters(accountRef.id, "nearby") ?? {};
 
   const locAlert = document.getElementById("kc-bn-location-alert");
   const countEl = document.getElementById("kc-bn-results-count");
@@ -38,7 +38,7 @@ async function runNearbyProducePage() {
     releaseAllBuyerObjectUrls();
     const lang = getCurrentLanguage();
 
-    const { buyerLocationStatus, listings } = getEligibleNearbyListings(accountRef);
+    const { buyerLocationStatus, listings } = await getEligibleNearbyListings(accountRef);
 
     if (!buyerLocationStatus.complete) {
       if (locAlert) {
@@ -106,12 +106,12 @@ async function runNearbyProducePage() {
     initialFilters: currentFilters,
     onApply: async (nextFilters) => {
       currentFilters = nextFilters;
-      saveBuyerFilters(accountRef.id, "nearby", currentFilters);
+      await saveBuyerFilters(accountRef.id, "nearby", currentFilters);
       await renderNearbyResults();
     },
     onClear: async (cleared) => {
       currentFilters = cleared;
-      saveBuyerFilters(accountRef.id, "nearby", currentFilters);
+      await saveBuyerFilters(accountRef.id, "nearby", currentFilters);
       await renderNearbyResults();
     },
   });

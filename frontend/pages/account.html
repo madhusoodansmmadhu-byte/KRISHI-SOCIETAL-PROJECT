@@ -30,7 +30,7 @@
 
       <section class="kc-card">
         <div class="kc-page-header">
-          <h1 class="kc-page-title" data-i18n="account.heading">Sign in or create a demo account</h1>
+          <h1 class="kc-page-title" data-i18n="account.heading">Sign in or create a KrishiConnect account</h1>
           <p class="kc-page-subtitle" data-i18n="account.subtitle">
             Use your registered mobile number and password to open your portal, or create a new account.
           </p>
@@ -58,23 +58,21 @@
 
             <form id="kc-login-form" class="kc-form-grid" novalidate>
               <div class="kc-field">
-                <label class="kc-label" for="login-mobile">
-                  <span data-i18n="account.mobileLabel">Registered Mobile Number</span>
+                <label class="kc-label" for="login-email">
+                  <span data-i18n="account.emailLabel">Registered Email Address</span>
                   <span class="kc-required-mark" aria-hidden="true">*</span>
                 </label>
                 <input
-                  id="login-mobile"
-                  name="mobile"
-                  type="tel"
-                  inputmode="numeric"
-                  maxlength="10"
-                  autocomplete="tel"
+                  id="login-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
                   class="kc-input"
-                  data-i18n-placeholder="account.mobilePlaceholder"
-                  placeholder="Enter 10-digit mobile number"
+                  data-i18n-placeholder="account.emailPlaceholder"
+                  placeholder="Enter your email address"
                   required
                 />
-                <span id="login-mobile-error" class="kc-field-error" role="status"></span>
+                <span id="login-email-error" class="kc-field-error" role="status"></span>
               </div>
 
               <div class="kc-field">
@@ -111,8 +109,8 @@
               </button>
             </form>
 
-            <p class="kc-demo-note" data-i18n="account.demoOtpNote">
-              Demo note: Password sign-in is verified locally in your browser. No real SMS or OTP is sent.
+            <p class="kc-secure-note" data-i18n="account.secureLoginNote">
+              Password sign-in is verified securely by the KrishiConnect backend.
             </p>
           </div>
 
@@ -120,7 +118,7 @@
           <div class="kc-panel">
             <h2 class="kc-panel-title" data-i18n="account.createTitle">New to KrishiConnect?</h2>
             <p class="kc-panel-desc" data-i18n="account.createDescription">
-              Create a new demo account for your selected portal in three simple steps.
+              Create a new account for your selected portal in three simple steps.
             </p>
 
             <div id="kc-create-error" class="kc-alert kc-alert-error" hidden role="alert"></div>
@@ -134,7 +132,6 @@
               <svg class="kc-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
             </button>
 
-            <p id="kc-account-counts" class="kc-demo-note"></p>
           </div>
         </div>
 

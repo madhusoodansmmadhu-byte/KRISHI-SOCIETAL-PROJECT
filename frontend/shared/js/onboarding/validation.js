@@ -3,7 +3,7 @@
  * Returns structured translation keys (`{ valid, errors }`) so UI renders localized messages.
  */
 
-import { VALID_ROLES, normalizeMobile } from "./storage.js";
+import { VALID_ROLES, normalizeMobile } from "./onboarding-state.js";
 
 const MOBILE_REGEX = /^[6-9]\d{9}$/;
 const PIN_REGEX = /^\d{6}$/;
@@ -32,12 +32,12 @@ function isBlank(value) {
  */
 export function validateLoginForm(values) {
   const errors = {};
-  const mobile = normalizeMobile(values?.mobile);
+  const email = String(values?.email ?? "").trim();
 
-  if (!mobile) {
-    errors.mobile = "validation.mobileRequired";
-  } else if (!MOBILE_REGEX.test(mobile)) {
-    errors.mobile = "validation.mobileInvalid";
+  if (!email) {
+    errors.email = "validation.emailRequired";
+  } else if (!EMAIL_REGEX.test(email)) {
+    errors.email = "validation.emailInvalid";
   }
 
   if (isBlank(values?.password)) {
@@ -73,7 +73,7 @@ export function validateStep1(values) {
     errors.mobile = "validation.mobileInvalid";
   }
 
-  if (email.length > 0 && !EMAIL_REGEX.test(email)) {
+  if (!email || !EMAIL_REGEX.test(email)) {
     errors.email = "validation.emailInvalid";
   }
 

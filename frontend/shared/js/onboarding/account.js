@@ -1,6 +1,6 @@
 /**
  * Account page controller (`frontend/pages/account.html`).
- * Handles demo Login and Create Account initiation for the selected role.
+ * Handles secure Supabase login and account creation initiation for the selected role.
  */
 
 import {
@@ -15,14 +15,11 @@ import {
   requireSelectedRole,
 } from "./navigation.js";
 import {
-  checkAccountCreationEligibility,
   clearRegistrationDraft,
-  getAccountCounts,
   getRegistrationDraft,
-  normalizeMobile,
-} from "./storage.js";
+} from "./onboarding-state.js";
 import { validateLoginForm } from "./validation.js";
-import { loginDemoUser } from "./authentication.js";
+import { loginSupabaseSession } from "./authentication.js";
 import {
   mountLanguageSwitcher,
   renderPageStatusBanner,
@@ -37,20 +34,10 @@ function renderRoleContext(role) {
     roleBadge.textContent = getRoleDisplayName(role);
   }
 
-  const countsEl = document.getElementById("kc-account-counts");
-  if (countsEl) {
-    const counts = getAccountCounts(role);
-    countsEl.textContent = t("account.accountCountInfo", {
-      roleCount: counts.roleCount,
-      roleMax: counts.roleMax,
-      totalCount: counts.totalCount,
-      totalMax: counts.totalMax,
-    });
-  }
 }
 
 function clearLoginFieldErrors() {
-  ["mobile", "password"].forEach((field) => {
+  ["email", "password"].forEach((field) => {
     const input = document.getElementById(`login-${field}`);
     const errorEl = document.getElementById(`login-${field}-error`);
     if (input) {
@@ -111,19 +98,19 @@ async function initAccountPage() {
   });
 
   const loginForm = document.getElementById("kc-login-form");
-  const mobileInput = document.getElementById("login-mobile");
+  const emailInput = document.getElementById("login-email");
   const passwordInput = document.getElementById("login-password");
 
   if (loginForm) {
-    loginForm.addEventListener("submit", (event) => {
+    loginForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       clearLoginFieldErrors();
       showBanner(loginErrorBanner, "error", "");
 
-      const mobile = normalizeMobile(mobileInput?.value);
+      const email = emailInput?.value ?? "";
       const password = passwordInput?.value ?? "";
 
-      const validation = validateLoginForm({ mobile, password });
+      const validation = validateLoginForm({ email, password });
       if (!validation.valid) {
         showLoginFieldErrors(validation.errors);
         showBanner(loginErrorBanner, "error", t("validation.fixErrors"));
@@ -131,7 +118,7 @@ async function initAccountPage() {
         return;
       }
 
-      const result = loginDemoUser({ mobile, password, selectedRole: role });
+      const result = await loginSupabaseSession({ email, password, selectedRole: role });
       if (!result.ok) {
         const msg = t(result.errorKey, resolveTranslationParams(result.errorParams));
         showBanner(loginErrorBanner, "error", msg);
@@ -150,27 +137,11 @@ async function initAccountPage() {
 
   const createBtn = document.getElementById("kc-create-account-btn");
   if (createBtn) {
-    createBtn.addEventListener("click", () => {
+    createBtn.addEventListener("click", async () => {
       showBanner(createErrorBanner, "error", "");
-      const eligibility = checkAccountCreationEligibility(role);
-      if (!eligibility.allowed) {
-        const params = {
-          ...(eligibility.errorParams ?? {}),
-          roleKey: role,
-        };
-        showBanner(createErrorBanner, "error", t(eligibility.errorKey, resolveTranslationParams(params)));
-        lastErrorState = {
-          target: createErrorBanner,
-          type: "error",
-          key: eligibility.errorKey,
-          params,
-        };
-        return;
-      }
-
-      const existingDraft = getRegistrationDraft();
+      const existingDraft = await getRegistrationDraft();
       if (existingDraft && existingDraft.role !== role) {
-        clearRegistrationDraft();
+        await clearRegistrationDraft();
       }
       navigateTo("pages/registration.html");
     });

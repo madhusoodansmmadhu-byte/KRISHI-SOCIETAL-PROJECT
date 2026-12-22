@@ -13,13 +13,18 @@ import { getCombinedListingsForAccount, getEstimatesForAccount } from "./farmer-
 import { getRequestsForSeller } from "../../buyer/js/buyer-storage.js";
 import { formatFarmerDate, renderFarmerNavigation } from "./farmer-shared.js";
 
-function renderFarmerDashboardModules(account) {
+async function renderFarmerDashboardModules(account) {
   renderFarmerNavigation("dashboard");
 
   const lang = getCurrentLanguage();
-  const farms = getFarmsForAccount(account.id).farms;
-  const estimates = getEstimatesForAccount(account.id).estimates;
-  const combined = getCombinedListingsForAccount(account.id).listings;
+  const [farmsResult, estimatesResult, combinedResult] = await Promise.all([
+    getFarmsForAccount(account.id),
+    getEstimatesForAccount(account.id),
+    getCombinedListingsForAccount(account.id),
+  ]);
+  const farms = farmsResult.farms ?? [];
+  const estimates = estimatesResult.estimates ?? [];
+  const combined = combinedResult.listings ?? [];
 
   // Compute all 8 stats strictly from actual stored records
   const totalFarms = farms.length;
@@ -254,7 +259,7 @@ function renderFarmerDashboardModules(account) {
 }
 
 initPortalDashboard("farmer", {
-  onDashboardRender: ({ account }) => {
-    renderFarmerDashboardModules(account);
+  onDashboardRender: async ({ account }) => {
+    await renderFarmerDashboardModules(account);
   },
 });

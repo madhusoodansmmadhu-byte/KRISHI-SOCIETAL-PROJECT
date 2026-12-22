@@ -1,6 +1,6 @@
 import { showBanner } from "../../shared/js/components/language-switcher.js";
 import { getCurrentLanguage, setLanguage } from "../../shared/js/onboarding/language.js";
-import { updateDemoAccountProfile } from "../../shared/js/onboarding/storage.js";
+import { updateSupabaseProfile } from "../../shared/js/services/supabase-auth.js";
 import { validateStep2, validateStep3 } from "../../shared/js/onboarding/validation.js";
 import { initBuyerPage, t } from "./buyer-shared.js";
 
@@ -266,19 +266,30 @@ async function runBuyerProfilePage() {
       return;
     }
 
-    const res = updateDemoAccountProfile(accountRef.id, {
-      fullName,
-      email,
-      address,
-      roleDetails,
-    });
-    if (!res.ok) {
-      showBanner(feedbackEl, "error", t(res.errorKey || "errors.storageUnavailable"));
+    const chosenLang = document.getElementById("bp-lang").value;
+    let profile;
+    try {
+      profile = await updateSupabaseProfile({
+        fullName,
+        email,
+        address,
+        roleDetails: {
+          ...roleDetails,
+          language: chosenLang,
+        },
+      });
+    } catch {
+      showBanner(feedbackEl, "error", t("errors.backendUnavailable"));
       return;
     }
 
-    accountRef = res.account;
-    const chosenLang = document.getElementById("bp-lang").value;
+    accountRef = {
+      ...accountRef,
+      fullName: profile.full_name,
+      email: profile.email ?? "",
+      address: profile.address ?? {},
+      roleDetails: profile.role_details ?? {},
+    };
     if (chosenLang && chosenLang !== getCurrentLanguage()) {
       await setLanguage(chosenLang);
     }

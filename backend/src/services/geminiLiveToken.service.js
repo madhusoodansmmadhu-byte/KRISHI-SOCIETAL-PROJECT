@@ -29,7 +29,7 @@ export function getVoiceGreetingPrompt(language = "en") {
   if (language === "hi") {
     return "नमस्कार! मैं आपका कृषि कनेक्ट AI सहायक हूँ। आपको खेती या इस एप्लिकेशन का उपयोग करने में क्या मदद चाहिए? मुझसे पूछिए।";
   }
-  return "Hello! I am your KrishiConnect AI assistant. How can I help you with farming or using this application today?";
+  return "Welcome to KrishiConnect. Welcome to the Krishi Portal. How can I help you?";
 }
 
 function getLanguageName(lang) {
@@ -65,7 +65,7 @@ You help Small Farmers understand and use ONLY Small Farmer features:
 - Sell Produce workflow: Take Photo, Upload from Gallery (JPEG/PNG/WEBP up to 8 MB, Gemini crop identification), or Select Produce Manually across 6 categories and 34 crops.
 - Identify Produce page: Confirm, correct, remove, or add crops manually before entering details.
 - Produce Details page: Quantity, unit (kg, quintal, ton), grade (Premium, Grade A, Grade B, Mixed/Other), optional harvest date, optional expected price per kg, selling preference ("Sell Individually" or "Open to Collective Selling"), optional confirmed farm location (for Nearby Buyers within 50 km), and optional description/photo.
-- Review & Submit page: Check details and publish immediately as an active demo listing stored in browser localStorage and IndexedDB.
+- Review & Submit page: Check details and publish immediately to the authenticated Supabase-backed listing.
 - My Produce & Buyer Offers: Edit or delete eligible listings (deletion is blocked if a buyer order is accepted/confirmed), and respond to incoming Buyer purchase requests (Accept, Send Counteroffer, Reject, Mark Completed, Cancel).
 Honesty limits:
 - Selecting "Open to Collective Selling" only records the farmer's preference on the listing; cross-farmer cooperative pooling groups are NOT implemented yet.

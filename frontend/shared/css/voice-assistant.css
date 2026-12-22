@@ -169,6 +169,12 @@
   gap: 0.6rem;
 }
 
+.kc-va-reconnect-btn {
+  width: 100%;
+  min-height: 38px;
+  font-size: 0.85rem;
+}
+
 .kc-va-control-btn {
   display: inline-flex;
   align-items: center;

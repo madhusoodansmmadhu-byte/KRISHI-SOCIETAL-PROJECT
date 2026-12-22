@@ -35,7 +35,7 @@ async function runReviewSubmitPage() {
   if (!active) return;
 
   const { account } = active;
-  let draft = getSellProduceDraft(account.id);
+  let draft = await getSellProduceDraft(account.id);
   if (!draft || !Array.isArray(draft.items) || draft.items.length === 0) {
     window.location.href = "./sell-produce.html";
     return;
@@ -170,12 +170,12 @@ async function runReviewSubmitPage() {
 
   renderReviewItems();
 
-  itemsContainer?.addEventListener("click", (event) => {
+  itemsContainer?.addEventListener("click", async (event) => {
     const rm = event.target.closest("[data-remove-idx]");
     if (!rm) return;
     const idx = Number(rm.getAttribute("data-remove-idx"));
     draft.items.splice(idx, 1);
-    saveSellProduceDraft(account.id, draft);
+    await saveSellProduceDraft(account.id, draft);
     renderReviewItems();
   });
 
@@ -209,7 +209,7 @@ async function runReviewSubmitPage() {
       });
 
       if (!result.ok) {
-        showBanner(errorBanner, "error", t(result.errorKey || "produceErrors.indexedDbFailed"));
+        showBanner(errorBanner, "error", t(result.errorKey || "produceErrors.imageStorageFailed"));
         return;
       }
 

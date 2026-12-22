@@ -5,10 +5,10 @@
  * - Mounts ONLY for authenticated `"small-farmer"` and `"farmer"` portals.
  * - NEVER mounts for `"buyer"` or any other role.
  * - Deduplicates mounts across language changes or re-renders.
- * - Stops microphone and releases all audio resources when closed or leaving page.
+ * - Stops microphone when the panel closes and releases all resources when leaving the page.
  */
 
-import { getCurrentLanguage, onLanguageChange, t } from "../onboarding/language.js";
+import { onLanguageChange, t } from "../onboarding/language.js";
 import { resolveFrontendUrl } from "../onboarding/navigation.js";
 import { GeminiLiveVoiceClient } from "./voice-live-client.js";
 import { executeVoiceToolCall } from "./voice-tools.js";
@@ -45,6 +45,7 @@ function mapVoiceErrorToKey(code) {
     ORIGIN_NOT_ALLOWED: "voiceAssistant.errors.originBlocked",
     MIC_PERMISSION_DENIED: "voiceAssistant.errors.micPermissionDenied",
     MIC_UNSUPPORTED: "voiceAssistant.errors.micUnsupported",
+    AUDIO_OUTPUT_UNSUPPORTED: "voiceAssistant.errors.micUnsupported",
     SESSION_EXPIRED: "voiceAssistant.errors.sessionExpired",
     BACKEND_UNREACHABLE: "voiceAssistant.errors.generic",
     WEBSOCKET_ERROR: "voiceAssistant.errors.websocketFailed",
@@ -75,10 +76,12 @@ export function initVoiceAssistant({ portalRole, account }) {
   document.body.appendChild(root);
 
   let currentAccount = account;
-  let voiceLang = getCurrentLanguage();
+  let voiceLang = "en";
   let isOpen = false;
   let lastErrorText = "";
   let captions = [];
+  let captionsEnabled = false;
+  let sessionWasEstablished = false;
   let uiState = {
     connectionState: "disconnected",
     micActive: false,
@@ -92,6 +95,9 @@ export function initVoiceAssistant({ portalRole, account }) {
     language: voiceLang,
     onStateChange: (nextState) => {
       uiState = nextState;
+      if (nextState.connectionState === "connected") {
+        sessionWasEstablished = true;
+      }
       render();
     },
     onCaption: (speaker, text) => {
@@ -243,15 +249,33 @@ export function initVoiceAssistant({ portalRole, account }) {
           </button>
         </div>
 
-        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-          <button type="button" id="kc-va-reconnect-btn" class="kc-btn kc-btn-secondary" style="flex: 1; min-height: 38px; font-size: 0.85rem;">
-            <span>${escapeHtml(t("voiceAssistant.controls.reconnect"))}</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          id="kc-va-captions-btn"
+          class="kc-va-control-btn"
+          aria-pressed="${captionsEnabled ? "true" : "false"}"
+        >
+          <span>${escapeHtml(
+            captionsEnabled
+              ? t("voiceAssistant.controls.hideCaptions")
+              : t("voiceAssistant.controls.showCaptions"),
+          )}</span>
+        </button>
 
-        <div id="kc-va-captions" class="kc-va-caption-box" aria-label="${escapeHtml(t("voiceAssistant.captionsLabel"))}"></div>
+        ${
+          captionsEnabled
+            ? `<div id="kc-va-captions" class="kc-va-caption-box" aria-label="${escapeHtml(t("voiceAssistant.captionsLabel"))}"></div>`
+            : ""
+        }
 
-        <p class="kc-va-note">${escapeHtml(t("voiceAssistant.safetyNote"))}</p>
+        ${
+          uiState.connectionState === "error" ||
+          (uiState.connectionState === "disconnected" && sessionWasEstablished)
+            ? `<button type="button" id="kc-va-reconnect-btn" class="kc-btn kc-btn-secondary kc-va-reconnect-btn">
+                <span>${escapeHtml(t("voiceAssistant.controls.reconnect"))}</span>
+              </button>`
+            : ""
+        }
       </section>
     `;
 
@@ -260,19 +284,26 @@ export function initVoiceAssistant({ portalRole, account }) {
 
   root.addEventListener("click", async (event) => {
     if (event.target.closest("#kc-voice-fab")) {
-      isOpen = !isOpen;
+      const shouldOpen = !isOpen;
+      isOpen = shouldOpen;
       lastErrorText = "";
-      if (!isOpen) {
-        client.disconnectAll();
-      } else {
+      if (!shouldOpen) {
+        client.stopMicrophone();
         render();
+        return;
+      }
+
+      render();
+      const ready = await client.activate();
+      if (ready) {
+        await client.startMicrophone();
       }
       return;
     }
 
     if (event.target.closest("#kc-va-close")) {
       isOpen = false;
-      client.disconnectAll();
+      client.stopMicrophone();
       render();
       return;
     }
@@ -282,7 +313,10 @@ export function initVoiceAssistant({ portalRole, account }) {
       if (uiState.micActive) {
         client.stopMicrophone();
       } else {
-        await client.startMicrophone();
+        const ready = await client.activate();
+        if (ready) {
+          await client.startMicrophone();
+        }
       }
       return;
     }
@@ -295,10 +329,17 @@ export function initVoiceAssistant({ portalRole, account }) {
     if (event.target.closest("#kc-va-reconnect-btn")) {
       lastErrorText = "";
       client.disconnectAll();
-      const connected = await client.connect({ speakGreeting: true });
+      const connected = await client.connect({ speakGreeting: false });
       if (connected) {
+        await client.activate();
         await client.startMicrophone();
       }
+      return;
+    }
+
+    if (event.target.closest("#kc-va-captions-btn")) {
+      captionsEnabled = !captionsEnabled;
+      render();
     }
   });
 
@@ -307,21 +348,28 @@ export function initVoiceAssistant({ portalRole, account }) {
     if (!langSel) return;
     voiceLang = langSel.value;
     client.setLanguage(voiceLang);
-    if (uiState.connectionState === "connected") {
+    if (
+      uiState.connectionState === "connected" ||
+      uiState.connectionState === "connecting" ||
+      uiState.connectionState === "reconnecting" ||
+      uiState.connectionState === "error"
+    ) {
       const wasMic = uiState.micActive;
+      captions = [];
       client.disconnectAll();
-      const ok = await client.connect({ speakGreeting: true });
-      if (ok && wasMic) {
-        await client.startMicrophone();
+      const ok = await client.connect({ speakGreeting: false });
+      if (ok) {
+        await client.activate();
+        if (wasMic) {
+          await client.startMicrophone();
+        }
       }
     } else {
       render();
     }
   });
 
-  onLanguageChange((nextLang) => {
-    voiceLang = nextLang;
-    client.setLanguage(nextLang);
+  onLanguageChange(() => {
     render();
   });
 
@@ -332,6 +380,7 @@ export function initVoiceAssistant({ portalRole, account }) {
   window.addEventListener("beforeunload", cleanup);
 
   render();
+  void client.connect({ speakGreeting: false });
 
   mountedInstance = {
     updateAccount(nextAccount) {

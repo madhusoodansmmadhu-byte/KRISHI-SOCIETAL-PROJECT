@@ -41,7 +41,7 @@ async function runBuyerProduceDetails() {
   if (!active) return;
 
   accountRef = active.account;
-  listing = getMarketplaceListingById(accountRef, listingId, source);
+  listing = await getMarketplaceListingById(accountRef, listingId, source);
 
   const unavailWrap = document.getElementById("kc-bdp-unavailable");
   const contentWrap = document.getElementById("kc-bdp-content");
@@ -233,7 +233,7 @@ async function runBuyerProduceDetails() {
     });
   }
 
-  reqForm?.addEventListener("submit", (event) => {
+  reqForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
     clearFieldErrors();
     showBanner(reqErrorBanner, "error", "");
@@ -244,7 +244,7 @@ async function runBuyerProduceDetails() {
     const fulfilment = document.querySelector('input[name="req-fulfilment"]:checked')?.value || "";
     const message = document.getElementById("req-message").value;
 
-    const check = validatePurchaseRequestInput(
+    const check = await validatePurchaseRequestInput(
       {
         requestedQuantity: qty,
         requestedUnit: unit,
@@ -304,15 +304,15 @@ async function runBuyerProduceDetails() {
   });
 
   const confirmBtn = document.getElementById("kc-bdp-confirm-submit");
-  confirmBtn?.addEventListener("click", () => {
+  confirmBtn?.addEventListener("click", async () => {
     if (isSubmitting || !pendingDraft) return;
     isSubmitting = true;
     confirmBtn.disabled = true;
 
     try {
       // Re-fetch live listing right before submission to prevent stale stock issues
-      const liveListing = getMarketplaceListingById(accountRef, listing.id, listing.marketplaceSource);
-      const res = submitPurchaseRequest({
+      const liveListing = await getMarketplaceListingById(accountRef, listing.id, listing.marketplaceSource);
+      const res = await submitPurchaseRequest({
         buyerAccount: accountRef,
         listing: liveListing,
         ...pendingDraft,

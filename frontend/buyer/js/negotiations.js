@@ -12,74 +12,51 @@
 import {
   addNotificationIfUnique,
   getAllPurchaseRequests,
-  getReservedBuyerKgForListing,
-  saveAllPurchaseRequests,
+  updatePurchaseRequest,
 } from "./buyer-storage.js";
 import {
   convertListingQtyToKg,
-  getEligibleBulkListings,
+  getLiveListingAvailabilityKg,
 } from "./marketplace-service.js";
-import { isStorageAvailable } from "../../shared/js/onboarding/storage.js";
 
-function computeLiveAvailableExcludingRequest(req) {
-  if (req.marketplaceSource === "nearby") {
-    if (!isStorageAvailable()) return 0;
-    try {
-      const rawList = JSON.parse(
-        window.localStorage.getItem("krishiconnect_small_farmer_produce") || "[]",
-      );
-      const listing = Array.isArray(rawList)
-        ? rawList.find((x) => x.id === req.listingId && x.status === "active")
-        : null;
-      if (!listing) return 0;
-      const totalKg = convertListingQtyToKg(listing.quantity, listing.unit);
-      if (!Number.isFinite(totalKg) || totalKg <= 0) return 0;
-      const reservedByOthers = getReservedBuyerKgForListing(req.listingId, req.id);
-      return Math.max(0, Math.round((totalKg - reservedByOthers) * 1000) / 1000);
-    } catch {
-      return 0;
-    }
-  }
-
-  // For Bulk Produce, check live bulk listing + add back this request's own reservation if already reserved
-  const bulk = getEligibleBulkListings().find((l) => l.id === req.listingId);
-  if (!bulk) {
-    // If all remaining capacity was reserved by this exact request, check raw capacity
-    if (req.stockReserved) {
-      return Number(req.agreedQuantityKg || req.requestedQuantityKg || 0);
-    }
-    return 0;
-  }
+async function computeLiveAvailableExcludingRequest(req) {
+  const liveKg = await getLiveListingAvailabilityKg(
+    req.listingId,
+    req.marketplaceSource,
+  );
   const ownReserved = req.stockReserved
     ? Number(req.agreedQuantityKg || req.requestedQuantityKg || 0)
     : 0;
-  return Math.round((bulk.availableKg + ownReserved) * 1000) / 1000;
+  return Math.round((liveKg + ownReserved) * 1000) / 1000;
 }
 
-function updateRequestRecord(requestId, mutatorFn) {
-  const state = getAllPurchaseRequests();
+async function updateRequestRecord(requestId, mutatorFn) {
+  const state = await getAllPurchaseRequests();
   if (!state.ok) return { ok: false, errorKey: state.errorKey };
 
   const idx = state.data.findIndex((r) => r.id === requestId);
   if (idx === -1) return { ok: false, errorKey: "buyerPortal.errors.requestNotFound" };
 
   const current = state.data[idx];
-  const result = mutatorFn(current);
+  const result = await mutatorFn(current);
   if (!result.ok) return result;
 
   const nextData = [...state.data];
   nextData[idx] = result.updated;
-  const writeRes = saveAllPurchaseRequests(nextData);
-  if (!writeRes.ok) return { ok: false, errorKey: writeRes.errorKey };
+  try {
+    await updatePurchaseRequest(requestId, result.updated);
+  } catch {
+    return { ok: false, errorKey: "errors.backendUnavailable" };
+  }
 
   return { ok: true, request: result.updated };
 }
 
 /* ---------------- Seller Actions ---------------- */
 
-export function sellerAcceptRequest(sellerAccount, requestId, message = "") {
+export async function sellerAcceptRequest(sellerAccount, requestId, message = "") {
   const now = new Date().toISOString();
-  const res = updateRequestRecord(requestId, (req) => {
+  const res = await updateRequestRecord(requestId, async (req) => {
     if (req.sellerId !== sellerAccount?.id) {
       return { ok: false, errorKey: "errors.unauthorizedDashboard" };
     }
@@ -90,7 +67,7 @@ export function sellerAcceptRequest(sellerAccount, requestId, message = "") {
     const offerQty = Number(req.latestOfferedQuantity ?? req.requestedQuantity);
     const offerUnit = req.latestOfferedUnit ?? req.requestedUnit;
     const offerKg = convertListingQtyToKg(offerQty, offerUnit);
-    const liveKg = computeLiveAvailableExcludingRequest(req);
+    const liveKg = await computeLiveAvailableExcludingRequest(req);
 
     if (!Number.isFinite(offerKg) || offerKg <= 0 || offerKg > liveKg + 0.001) {
       return { ok: false, errorKey: "buyerPortal.errors.insufficientStock" };
@@ -130,7 +107,7 @@ export function sellerAcceptRequest(sellerAccount, requestId, message = "") {
   });
 
   if (res.ok) {
-    addNotificationIfUnique({
+    await addNotificationIfUnique({
       userId: res.request.buyerId,
       type: "request_accepted",
       titleKey: "buyerPortal.notifications.types.acceptedTitle",
@@ -149,9 +126,9 @@ export function sellerAcceptRequest(sellerAccount, requestId, message = "") {
   return res;
 }
 
-export function sellerRejectRequest(sellerAccount, requestId, message = "") {
+export async function sellerRejectRequest(sellerAccount, requestId, message = "") {
   const now = new Date().toISOString();
-  const res = updateRequestRecord(requestId, (req) => {
+  const res = await updateRequestRecord(requestId, async (req) => {
     if (req.sellerId !== sellerAccount?.id) {
       return { ok: false, errorKey: "errors.unauthorizedDashboard" };
     }
@@ -182,7 +159,7 @@ export function sellerRejectRequest(sellerAccount, requestId, message = "") {
   });
 
   if (res.ok) {
-    addNotificationIfUnique({
+    await addNotificationIfUnique({
       userId: res.request.buyerId,
       type: "request_rejected",
       titleKey: "buyerPortal.notifications.types.rejectedTitle",
@@ -199,9 +176,9 @@ export function sellerRejectRequest(sellerAccount, requestId, message = "") {
   return res;
 }
 
-export function sellerSendCounteroffer(sellerAccount, requestId, { quantity, unit, pricePerUnit, message = "" }) {
+export async function sellerSendCounteroffer(sellerAccount, requestId, { quantity, unit, pricePerUnit, message = "" }) {
   const now = new Date().toISOString();
-  const res = updateRequestRecord(requestId, (req) => {
+  const res = await updateRequestRecord(requestId, async (req) => {
     if (req.sellerId !== sellerAccount?.id) {
       return { ok: false, errorKey: "errors.unauthorizedDashboard" };
     }
@@ -212,7 +189,7 @@ export function sellerSendCounteroffer(sellerAccount, requestId, { quantity, uni
     const qtyNum = Number(quantity);
     const chosenUnit = unit || req.requestedUnit;
     const qtyKg = convertListingQtyToKg(qtyNum, chosenUnit);
-    const liveKg = computeLiveAvailableExcludingRequest(req);
+    const liveKg = await computeLiveAvailableExcludingRequest(req);
 
     if (!Number.isFinite(qtyNum) || qtyNum <= 0) {
       return { ok: false, errorKey: "buyerPortal.request.validation.quantityInvalid" };
@@ -256,7 +233,7 @@ export function sellerSendCounteroffer(sellerAccount, requestId, { quantity, uni
   });
 
   if (res.ok) {
-    addNotificationIfUnique({
+    await addNotificationIfUnique({
       userId: res.request.buyerId,
       type: "counteroffer",
       titleKey: "buyerPortal.notifications.types.counterofferTitle",
@@ -277,9 +254,9 @@ export function sellerSendCounteroffer(sellerAccount, requestId, { quantity, uni
 
 /* ---------------- Buyer Negotiation Responses ---------------- */
 
-export function buyerAcceptCounteroffer(buyerAccount, requestId, message = "") {
+export async function buyerAcceptCounteroffer(buyerAccount, requestId, message = "") {
   const now = new Date().toISOString();
-  const res = updateRequestRecord(requestId, (req) => {
+  const res = await updateRequestRecord(requestId, async (req) => {
     if (req.buyerId !== buyerAccount?.id) {
       return { ok: false, errorKey: "errors.unauthorizedDashboard" };
     }
@@ -290,7 +267,7 @@ export function buyerAcceptCounteroffer(buyerAccount, requestId, message = "") {
     const offerQty = Number(req.latestOfferedQuantity);
     const offerUnit = req.latestOfferedUnit || req.requestedUnit;
     const offerKg = convertListingQtyToKg(offerQty, offerUnit);
-    const liveKg = computeLiveAvailableExcludingRequest(req);
+    const liveKg = await computeLiveAvailableExcludingRequest(req);
 
     if (!Number.isFinite(offerKg) || offerKg <= 0 || offerKg > liveKg + 0.001) {
       return { ok: false, errorKey: "buyerPortal.errors.insufficientStock" };
@@ -328,7 +305,7 @@ export function buyerAcceptCounteroffer(buyerAccount, requestId, message = "") {
   });
 
   if (res.ok) {
-    addNotificationIfUnique({
+    await addNotificationIfUnique({
       userId: res.request.buyerId,
       type: "order_confirmed",
       titleKey: "buyerPortal.notifications.types.confirmedTitle",
@@ -342,7 +319,7 @@ export function buyerAcceptCounteroffer(buyerAccount, requestId, message = "") {
       refId: res.request.id,
       eventKey: `conf_${res.request.id}_${now}`,
     });
-    addNotificationIfUnique({
+    await addNotificationIfUnique({
       userId: res.request.sellerId,
       type: "buyer_offer_accepted",
       titleKey: "buyerPortal.notifications.types.buyerAcceptedTitle",
@@ -360,9 +337,9 @@ export function buyerAcceptCounteroffer(buyerAccount, requestId, message = "") {
   return res;
 }
 
-export function buyerRejectCounteroffer(buyerAccount, requestId, message = "") {
+export async function buyerRejectCounteroffer(buyerAccount, requestId, message = "") {
   const now = new Date().toISOString();
-  return updateRequestRecord(requestId, (req) => {
+  return updateRequestRecord(requestId, async (req) => {
     if (req.buyerId !== buyerAccount?.id) {
       return { ok: false, errorKey: "errors.unauthorizedDashboard" };
     }
@@ -393,9 +370,9 @@ export function buyerRejectCounteroffer(buyerAccount, requestId, message = "") {
   });
 }
 
-export function buyerSubmitCounteroffer(buyerAccount, requestId, { quantity, unit, pricePerUnit, message = "" }) {
+export async function buyerSubmitCounteroffer(buyerAccount, requestId, { quantity, unit, pricePerUnit, message = "" }) {
   const now = new Date().toISOString();
-  return updateRequestRecord(requestId, (req) => {
+  return updateRequestRecord(requestId, async (req) => {
     if (req.buyerId !== buyerAccount?.id) {
       return { ok: false, errorKey: "errors.unauthorizedDashboard" };
     }
@@ -406,7 +383,7 @@ export function buyerSubmitCounteroffer(buyerAccount, requestId, { quantity, uni
     const qtyNum = Number(quantity);
     const chosenUnit = unit || req.requestedUnit;
     const qtyKg = convertListingQtyToKg(qtyNum, chosenUnit);
-    const liveKg = computeLiveAvailableExcludingRequest(req);
+    const liveKg = await computeLiveAvailableExcludingRequest(req);
 
     if (!Number.isFinite(qtyNum) || qtyNum <= 0) {
       return { ok: false, errorKey: "buyerPortal.request.validation.quantityInvalid" };
@@ -452,9 +429,9 @@ export function buyerSubmitCounteroffer(buyerAccount, requestId, { quantity, uni
 
 /* ---------------- Order Confirmation, Completion & Cancellation ---------------- */
 
-export function confirmAcceptedOrder(actorAccount, requestId) {
+export async function confirmAcceptedOrder(actorAccount, requestId) {
   const now = new Date().toISOString();
-  const res = updateRequestRecord(requestId, (req) => {
+  const res = await updateRequestRecord(requestId, async (req) => {
     if (req.buyerId !== actorAccount?.id && req.sellerId !== actorAccount?.id) {
       return { ok: false, errorKey: "errors.unauthorizedDashboard" };
     }
@@ -462,7 +439,7 @@ export function confirmAcceptedOrder(actorAccount, requestId) {
       return { ok: false, errorKey: "buyerPortal.errors.invalidStateTransition" };
     }
     const agreedKg = Number(req.agreedQuantityKg || req.requestedQuantityKg || 0);
-    const liveKg = computeLiveAvailableExcludingRequest(req);
+    const liveKg = await computeLiveAvailableExcludingRequest(req);
     if (agreedKg > liveKg + 0.001) {
       return { ok: false, errorKey: "buyerPortal.errors.insufficientStock" };
     }
@@ -491,7 +468,7 @@ export function confirmAcceptedOrder(actorAccount, requestId) {
   });
 
   if (res.ok) {
-    addNotificationIfUnique({
+    await addNotificationIfUnique({
       userId: res.request.buyerId,
       type: "order_confirmed",
       titleKey: "buyerPortal.notifications.types.confirmedTitle",
@@ -509,9 +486,9 @@ export function confirmAcceptedOrder(actorAccount, requestId) {
   return res;
 }
 
-export function completeConfirmedOrder(actorAccount, requestId) {
+export async function completeConfirmedOrder(actorAccount, requestId) {
   const now = new Date().toISOString();
-  const res = updateRequestRecord(requestId, (req) => {
+  const res = await updateRequestRecord(requestId, async (req) => {
     if (req.sellerId !== actorAccount?.id && req.buyerId !== actorAccount?.id) {
       return { ok: false, errorKey: "errors.unauthorizedDashboard" };
     }
@@ -542,7 +519,7 @@ export function completeConfirmedOrder(actorAccount, requestId) {
   });
 
   if (res.ok) {
-    addNotificationIfUnique({
+    await addNotificationIfUnique({
       userId: res.request.buyerId,
       type: "order_completed",
       titleKey: "buyerPortal.notifications.types.completedTitle",
@@ -560,9 +537,9 @@ export function completeConfirmedOrder(actorAccount, requestId) {
   return res;
 }
 
-export function cancelOrderOrRequest(actorAccount, requestId, reason = "") {
+export async function cancelOrderOrRequest(actorAccount, requestId, reason = "") {
   const now = new Date().toISOString();
-  const res = updateRequestRecord(requestId, (req) => {
+  const res = await updateRequestRecord(requestId, async (req) => {
     if (req.buyerId !== actorAccount?.id && req.sellerId !== actorAccount?.id) {
       return { ok: false, errorKey: "errors.unauthorizedDashboard" };
     }
@@ -593,7 +570,7 @@ export function cancelOrderOrRequest(actorAccount, requestId, reason = "") {
   });
 
   if (res.ok) {
-    addNotificationIfUnique({
+    await addNotificationIfUnique({
       userId: res.request.buyerId,
       type: "order_cancelled",
       titleKey: "buyerPortal.notifications.types.cancelledTitle",

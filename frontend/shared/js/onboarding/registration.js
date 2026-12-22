@@ -1,16 +1,15 @@
 /**
  * Multi-step Registration controller (`frontend/pages/registration.html`).
- * Manages 3 steps inside a single HTML page while persisting form state in localStorage.
+ * Manages 3 steps inside a single HTML page while keeping unsaved form state in memory.
  */
 
 import { initLanguage, onLanguageChange, getRoleDisplayName, t } from "./language.js";
 import { navigateTo, requireSelectedRole } from "./navigation.js";
 import {
-  checkAccountCreationEligibility,
   getRegistrationDraft,
   normalizeMobile,
   saveRegistrationDraft,
-} from "./storage.js";
+} from "./onboarding-state.js";
 import { validateStep1, validateStep2, validateStep3 } from "./validation.js";
 import {
   mountLanguageSwitcher,
@@ -100,10 +99,10 @@ async function initRegistrationPage() {
   renderPageStatusBanner();
   wirePasswordToggles();
 
-  let draft = getRegistrationDraft();
+  let draft = await getRegistrationDraft();
   if (!draft || draft.role !== role) {
     draft = createEmptyDraft(role);
-    saveRegistrationDraft(draft);
+    await saveRegistrationDraft(draft);
   }
 
   let currentStep = getInitialStepFromUrl();
@@ -152,7 +151,7 @@ async function initRegistrationPage() {
     }
   }
 
-  function syncDraftFromInputs() {
+  async function syncDraftFromInputs() {
     draft.personal = {
       fullName: document.getElementById("reg-fullName").value,
       mobile: normalizeMobile(document.getElementById("reg-mobile").value),
@@ -188,7 +187,7 @@ async function initRegistrationPage() {
       };
     }
 
-    saveRegistrationDraft(draft);
+    await saveRegistrationDraft(draft);
   }
 
   function syncBuyerConditionalFields() {
@@ -262,20 +261,20 @@ async function initRegistrationPage() {
 
   // Buyer type conditional toggle listeners
   document.querySelectorAll('input[name="buyerType"]').forEach((radio) => {
-    radio.addEventListener("change", () => {
+    radio.addEventListener("change", async () => {
       syncBuyerConditionalFields();
-      syncDraftFromInputs();
+      await syncDraftFromInputs();
     });
   });
 
   // Persist draft smoothly as the user types
   const regForm = document.getElementById("kc-registration-form");
   if (regForm) {
-    regForm.addEventListener("input", () => {
-      syncDraftFromInputs();
+    regForm.addEventListener("input", async () => {
+      await syncDraftFromInputs();
     });
-    regForm.addEventListener("change", () => {
-      syncDraftFromInputs();
+    regForm.addEventListener("change", async () => {
+      await syncDraftFromInputs();
     });
   }
 
@@ -292,8 +291,8 @@ async function initRegistrationPage() {
   });
 
   if (backBtn) {
-    backBtn.addEventListener("click", () => {
-      syncDraftFromInputs();
+    backBtn.addEventListener("click", async () => {
+      await syncDraftFromInputs();
       showBanner(formBanner, "error", "");
       clearStepErrors(stepSections[currentStep]);
       activeErrors = {};
@@ -309,9 +308,9 @@ async function initRegistrationPage() {
   }
 
   if (regForm) {
-    regForm.addEventListener("submit", (event) => {
+    regForm.addEventListener("submit", async (event) => {
       event.preventDefault();
-      syncDraftFromInputs();
+      await syncDraftFromInputs();
       clearStepErrors(stepSections[currentStep]);
       showBanner(formBanner, "error", "");
       activeErrors = {};
@@ -322,20 +321,6 @@ async function initRegistrationPage() {
           activeErrors = result.errors;
           showStepErrors(result.errors);
           showBanner(formBanner, "error", t("validation.fixErrors"));
-          return;
-        }
-
-        const eligibility = checkAccountCreationEligibility(role, draft.personal.mobile);
-        if (!eligibility.allowed) {
-          if (eligibility.errorKey === "errors.duplicateMobile") {
-            activeErrors = { mobile: eligibility.errorKey };
-            showStepErrors(activeErrors);
-          }
-          const params = {
-            ...(eligibility.errorParams ?? {}),
-            roleKey: role,
-          };
-          showBanner(formBanner, "error", t(eligibility.errorKey, resolveTranslationParams(params)));
           return;
         }
 

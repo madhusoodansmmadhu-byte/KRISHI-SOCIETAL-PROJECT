@@ -83,7 +83,7 @@ function escapeHtml(value) {
  * @param {string} [options.feedbackId]
  * @param {Function} [options.onChanged]
  */
-export function renderSellerOffersPanel(containerId, sellerAccount, options = {}) {
+export async function renderSellerOffersPanel(containerId, sellerAccount, options = {}) {
   const container = document.getElementById(containerId);
   if (!container || !sellerAccount) return;
 
@@ -92,9 +92,9 @@ export function renderSellerOffersPanel(containerId, sellerAccount, options = {}
   let expandedId = null;
   let counterBoxId = null;
 
-  function render() {
+  async function render() {
     const lang = getCurrentLanguage();
-    const state = getRequestsForSeller(sellerAccount.id);
+    const state = await getRequestsForSeller(sellerAccount.id);
     const all = state.requests ?? [];
 
     const filtered = all.filter((r) => {
@@ -317,19 +317,19 @@ export function renderSellerOffersPanel(containerId, sellerAccount, options = {}
     container.appendChild(stack);
   }
 
-  container.onclick = (event) => {
+  container.onclick = async (event) => {
     const historyBtn = event.target.closest("[data-so-history]");
     if (historyBtn) {
       const id = historyBtn.dataset.soHistory;
       expandedId = expandedId === id ? null : id;
-      render();
+      await render();
       return;
     }
 
     const openCounterBtn = event.target.closest("[data-so-open-counter]");
     if (openCounterBtn) {
       counterBoxId = openCounterBtn.dataset.soOpenCounter;
-      render();
+      await render();
       return;
     }
 
@@ -339,21 +339,23 @@ export function renderSellerOffersPanel(containerId, sellerAccount, options = {}
       return;
     }
 
-    const notifyDone = (res, successKey) => {
+    const notifyDone = async (res, successKey) => {
       if (!res.ok) {
         if (feedbackEl) showBanner(feedbackEl, "error", t(res.errorKey));
         return;
       }
       counterBoxId = null;
       if (feedbackEl) showBanner(feedbackEl, "success", t(successKey));
-      render();
-      if (typeof options.onChanged === "function") options.onChanged(res.request);
+      await render();
+      if (typeof options.onChanged === "function") {
+        await options.onChanged(res.request);
+      }
     };
 
     const acceptBtn = event.target.closest("[data-so-accept]");
     if (acceptBtn) {
-      notifyDone(
-        sellerAcceptRequest(sellerAccount, acceptBtn.dataset.soAccept),
+      await notifyDone(
+        await sellerAcceptRequest(sellerAccount, acceptBtn.dataset.soAccept),
         "sellerOffers.acceptedSuccess",
       );
       return;
@@ -361,8 +363,8 @@ export function renderSellerOffersPanel(containerId, sellerAccount, options = {}
 
     const rejectBtn = event.target.closest("[data-so-reject]");
     if (rejectBtn) {
-      notifyDone(
-        sellerRejectRequest(sellerAccount, rejectBtn.dataset.soReject),
+      await notifyDone(
+        await sellerRejectRequest(sellerAccount, rejectBtn.dataset.soReject),
         "sellerOffers.rejectedSuccess",
       );
       return;
@@ -371,12 +373,13 @@ export function renderSellerOffersPanel(containerId, sellerAccount, options = {}
     const submitCounterBtn = event.target.closest("[data-so-submit-counter]");
     if (submitCounterBtn) {
       const id = submitCounterBtn.dataset.soSubmitCounter;
-      const req = (getRequestsForSeller(sellerAccount.id).requests ?? []).find((x) => x.id === id);
+      const requestState = await getRequestsForSeller(sellerAccount.id);
+      const req = (requestState.requests ?? []).find((x) => x.id === id);
       const qtyVal = document.getElementById(`so-qty-${id}`)?.value;
       const priceVal = document.getElementById(`so-price-${id}`)?.value;
       const msgVal = document.getElementById(`so-msg-${id}`)?.value;
-      notifyDone(
-        sellerSendCounteroffer(sellerAccount, id, {
+      await notifyDone(
+        await sellerSendCounteroffer(sellerAccount, id, {
           quantity: qtyVal,
           unit: req?.latestOfferedUnit ?? req?.requestedUnit ?? "kg",
           pricePerUnit: priceVal,
@@ -389,8 +392,8 @@ export function renderSellerOffersPanel(containerId, sellerAccount, options = {}
 
     const confirmBtn = event.target.closest("[data-so-confirm]");
     if (confirmBtn) {
-      notifyDone(
-        confirmAcceptedOrder(sellerAccount, confirmBtn.dataset.soConfirm),
+      await notifyDone(
+        await confirmAcceptedOrder(sellerAccount, confirmBtn.dataset.soConfirm),
         "sellerOffers.confirmedSuccess",
       );
       return;
@@ -398,8 +401,8 @@ export function renderSellerOffersPanel(containerId, sellerAccount, options = {}
 
     const completeBtn = event.target.closest("[data-so-complete]");
     if (completeBtn) {
-      notifyDone(
-        completeConfirmedOrder(sellerAccount, completeBtn.dataset.soComplete),
+      await notifyDone(
+        await completeConfirmedOrder(sellerAccount, completeBtn.dataset.soComplete),
         "sellerOffers.completedSuccess",
       );
       return;
@@ -407,8 +410,8 @@ export function renderSellerOffersPanel(containerId, sellerAccount, options = {}
 
     const cancelBtn = event.target.closest("[data-so-cancel]");
     if (cancelBtn) {
-      notifyDone(
-        cancelOrderOrRequest(sellerAccount, cancelBtn.dataset.soCancel),
+      await notifyDone(
+        await cancelOrderOrRequest(sellerAccount, cancelBtn.dataset.soCancel),
         "sellerOffers.cancelledSuccess",
       );
       return;
@@ -416,12 +419,13 @@ export function renderSellerOffersPanel(containerId, sellerAccount, options = {}
 
     const analyzeBtn = event.target.closest("[data-so-analyze]");
     if (analyzeBtn && typeof options.onAnalyzeOffer === "function") {
-      const target = (getRequestsForSeller(sellerAccount.id).requests ?? []).find(
+      const requestState = await getRequestsForSeller(sellerAccount.id);
+      const target = (requestState.requests ?? []).find(
         (x) => x.id === analyzeBtn.dataset.soAnalyze,
       );
       if (target) options.onAnalyzeOffer(target);
     }
   };
 
-  render();
+  await render();
 }

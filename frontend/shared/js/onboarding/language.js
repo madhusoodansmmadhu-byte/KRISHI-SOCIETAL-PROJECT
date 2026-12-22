@@ -3,8 +3,12 @@
  * Loads project-owned JSON files without external translation APIs.
  */
 
-import { VALID_LANGUAGES, getStoredLanguage, setStoredLanguage } from "./storage.js";
+import { VALID_LANGUAGES, getStoredLanguage, setStoredLanguage } from "./onboarding-state.js";
 import { resolveFrontendUrl } from "./navigation.js";
+import {
+  getSupabaseSession,
+  updateSupabaseProfile,
+} from "../services/supabase-auth.js";
 
 let currentLanguage = getStoredLanguage();
 let translationsCache = {};
@@ -52,6 +56,18 @@ async function fetchTranslationJson(lang) {
  */
 export async function initLanguage() {
   currentLanguage = getStoredLanguage();
+  try {
+    const data = await getSupabaseSession();
+    const preferred = data?.profile?.role_details?.language;
+    if (VALID_LANGUAGES.includes(preferred)) {
+      currentLanguage = preferred;
+      setStoredLanguage(preferred);
+    }
+  } catch (error) {
+    if (error?.status !== 401) {
+      throw error;
+    }
+  }
   document.documentElement.lang = currentLanguage;
 
   try {
@@ -75,7 +91,7 @@ export async function initLanguage() {
 }
 
 /**
- * Change active language, persist to localStorage, update `<html lang>`, and re-translate page.
+ * Change active language, persist the profile preference, update `<html lang>`, and re-translate page.
  * @param {string} lang
  * @returns {Promise<"en"|"kn"|"hi">}
  */
@@ -94,6 +110,15 @@ export async function setLanguage(lang) {
   }
 
   applyTranslationsToDocument();
+  try {
+    await updateSupabaseProfile({
+      roleDetails: { language: normalized },
+    });
+  } catch (error) {
+    if (error?.status !== 401) {
+      throw error;
+    }
+  }
   for (const listener of changeListeners) {
     try {
       listener(currentLanguage);

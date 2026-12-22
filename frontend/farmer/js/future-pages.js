@@ -22,7 +22,9 @@ const pageType = document.body.dataset.farmerFuturePage;
 async function initProfilePage() {
   const active = await initFarmerPage({
     activeNav: "profile",
-    onLanguageUpdated: () => renderProfile(),
+    onLanguageUpdated: async () => {
+      await renderProfile();
+    },
   });
   if (!active) return;
 
@@ -32,11 +34,16 @@ async function initProfilePage() {
   const chkHarvest = document.getElementById("fp-harvest-reminders");
   const chkOffers = document.getElementById("fp-offer-alerts");
 
-  function renderProfile() {
-    const farms = getFarmsForAccount(account.id).farms;
+  async function renderProfile() {
+    const farmsResult = await getFarmsForAccount(account.id);
+    const farms = farmsResult.farms;
     const totalAcres = farms.reduce((s, f) => s + convertAreaToAcres(f.area, f.areaUnit), 0);
-    const estCount = getEstimatesForAccount(account.id).estimates.length;
-    const combCount = getCombinedListingsForAccount(account.id).listings.length;
+    const [estimatesResult, combinedResult] = await Promise.all([
+      getEstimatesForAccount(account.id),
+      getCombinedListingsForAccount(account.id),
+    ]);
+    const estCount = estimatesResult.estimates.length;
+    const combCount = combinedResult.listings.length;
     const addr = account.address ?? {};
     const fullAddress = [
       addr.doorNumber,
@@ -69,14 +76,14 @@ async function initProfilePage() {
     });
   }
 
-  const savedSettings = getFarmerSettings(account.id);
+  const savedSettings = await getFarmerSettings(account.id);
   if (chkHarvest) chkHarvest.checked = Boolean(savedSettings.harvestReminders);
   if (chkOffers) chkOffers.checked = Boolean(savedSettings.offerAlerts);
 
-  renderProfile();
+  await renderProfile();
 
-  document.getElementById("kc-fp-save-prefs")?.addEventListener("click", () => {
-    saveFarmerSettings(account.id, {
+  document.getElementById("kc-fp-save-prefs")?.addEventListener("click", async () => {
+    await saveFarmerSettings(account.id, {
       harvestReminders: Boolean(chkHarvest?.checked),
       offerAlerts: Boolean(chkOffers?.checked),
     });
@@ -93,13 +100,15 @@ async function initOffersOrOrdersPage(mode) {
 
   const active = await initFarmerPage({
     activeNav,
-    onLanguageUpdated: () => {
+    onLanguageUpdated: async () => {
       if (accountRef) {
-        renderSellerOffersPanel(containerId, accountRef, {
+        await renderSellerOffersPanel(containerId, accountRef, {
           mode,
           feedbackId,
           enableFarmerPriceCalculator: true,
-          onAnalyzeOffer: (req) => analyzer?.openForRequest(req),
+          onAnalyzeOffer: async (req) => {
+            await analyzer?.openForRequest(req);
+          },
           onChanged: () => analyzer?.refresh(),
         });
         analyzer?.refresh();
@@ -109,12 +118,14 @@ async function initOffersOrOrdersPage(mode) {
   if (!active) return;
 
   accountRef = active.account;
-  analyzer = createFarmerOfferAnalyzer("kc-f-price-analyzer-slot", accountRef);
-  renderSellerOffersPanel(containerId, accountRef, {
+  analyzer = await createFarmerOfferAnalyzer("kc-f-price-analyzer-slot", accountRef);
+  await renderSellerOffersPanel(containerId, accountRef, {
     mode,
     feedbackId,
     enableFarmerPriceCalculator: true,
-    onAnalyzeOffer: (req) => analyzer?.openForRequest(req),
+    onAnalyzeOffer: async (req) => {
+      await analyzer?.openForRequest(req);
+    },
     onChanged: () => analyzer?.refresh(),
   });
 }

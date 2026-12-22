@@ -12,16 +12,21 @@ export function errorHandler(error, _request, response, _next) {
   const isSafeAppError =
     error.name === "ProduceAiError" ||
     error.name === "VoiceLiveError" ||
-    error.name === "RouteServiceError";
+    error.name === "RouteServiceError" ||
+    error.name === "ImageServiceError";
 
   if (status >= 500 && !isSafeAppError) {
     console.error(`[${error.code ?? "SERVER_ERROR"}]`, error.message);
   }
 
-  response.status(status).json({
+  const responseBody = {
     error: {
       code: error.code ?? (status === 500 ? "INTERNAL_ERROR" : "REQUEST_ERROR"),
       message: status === 500 && !isSafeAppError ? "Internal server error" : error.message,
     },
-  });
+  };
+  if (error.orphan) {
+    responseBody.error.orphan = error.orphan;
+  }
+  response.status(status).json(responseBody);
 }

@@ -4,7 +4,7 @@
  */
 
 import { initLanguage, onLanguageChange, getRoleDisplayName, t } from "../onboarding/language.js";
-import { logoutDemoUser, requireRoleSession } from "../onboarding/authentication.js";
+import { logoutSupabaseSession, requireRoleSession } from "../onboarding/authentication.js";
 import { mountLanguageSwitcher, renderPageStatusBanner } from "./language-switcher.js";
 import { renderIcon } from "./icons.js";
 import { initVoiceAssistant } from "./voice-assistant.js";
@@ -108,7 +108,7 @@ function renderDashboardContent(expectedRole, account) {
           ${
             card.href
               ? `<a href="${card.href}" class="kc-btn kc-btn-primary" style="min-height: 40px; padding: 0.45rem 1rem; font-size: 0.92rem;">${t(card.ctaKey)}</a>`
-              : `<span class="kc-demo-tag">${t(`dashboard.${ns}.cards.${card.key}.tag`)}</span>`
+              : `<span class="kc-status-tag">${t(`dashboard.${ns}.cards.${card.key}.tag`)}</span>`
           }
         </div>
       </article>
@@ -194,7 +194,7 @@ function renderDashboardContent(expectedRole, account) {
  * @param {"small-farmer"|"farmer"|"buyer"} expectedRole
  */
 export async function initPortalDashboard(expectedRole, options = {}) {
-  const active = requireRoleSession(expectedRole);
+  const active = await requireRoleSession(expectedRole);
   if (!active) {
     return null;
   }
@@ -223,7 +223,7 @@ export async function initPortalDashboard(expectedRole, options = {}) {
   const logoutBtn = document.getElementById("kc-logout-btn");
   if (logoutBtn) {
     logoutBtn.addEventListener("click", () => {
-      logoutDemoUser();
+      logoutSupabaseSession();
     });
   }
 

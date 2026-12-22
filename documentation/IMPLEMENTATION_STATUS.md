@@ -1,14 +1,14 @@
 # KrishiConnect – Implementation Status Report
 
-**Date:** 2026-12-20  
-**Scope:** Multilingual onboarding (`en`, `kn`, `hi`), `localStorage` + `IndexedDB` demo persistence, **Small Farmer Portal** (Sell Produce + My Produce + Buyer Offers + Native Gemini Live Voice Assistant), **Farmer Portal** (My Farms + GPS, Multi-Farm Sell Produce, Pre-Harvest Estimation, Combined Selling, My Produce, Harvest Management, Buyer Offers & My Orders, **Deterministic Price & Profit Engine + OSRM Routing**, **Native Gemini Live Voice Assistant**), **Unified Buyer Portal** (Dashboard, Nearby Produce within 50 km, Bulk Produce across Karnataka, Search & Filter, Produce Details, Request to Buy, Negotiations & My Orders, In-App Notifications, Profile + optional Delivery GPS, **NO AI assistant**), and **Google Gemini AI / OSRM** backend endpoints (`POST /api/produce/identify`, `POST /api/voice/token`, `GET /api/route/driving`, `POST /api/route/legs`).
+**Date:** 2026-12-21
+**Scope:** Multilingual onboarding (`en`, `kn`, `hi`), Supabase-backed authentication and application data, **Small Farmer Portal** (Sell Produce + My Produce + Buyer Offers + Native Gemini Live Voice Assistant), **Farmer Portal** (My Farms + GPS, Multi-Farm Sell Produce, Pre-Harvest Estimation, Combined Selling, My Produce, Harvest Management, Buyer Offers & My Orders, **Deterministic Price & Profit Engine + OSRM Routing**, **Native Gemini Live Voice Assistant**), **Unified Buyer Portal** (Dashboard, Nearby Produce within 50 km, Bulk Produce across Karnataka, Search & Filter, Produce Details, Request to Buy, Negotiations & My Orders, In-App Notifications, Profile + optional Delivery GPS, **NO AI assistant**), and **Google Gemini AI / OSRM** backend endpoints (`POST /api/produce/identify`, `POST /api/voice/token`, `GET /api/route/driving`, `POST /api/route/legs`).
 
 > **Important Demonstration & Security Notice:**
-> - **`localStorage` and `IndexedDB` are used for browser-local demo persistence.** Data resides inside the current browser and is not shared across devices or different browsers.
-> - **Supabase is NOT connected or used** (`backend/src/config/supabase.js` remains preserved for future phases).
+> - **Browser LocalStorage, SessionStorage, and IndexedDB are not used for active application persistence.** Authentication and application data use the existing Supabase backend and private server-managed session.
+> - **Supabase project `ljdiykojcpmouvjzrpjm` is connected and the reviewed schema migrations are applied.**
 > - **BHASHINI is NOT connected** (fixed UI uses `en.json`, `kn.json`, `hi.json`).
 > - **`GEMINI_API_KEY` is read strictly on the backend** from root `.env`; no real secret is stored in source files, frontend code, `.env.example`, or documentation.
-> - **Production authentication, server-side database locks, payment gateways, and push notifications are NOT implemented.**
+> - **Existing demo authentication remains a controlled fallback; secure account claiming/re-registration and browser data migration are still pending.**
 
 ---
 
@@ -55,9 +55,9 @@
 
 ## C. NOT YET IMPLEMENTED
 
-1. Production PostgreSQL / Supabase database schema, migrations, and cross-device persistence (`database/`).
-2. Cloud object storage replacing browser IndexedDB blobs.
-3. Production authentication (password hashing, OTP/SMS verification, server sessions).
+1. Browser business-data migration has not been executed because browser localStorage/IndexedDB records are not available to the CLI.
+2. Existing frontend storage modules still use local persistence; the new Supabase API client is available but full UI cutover requires account claiming and end-to-end browser verification.
+3. Production authentication claim/re-registration is not complete for existing demo accounts.
 4. Real-time browser/mobile push notifications (currently browser-local in-app notifications only).
 5. Payment gateway, logistics tracking, ratings, and cross-farmer cooperative selling.
 6. Backend BHASHINI dynamic translation service.

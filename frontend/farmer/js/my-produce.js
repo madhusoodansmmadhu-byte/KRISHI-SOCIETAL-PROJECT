@@ -36,7 +36,7 @@ async function runFarmerMyProduce() {
   const active = await initFarmerPage({
     activeNav: "produce",
     onLanguageUpdated: async () => {
-      populateFilterSelects();
+      await populateFilterSelects();
       await renderListings();
     },
   });
@@ -57,10 +57,15 @@ async function runFarmerMyProduce() {
   const fltVis = document.getElementById("flt-visibility");
   const fltStatus = document.getElementById("flt-status");
 
-  function populateFilterSelects() {
-    const farms = getFarmsForAccount(account.id).farms;
-    const estimates = getEstimatesForAccount(account.id).estimates;
-    const combined = getCombinedListingsForAccount(account.id).listings;
+  async function populateFilterSelects() {
+    const [farmsResult, estimatesResult, combinedResult] = await Promise.all([
+      getFarmsForAccount(account.id),
+      getEstimatesForAccount(account.id),
+      getCombinedListingsForAccount(account.id),
+    ]);
+    const farms = farmsResult.farms;
+    const estimates = estimatesResult.estimates;
+    const combined = combinedResult.listings;
 
     const cur = {
       type: fltType.value || "all",
@@ -117,14 +122,14 @@ async function runFarmerMyProduce() {
     fltStatus.value = cur.status;
   }
 
-  function openHistoryModal(kind, id) {
+  async function openHistoryModal(kind, id) {
     const lang = getCurrentLanguage();
     if (kind === "individual") {
-      const est = getEstimateById(account.id, id);
+      const est = await getEstimateById(account.id, id);
       if (!est) return;
       modalTitle.textContent = `${getCropDisplayName({ crop_id: est.cropId, produce_name: est.cropName }, t)} — ${est.farmSnapshot?.name ?? ""}`;
       const unitLabel = getUnitDisplayName(est.unit, t);
-      const metrics = computeEstimateMetrics(est, account.id);
+      const metrics = await computeEstimateMetrics(est, account.id);
 
       const estGrades = (est.estimatedGrades ?? [])
         .map((g) => `${getGradeDisplayName(g.gradeId, t)}: ${formatNumber(g.quantity)} ${unitLabel}`)
@@ -162,7 +167,9 @@ async function runFarmerMyProduce() {
         <ul class="kc-f-list">${historyHtml}</ul>
       `;
     } else {
-      const cl = getCombinedListingsForAccount(account.id).listings.find((x) => x.id === id);
+      const cl = (await getCombinedListingsForAccount(account.id)).listings.find(
+        (x) => x.id === id,
+      );
       if (!cl) return;
       const unitLabel = getUnitDisplayName(cl.displayUnit || "kg", t);
       modalTitle.textContent = `${getCropDisplayName({ crop_id: cl.cropId, produce_name: cl.cropName }, t)} (${t("farmerPortal.myProduce.combinedType")})`;
@@ -194,8 +201,12 @@ async function runFarmerMyProduce() {
     releaseAllFarmerObjectUrls();
     const lang = getCurrentLanguage();
 
-    const estimates = getEstimatesForAccount(account.id).estimates;
-    const combined = getCombinedListingsForAccount(account.id).listings;
+    const [estimatesResult, combinedResult] = await Promise.all([
+      getEstimatesForAccount(account.id),
+      getCombinedListingsForAccount(account.id),
+    ]);
+    const estimates = estimatesResult.estimates;
+    const combined = combinedResult.listings;
 
     const unified = [
       ...estimates.map((e) => ({ kind: "individual", record: e })),
@@ -439,18 +450,20 @@ async function runFarmerMyProduce() {
     listEl.appendChild(grid);
   }
 
-  populateFilterSelects();
+  await populateFilterSelects();
   await renderListings();
 
   [fltType, fltFarm, fltCrop, fltGrade, fltHarvest, fltVis, fltStatus].forEach((sel) => {
-    sel?.addEventListener("change", renderListings);
+    sel?.addEventListener("change", async () => {
+      await renderListings();
+    });
   });
 
-  document.getElementById("flt-reset")?.addEventListener("click", () => {
+  document.getElementById("flt-reset")?.addEventListener("click", async () => {
     [fltType, fltFarm, fltCrop, fltGrade, fltHarvest, fltVis, fltStatus].forEach((sel) => {
       if (sel) sel.value = "all";
     });
-    renderListings();
+    await renderListings();
   });
 
   document.getElementById("kc-fmp-modal-close")?.addEventListener("click", () => {
@@ -463,7 +476,10 @@ async function runFarmerMyProduce() {
   listEl?.addEventListener("click", async (event) => {
     const viewBtn = event.target.closest("[data-view-id]");
     if (viewBtn) {
-      openHistoryModal(viewBtn.getAttribute("data-view-kind"), viewBtn.getAttribute("data-view-id"));
+      await openHistoryModal(
+        viewBtn.getAttribute("data-view-kind"),
+        viewBtn.getAttribute("data-view-id"),
+      );
       return;
     }
 
@@ -475,8 +491,8 @@ async function runFarmerMyProduce() {
       const val = statusBtn.getAttribute("data-status-val");
       const res =
         kind === "individual"
-          ? updateEstimateListingStatus(account.id, id, val)
-          : updateCombinedListingStatus(account.id, id, val);
+          ? await updateEstimateListingStatus(account.id, id, val)
+          : await updateCombinedListingStatus(account.id, id, val);
       if (!res.ok) showBanner(feedbackEl, "error", t(res.errorKey));
       else showBanner(feedbackEl, "success", t("farmerPortal.myProduce.statusUpdated"));
       await renderListings();
@@ -506,10 +522,10 @@ async function runFarmerMyProduce() {
       const res =
         kind === "individual"
           ? await deleteFarmerEstimateSafely(account.id, id)
-          : deleteCombinedListing(account.id, id);
+          : await deleteCombinedListing(account.id, id);
       if (!res.ok) showBanner(feedbackEl, "error", t(res.errorKey));
       else showBanner(feedbackEl, "success", t("myProduce.deleteSuccess"));
-      populateFilterSelects();
+      await populateFilterSelects();
       await renderListings();
     }
   });

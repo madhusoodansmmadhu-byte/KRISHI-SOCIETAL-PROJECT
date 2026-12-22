@@ -1,19 +1,18 @@
 /**
  * Review & Registration Success controller (`frontend/pages/review.html`).
  * Displays entered registration details, validates again on final confirmation,
- * creates the demo account in localStorage, starts the session, and shows success UI.
+ * registers the user through Supabase, and shows success UI.
  */
 
 import { initLanguage, onLanguageChange, getRoleDisplayName, t } from "./language.js";
 import { navigateTo, navigateToDashboard, isValidRole } from "./navigation.js";
 import {
   clearRegistrationDraft,
-  createDemoAccount,
   getRegistrationDraft,
   setFlashNotice,
-} from "./storage.js";
+} from "./onboarding-state.js";
 import { validateFullRegistration } from "./validation.js";
-import { startDemoSession } from "./authentication.js";
+import { registerSupabaseUser } from "../services/supabase-auth.js";
 import {
   mountLanguageSwitcher,
   renderPageStatusBanner,
@@ -83,7 +82,7 @@ async function initReviewPage() {
   mountLanguageSwitcher();
   renderPageStatusBanner();
 
-  const draft = getRegistrationDraft();
+  const draft = await getRegistrationDraft();
   if (!draft || !isValidRole(draft.role)) {
     setFlashNotice({ type: "error", key: "errors.incompleteRegistration" });
     navigateTo("pages/role-selection.html");
@@ -91,6 +90,7 @@ async function initReviewPage() {
   }
 
   let createdAccount = null;
+  let requiresEmailConfirmation = false;
   let lastError = null;
 
   const reviewPanel = document.getElementById("kc-review-panel");
@@ -137,7 +137,7 @@ async function initReviewPage() {
 
   const confirmBtn = document.getElementById("kc-confirm-create");
   if (confirmBtn) {
-    confirmBtn.addEventListener("click", () => {
+    confirmBtn.addEventListener("click", async () => {
       showBanner(errorBanner, "error", "");
       lastError = null;
 
@@ -148,35 +148,42 @@ async function initReviewPage() {
         return;
       }
 
-      const creation = createDemoAccount({
-        role: draft.role,
-        fullName: draft.personal.fullName,
-        mobile: draft.personal.mobile,
-        email: draft.personal.email,
-        password: draft.personal.password,
-        address: draft.address,
-        roleDetails: draft.roleDetails,
-      });
-
-      if (!creation.ok) {
-        const params = {
-          ...(creation.errorParams ?? {}),
-          roleKey: draft.role,
+      let registration;
+      try {
+        registration = await registerSupabaseUser({
+          role: draft.role,
+          fullName: draft.personal.fullName,
+          mobile: draft.personal.mobile,
+          email: draft.personal.email,
+          password: draft.personal.password,
+          address: draft.address,
+          roleDetails: draft.roleDetails,
+        });
+      } catch (error) {
+        lastError = {
+          key:
+            error?.status === 409
+              ? "errors.accountAlreadyExists"
+              : "errors.backendUnavailable",
         };
-        lastError = { key: creation.errorKey, params };
-        showBanner(errorBanner, "error", t(creation.errorKey, resolveTranslationParams(params)));
+        showBanner(errorBanner, "error", t(lastError.key));
         return;
       }
 
-      const sessionResult = startDemoSession(creation.account);
-      if (!sessionResult.ok) {
-        lastError = { key: sessionResult.errorKey };
-        showBanner(errorBanner, "error", t(sessionResult.errorKey));
-        return;
-      }
-
-      createdAccount = creation.account;
-      clearRegistrationDraft();
+      requiresEmailConfirmation = Boolean(registration.requiresEmailConfirmation);
+      createdAccount = registration.profile
+        ? {
+            id: registration.profile.id,
+            role: registration.profile.role,
+            fullName: registration.profile.full_name,
+            mobile: registration.profile.mobile,
+          }
+        : {
+            role: draft.role,
+            fullName: draft.personal.fullName,
+            mobile: draft.personal.mobile,
+          };
+      await clearRegistrationDraft();
 
       if (reviewPanel) reviewPanel.hidden = true;
       if (successPanel) successPanel.hidden = false;
@@ -188,8 +195,10 @@ async function initReviewPage() {
   const goDashboardBtn = document.getElementById("kc-go-dashboard");
   if (goDashboardBtn) {
     goDashboardBtn.addEventListener("click", () => {
-      if (createdAccount) {
+      if (createdAccount && !requiresEmailConfirmation) {
         navigateToDashboard(createdAccount.role);
+      } else if (createdAccount) {
+        navigateTo("pages/account.html");
       }
     });
   }

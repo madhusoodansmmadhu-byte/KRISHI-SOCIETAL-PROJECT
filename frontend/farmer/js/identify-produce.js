@@ -29,8 +29,9 @@ async function runFarmerIdentifyProduce() {
   if (!active) return;
 
   const { account } = active;
-  const farms = getFarmsForAccount(account.id).farms;
-  const draft = getFarmerSellDraft(account.id);
+  const farmsResult = await getFarmsForAccount(account.id);
+  const farms = farmsResult.farms;
+  const draft = await getFarmerSellDraft(account.id);
   if (!draft || farms.length === 0) {
     window.location.href = "./sell-produce.html";
     return;
@@ -55,8 +56,8 @@ async function runFarmerIdentifyProduce() {
     }
   }
 
-  function persistDraft() {
-    saveFarmerSellDraft(account.id, draft);
+  async function persistDraft() {
+    await saveFarmerSellDraft(account.id, draft);
   }
 
   function renderNotes() {
@@ -164,7 +165,7 @@ async function runFarmerIdentifyProduce() {
           ${
             !item.confirmed
               ? `<button type="button" class="kc-btn kc-btn-primary" data-action="confirm" data-id="${item.tempId}">${t("identifyProduce.confirmItemButton")}</button>`
-              : `<span class="kc-demo-tag">${t("identifyProduce.confirmedReadyTag")}</span>`
+              : `<span class="kc-status-tag">${t("identifyProduce.confirmedReadyTag")}</span>`
           }
           <button type="button" class="kc-btn kc-btn-secondary" data-action="edit" data-id="${item.tempId}">
             ${t("identifyProduce.correctItemButton")}
@@ -234,7 +235,7 @@ async function runFarmerIdentifyProduce() {
     addPanel.hidden = !addPanel.hidden;
   });
 
-  document.getElementById("kc-fi-confirm-add")?.addEventListener("click", () => {
+  document.getElementById("kc-fi-confirm-add")?.addEventListener("click", async () => {
     const crop = findCropById(addCropSel.value);
     if (!crop) return;
     draft.items.push({
@@ -248,24 +249,24 @@ async function runFarmerIdentifyProduce() {
       source: "manual",
       useUploadedImage: Boolean(draft.imageId),
     });
-    persistDraft();
+    await persistDraft();
     showBanner(errorBanner, "error", "");
     addPanel.hidden = true;
     renderNotes();
     renderItems();
   });
 
-  itemsContainer.addEventListener("change", (event) => {
+  itemsContainer.addEventListener("change", async (event) => {
     const sel = event.target.closest("[data-item-farm]");
     if (!sel) return;
     const id = sel.getAttribute("data-item-farm");
     draft.items = draft.items.map((item) =>
       item.tempId === id ? { ...item, farmId: sel.value } : item,
     );
-    persistDraft();
+    await persistDraft();
   });
 
-  itemsContainer.addEventListener("click", (event) => {
+  itemsContainer.addEventListener("click", async (event) => {
     const btn = event.target.closest("[data-action]");
     if (!btn) return;
     const action = btn.getAttribute("data-action");
@@ -275,7 +276,7 @@ async function runFarmerIdentifyProduce() {
       draft.items = draft.items.map((item) =>
         item.tempId === id ? { ...item, confirmed: true } : item,
       );
-      persistDraft();
+      await persistDraft();
       showBanner(errorBanner, "error", "");
       renderItems();
       return;
@@ -310,7 +311,7 @@ async function runFarmerIdentifyProduce() {
           : item,
       );
       editingTempId = null;
-      persistDraft();
+      await persistDraft();
       showBanner(errorBanner, "error", "");
       renderItems();
       return;
@@ -319,13 +320,13 @@ async function runFarmerIdentifyProduce() {
     if (action === "remove") {
       draft.items = draft.items.filter((item) => item.tempId !== id);
       if (editingTempId === id) editingTempId = null;
-      persistDraft();
+      await persistDraft();
       renderNotes();
       renderItems();
     }
   });
 
-  document.getElementById("kc-fi-continue")?.addEventListener("click", () => {
+  document.getElementById("kc-fi-continue")?.addEventListener("click", async () => {
     showBanner(errorBanner, "error", "");
     if (!Array.isArray(draft.items) || draft.items.length === 0) {
       showBanner(errorBanner, "error", t("identifyProduce.errors.noItems"));
@@ -339,7 +340,7 @@ async function runFarmerIdentifyProduce() {
       showBanner(errorBanner, "error", t("farmerPortal.estimation.validation.farmRequired"));
       return;
     }
-    persistDraft();
+    await persistDraft();
     releaseAllFarmerObjectUrls();
     window.location.href = "./estimate-produce.html";
   });

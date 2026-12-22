@@ -12,7 +12,7 @@
     "hide": "Hide",
     "changeRole": "Change Role",
     "languageLabel": "Language",
-    "demoNotice": "Demonstration mode: Accounts are saved locally in this browser using localStorage.",
+    "secureNotice": "Secure account access is managed by the KrishiConnect backend.",
     "skipToContent": "Skip to main content",
     "loading": "Loading..."
   },
@@ -56,21 +56,20 @@
   },
   "account": {
     "pageTitle": "Login or Create Account – KrishiConnect",
-    "heading": "Sign in or create a demo account",
-    "subtitle": "Use your registered mobile number and password to open your portal, or create a new account.",
+    "heading": "Sign in or create a KrishiConnect account",
+    "subtitle": "Use your registered email address and password to open your portal, or create a new account.",
     "selectedRoleLabel": "Selected Portal:",
     "loginTitle": "Login to Existing Account",
-    "loginDescription": "Enter the mobile number and password registered for this portal.",
-    "mobileLabel": "Registered Mobile Number",
-    "mobilePlaceholder": "Enter 10-digit mobile number",
+    "loginDescription": "Enter the email address and password registered for this portal.",
+    "emailLabel": "Registered Email Address",
+    "emailPlaceholder": "Enter your email address",
     "passwordLabel": "Password",
     "passwordPlaceholder": "Enter your password",
     "loginButton": "Login to Dashboard",
     "createTitle": "New to KrishiConnect?",
-    "createDescription": "Create a new demo account for your selected portal in three simple steps.",
+    "createDescription": "Create a new account for your selected portal in three simple steps.",
     "createButton": "Create New Account",
-    "demoOtpNote": "Demo note: Password sign-in is verified locally in your browser. No real SMS or OTP is sent.",
-    "accountCountInfo": "Demo accounts in this portal: {roleCount} of {roleMax} (Total: {totalCount} of {totalMax})."
+    "secureLoginNote": "Password sign-in is verified securely by the KrishiConnect backend."
   },
   "registration": {
     "pageTitle": "Registration – KrishiConnect",
@@ -88,9 +87,9 @@
       "fullNamePlaceholder": "Enter your full name",
       "mobileLabel": "Mobile Number",
       "mobilePlaceholder": "10-digit mobile number",
-      "mobileHint": "Used for login. Each mobile number can register only once.",
+      "mobileHint": "Used to identify your profile. Each mobile number can register only once.",
       "emailLabel": "Email Address",
-      "emailPlaceholder": "name@example.com (optional)",
+      "emailPlaceholder": "name@example.com",
       "passwordLabel": "Password",
       "passwordPlaceholder": "Minimum 6 characters",
       "confirmPasswordLabel": "Confirm Password",
@@ -151,7 +150,7 @@
   "review": {
     "pageTitle": "Review & Confirm – KrishiConnect",
     "heading": "Review Your Registration Details",
-    "subtitle": "Please check your details carefully before creating your demo account.",
+    "subtitle": "Please check your details carefully before creating your account.",
     "sectionPersonal": "Account & Personal Information",
     "sectionAddress": "Complete Address",
     "sectionRole": "Role-Specific Details",
@@ -163,7 +162,7 @@
   "success": {
     "pageTitle": "Registration Complete – KrishiConnect",
     "heading": "Registration Successful!",
-    "subtitle": "Your demo account has been saved locally in this browser.",
+    "subtitle": "Your KrishiConnect account has been created securely.",
     "nameLabel": "Registered Name:",
     "roleLabel": "Portal Role:",
     "mobileLabel": "Mobile Number:",
@@ -248,7 +247,7 @@
     "buyerTypeLabel": "Buyer Type",
     "businessLabel": "Business",
     "mobileLabel": "Mobile",
-    "demoBanner": "Demo Dashboard: Authentication is running via browser localStorage. Marketplace modules will connect in the next phase."
+    "secureBanner": "Your account and portal data are managed securely by KrishiConnect."
   },
   "validation": {
     "fixErrors": "Please fix the highlighted fields before continuing.",
@@ -257,7 +256,8 @@
     "fullNameRequired": "Full name is required (at least 2 characters).",
     "mobileRequired": "Mobile number is required.",
     "mobileInvalid": "Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.",
-    "emailInvalid": "Enter a valid email address or leave this field blank.",
+    "emailRequired": "Email address is required.",
+    "emailInvalid": "Enter a valid email address.",
     "passwordRequired": "Password is required.",
     "passwordMinLength": "Password must be at least 6 characters long.",
     "confirmPasswordRequired": "Please re-enter your password to confirm.",
@@ -278,17 +278,13 @@
     "businessCategoryRequired": "Please select a business category."
   },
   "errors": {
-    "storageUnavailable": "Browser localStorage is unavailable or blocked. Please enable site storage to run this demo.",
-    "storageCorrupted": "Saved browser data appeared corrupted and was safely reset.",
-    "accountNotFound": "No demo account was found for this mobile number.",
-    "wrongPassword": "Incorrect password. Please try again.",
-    "roleMismatch": "This mobile number is registered under the {actualRole} portal, not {selectedRole}. Please switch to the matching role.",
-    "duplicateMobile": "This mobile number is already registered. Please login instead or use another number.",
-    "roleLimitReached": "Maximum demo limit reached: {max} accounts already exist for {role}.",
-    "totalLimitReached": "Maximum total demo limit reached: {max} accounts already exist across all portals.",
+    "roleMismatch": "This account belongs to a different portal.",
     "unauthorizedDashboard": "Please sign in with a matching {role} account to view that dashboard.",
     "loggedOut": "You have been logged out safely.",
-    "incompleteRegistration": "Registration details are incomplete. Please complete all steps first."
+    "incompleteRegistration": "Registration details are incomplete. Please complete all steps first.",
+    "invalidCredentials": "Email or password is incorrect.",
+    "backendUnavailable": "Unable to reach the secure backend. Please try again.",
+    "accountAlreadyExists": "An account already exists for this email or mobile number."
   },
   "produce": {
     "categories": {
@@ -472,25 +468,25 @@
   "reviewProduce": {
     "pageTitle": "Review & Submit Produce – KrishiConnect",
     "heading": "Review & Submit Produce",
-    "subtitle": "Check every crop listing carefully before saving it as an active demo listing.",
+    "subtitle": "Check every crop listing carefully before saving it as an active listing.",
     "submitButton": "Confirm & Publish Listing",
     "successHeading": "Produce Listing Published!",
     "successSubtitle": "{count} active produce listing(s) saved for your Small Farmer account.",
-    "localDemoNote": "These active listings are stored locally in this browser for your Small Farmer account.",
+    "secureStorageNote": "These active listings are stored securely in your Supabase account.",
     "goToMyProduceButton": "View My Produce"
   },
   "myProduce": {
     "heading": "My Produce Listings",
-    "subtitle": "Active produce listings saved for your Small Farmer account in this browser.",
+    "subtitle": "Active produce listings saved for your Small Farmer account.",
     "sellNewButton": "Sell Produce",
     "emptyTitle": "No produce listings yet",
-    "emptyDesc": "Click Sell Produce to capture a photo or choose crops manually to publish your first demo listing.",
+    "emptyDesc": "Click Sell Produce to capture a photo or choose crops manually to publish your first listing.",
     "quantityLabel": "Quantity",
     "gradeLabel": "Grade",
     "priceLabel": "Expected Price",
     "submittedLabel": "Submitted On",
     "deleteButton": "Delete",
-    "confirmDeletePrompt": "Delete this produce listing permanently from this browser?",
+    "confirmDeletePrompt": "Delete this produce listing permanently?",
     "confirmDeleteYes": "Yes, Delete",
     "confirmDeleteCancel": "Cancel",
     "deleteSuccess": "Produce listing deleted.",
@@ -499,10 +495,9 @@
     }
   },
   "produceErrors": {
-    "storageQuota": "Browser localStorage quota is full. Please delete older listings and try again.",
-    "imageQuota": "Browser image storage quota is full. Please remove unused listings or use a smaller photo.",
-    "indexedDbFailed": "Could not save or load the produce photograph in browser IndexedDB.",
-    "imageMissingOnSubmit": "The selected photograph could not be verified in browser storage. Please re-select the photo or remove it.",
+    "imageQuota": "The image exceeds the supported upload limit. Please use a smaller photo.",
+    "imageStorageFailed": "Could not upload or retrieve the produce photograph.",
+    "imageMissingOnSubmit": "The selected photograph could not be verified. Please re-select the photo or remove it.",
     "noItemsToSubmit": "There are no produce items ready to submit.",
     "listingNotFound": "That produce listing could not be found."
   },
@@ -522,7 +517,7 @@
       "profile": "Profile & Settings"
     },
     "dashboard": {
-      "demoNotice": "Farmer Demo Portal: Farms, estimates, harvest logs, and combined listings are stored locally in this browser for your account.",
+      "secureNotice": "Farmer Portal: Farms, estimates, harvest logs, and combined listings are managed securely by KrishiConnect.",
       "statsHeading": "Farm & Production Overview",
       "quickActionsHeading": "Quick Actions",
       "farmOverviewHeading": "Farm Overview",
@@ -845,14 +840,13 @@
       "pageTitle": "Profile & Settings – KrishiConnect",
       "heading": "Farmer Profile & Preferences",
       "subtitle": "View your registered account details, farm count summary, and notification preferences.",
-      "prefsHeading": "Demo Notification Preferences",
+      "prefsHeading": "Notification Preferences",
       "harvestReminders": "Harvest date reminders",
       "offerAlerts": "Buyer offer alerts (for upcoming marketplace phase)",
       "savePrefsButton": "Save Preferences",
-      "prefsSaved": "Notification preferences saved in this browser."
+      "prefsSaved": "Notification preferences saved securely."
     },
     "errors": {
-      "storageQuota": "Browser localStorage quota is full. Please remove old records and try again.",
       "estimateNotFound": "The selected produce estimate could not be found.",
       "combinedNotFound": "The selected combined listing could not be found.",
       "belowCommittedQuantity": "Estimated quantity cannot be reduced below what is already committed to active combined listings.",
@@ -1215,6 +1209,8 @@
       "stopMic": "Stop Mic",
       "muteSpeaker": "Mute Speaker",
       "unmuteSpeaker": "Unmute Speaker",
+      "showCaptions": "Show Captions",
+      "hideCaptions": "Hide Captions",
       "reconnect": "Reconnect"
     },
     "errors": {

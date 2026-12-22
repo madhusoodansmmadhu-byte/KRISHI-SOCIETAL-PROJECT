@@ -28,15 +28,15 @@ async function runFarmerReviewSubmit() {
 
   const active = await initFarmerPage({
     activeNav: "sell",
-    onLanguageUpdated: () => {
+    onLanguageUpdated: async () => {
       if (savedCount > 0) renderSuccessText();
-      else renderItems();
+      else await renderItems();
     },
   });
   if (!active) return;
 
   const { account } = active;
-  const draft = getFarmerSellDraft(account.id);
+  const draft = await getFarmerSellDraft(account.id);
   if (!draft || !Array.isArray(draft.items) || draft.items.length === 0) {
     window.location.href = "./sell-produce.html";
     return;
@@ -64,7 +64,7 @@ async function runFarmerReviewSubmit() {
     if (el) el.textContent = t("farmerPortal.review.successSubtitle", { count: savedCount });
   }
 
-  function renderItems() {
+  async function renderItems() {
     if (!itemsWrap) return;
     const lang = getCurrentLanguage();
     itemsWrap.innerHTML = "";
@@ -82,9 +82,10 @@ async function runFarmerReviewSubmit() {
 
     if (submitBtn) submitBtn.disabled = false;
 
-    draft.items.forEach((item, idx) => {
+    for (let idx = 0; idx < draft.items.length; idx += 1) {
+      const item = draft.items[idx];
       const check = validateEstimateInput(item);
-      const farm = getFarmById(account.id, item.farmId);
+      const farm = await getFarmById(account.id, item.farmId);
       const cropLabel = getCropDisplayName({ crop_id: item.cropId, produce_name: item.cropName }, t);
       const catLabel = getCategoryDisplayName(item.categoryId, t);
       const unitLabel = getUnitDisplayName(item.unit, t);
@@ -144,17 +145,17 @@ async function runFarmerReviewSubmit() {
       dds[7].textContent = item.notes?.trim() ? item.notes.trim() : t("review.notProvided");
 
       itemsWrap.appendChild(card);
-    });
+    }
   }
 
-  renderItems();
+  await renderItems();
 
-  itemsWrap?.addEventListener("click", (e) => {
+  itemsWrap?.addEventListener("click", async (e) => {
     const rm = e.target.closest("[data-rm-idx]");
     if (!rm) return;
     draft.items.splice(Number(rm.getAttribute("data-rm-idx")), 1);
-    saveFarmerSellDraft(account.id, draft);
-    renderItems();
+    await saveFarmerSellDraft(account.id, draft);
+    await renderItems();
   });
 
   submitBtn?.addEventListener("click", async () => {
@@ -177,7 +178,7 @@ async function runFarmerReviewSubmit() {
       });
 
       if (!res.ok) {
-        showBanner(errorBanner, "error", t(res.errorKey || "produceErrors.indexedDbFailed"));
+        showBanner(errorBanner, "error", t(res.errorKey || "produceErrors.imageStorageFailed"));
         return;
       }
 

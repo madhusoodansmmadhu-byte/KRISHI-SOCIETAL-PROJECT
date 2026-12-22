@@ -4,7 +4,7 @@
  */
 
 import { initLanguage, onLanguageChange, t } from "../../shared/js/onboarding/language.js";
-import { logoutDemoUser, requireRoleSession } from "../../shared/js/onboarding/authentication.js";
+import { logoutSupabaseSession, requireRoleSession } from "../../shared/js/onboarding/authentication.js";
 import { resolveFrontendUrl } from "../../shared/js/onboarding/navigation.js";
 import {
   mountLanguageSwitcher,
@@ -48,19 +48,19 @@ const BUYER_NAV_ITEMS = Object.freeze([
   { id: "profile", href: "buyer/pages/profile.html", icon: "user", key: "buyerPortal.nav.profile" },
 ]);
 
-export function refreshHeaderNotificationBadge(buyerId) {
+export async function refreshHeaderNotificationBadge(buyerId) {
   const badge = document.getElementById("kc-b-bell-badge");
   if (!badge) return;
-  const count = getUnreadNotificationCount(buyerId);
+  const count = await getUnreadNotificationCount(buyerId);
   badge.textContent = count > 99 ? "99+" : String(count);
   badge.hidden = count <= 0;
 }
 
-export function renderBuyerHeaderAndNav(activeNav, buyerAccount) {
+export async function renderBuyerHeaderAndNav(activeNav, buyerAccount) {
   const bellWrap = document.getElementById("kc-b-bell-slot");
   if (bellWrap) {
     const notifUrl = resolveFrontendUrl("buyer/pages/notifications.html");
-    const unread = getUnreadNotificationCount(buyerAccount.id);
+    const unread = await getUnreadNotificationCount(buyerAccount.id);
     bellWrap.innerHTML = `
       <a href="${notifUrl}" class="kc-b-bell-btn" aria-label="${t("buyerPortal.nav.notifications")}">
         ${renderIcon("bell")}
@@ -96,13 +96,13 @@ export function renderBuyerHeaderAndNav(activeNav, buyerAccount) {
  * Initialize any protected Buyer Portal page (`requireRoleSession("buyer")`).
  */
 export async function initBuyerPage(options = {}) {
-  const active = requireRoleSession("buyer");
+  const active = await requireRoleSession("buyer");
   if (!active) return null;
 
   await initLanguage();
   await ensureMultilingualCropSearchIndex();
   mountLanguageSwitcher();
-  renderBuyerHeaderAndNav(options.activeNav || "home", active.account);
+  await renderBuyerHeaderAndNav(options.activeNav || "home", active.account);
   renderPageStatusBanner();
 
   const mainEl = document.getElementById(options.mainId || "kc-b-main");
@@ -111,12 +111,12 @@ export async function initBuyerPage(options = {}) {
   const logoutBtn = document.getElementById("kc-logout-btn");
   if (logoutBtn) {
     logoutBtn.addEventListener("click", () => {
-      logoutDemoUser();
+      logoutSupabaseSession();
     });
   }
 
   onLanguageChange(async () => {
-    renderBuyerHeaderAndNav(options.activeNav || "home", active.account);
+    await renderBuyerHeaderAndNav(options.activeNav || "home", active.account);
     if (typeof options.onLanguageUpdated === "function") {
       await options.onLanguageUpdated();
     }
@@ -174,7 +174,7 @@ export function resolveGradeLabel(gradeId, gradeNamespace = "small_farmer") {
 }
 
 /**
- * Build a Buyer marketplace produce card DOM element and load its IndexedDB thumbnail safely.
+ * Build a Buyer marketplace produce card DOM element and load its Supabase thumbnail safely.
  */
 export async function buildBuyerListingCard(item, lang = "en") {
   const card = document.createElement("article");

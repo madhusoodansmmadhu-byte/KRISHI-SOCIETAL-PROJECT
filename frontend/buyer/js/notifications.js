@@ -28,14 +28,14 @@ import {
  * Sync relevant new listing notifications for `buyerAccount` without broadcasting
  * irrelevant or duplicate alerts.
  */
-export function syncRelevantListingNotifications(buyerAccount) {
+export async function syncRelevantListingNotifications(buyerAccount) {
   if (!buyerAccount || buyerAccount.role !== "buyer") return;
 
   // 1. Relevant Nearby Produce (already strictly filtered to <= 50 km)
-  const { listings: nearby } = getEligibleNearbyListings(buyerAccount);
+  const { listings: nearby } = await getEligibleNearbyListings(buyerAccount);
   for (const item of nearby) {
     if (!item.isNew) continue;
-    addNotificationIfUnique({
+    await addNotificationIfUnique({
       userId: buyerAccount.id,
       type: "new_nearby_produce",
       titleKey: "buyerPortal.notifications.types.newNearbyTitle",
@@ -54,7 +54,7 @@ export function syncRelevantListingNotifications(buyerAccount) {
 
   // 2. Relevant Bulk Produce (same state as buyer, or Karnataka listings when buyer state is Karnataka/unset)
   const buyerState = String(buyerAccount.address?.state ?? "").trim().toLowerCase();
-  const bulk = getEligibleBulkListings();
+  const bulk = await getEligibleBulkListings();
   for (const item of bulk) {
     if (!item.isNew) continue;
     const itemState = String(item.location?.state ?? "").trim().toLowerCase();
@@ -62,7 +62,7 @@ export function syncRelevantListingNotifications(buyerAccount) {
       !buyerState || !itemState || itemState === buyerState || itemState === "karnataka";
     if (!isStateMatch) continue;
 
-    addNotificationIfUnique({
+    await addNotificationIfUnique({
       userId: buyerAccount.id,
       type: "new_bulk_produce",
       titleKey: "buyerPortal.notifications.types.newBulkTitle",
@@ -84,13 +84,13 @@ async function runNotificationsPage() {
 
   const active = await initBuyerPage({
     activeNav: "home",
-    onLanguageUpdated: () => renderNotificationsList(),
+    onLanguageUpdated: async () => renderNotificationsList(),
   });
   if (!active) return;
 
   accountRef = active.account;
-  syncRelevantListingNotifications(accountRef);
-  refreshHeaderNotificationBadge(accountRef.id);
+  await syncRelevantListingNotifications(accountRef);
+  await refreshHeaderNotificationBadge(accountRef.id);
 
   const listEl = document.getElementById("kc-bn-list");
   const markAllBtn = document.getElementById("kc-bn-mark-all");
@@ -106,10 +106,10 @@ async function runNotificationsPage() {
     return resolved;
   }
 
-  function renderNotificationsList() {
+  async function renderNotificationsList() {
     if (!listEl || !accountRef) return;
     const lang = getCurrentLanguage();
-    const res = getNotificationsForUser(accountRef.id);
+    const res = await getNotificationsForUser(accountRef.id);
     const items = res.notifications ?? [];
 
     if (items.length === 0) {
@@ -158,27 +158,27 @@ async function runNotificationsPage() {
     `;
   }
 
-  renderNotificationsList();
+  await renderNotificationsList();
 
-  markAllBtn?.addEventListener("click", () => {
-    markAllNotificationsRead(accountRef.id);
-    refreshHeaderNotificationBadge(accountRef.id);
-    renderNotificationsList();
+  markAllBtn?.addEventListener("click", async () => {
+    await markAllNotificationsRead(accountRef.id);
+    await refreshHeaderNotificationBadge(accountRef.id);
+    await renderNotificationsList();
   });
 
-  listEl?.addEventListener("click", (e) => {
+  listEl?.addEventListener("click", async (e) => {
     const readBtn = e.target.closest("[data-read-notif]");
     if (readBtn) {
-      markNotificationRead(accountRef.id, readBtn.getAttribute("data-read-notif"));
-      refreshHeaderNotificationBadge(accountRef.id);
-      renderNotificationsList();
+      await markNotificationRead(accountRef.id, readBtn.getAttribute("data-read-notif"));
+      await refreshHeaderNotificationBadge(accountRef.id);
+      await renderNotificationsList();
       return;
     }
 
     const openLink = e.target.closest("[data-open-notif]");
     if (openLink) {
-      markNotificationRead(accountRef.id, openLink.getAttribute("data-open-notif"));
-      refreshHeaderNotificationBadge(accountRef.id);
+      await markNotificationRead(accountRef.id, openLink.getAttribute("data-open-notif"));
+      await refreshHeaderNotificationBadge(accountRef.id);
     }
   });
 }

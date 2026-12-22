@@ -5,8 +5,7 @@
 
 import {
   addNotificationIfUnique,
-  getAllPurchaseRequests,
-  saveAllPurchaseRequests,
+  createPurchaseRequest,
 } from "./buyer-storage.js";
 import {
   convertListingQtyToKg,
@@ -18,7 +17,7 @@ export const FULFILMENT_PREFERENCES = Object.freeze(["pickup", "delivery"]);
 /**
  * Validate a Buyer's Request to Buy form inputs against live listing availability.
  */
-export function validatePurchaseRequestInput(input, listing) {
+export async function validatePurchaseRequestInput(input, listing) {
   const errors = {};
   const rawQty = String(input?.requestedQuantity ?? "").trim();
   const qty = Number(rawQty);
@@ -29,7 +28,10 @@ export function validatePurchaseRequestInput(input, listing) {
     errors.requestedQuantity = "buyerPortal.request.validation.quantityInvalid";
   } else if (listing) {
     const reqKg = convertListingQtyToKg(qty, input.requestedUnit || listing.unit);
-    const liveKg = getLiveListingAvailabilityKg(listing.id, listing.marketplaceSource);
+    const liveKg = await getLiveListingAvailabilityKg(
+      listing.id,
+      listing.marketplaceSource,
+    );
     if (!Number.isFinite(reqKg) || reqKg > liveKg + 0.001) {
       errors.requestedQuantity = "buyerPortal.request.validation.exceedsAvailable";
     }
@@ -57,7 +59,7 @@ export function validatePurchaseRequestInput(input, listing) {
  * Submit a new purchase request for a Nearby or Bulk listing.
  * Stock is NOT reserved upon submission (`stockReserved: false`).
  */
-export function submitPurchaseRequest({
+export async function submitPurchaseRequest({
   buyerAccount,
   listing,
   requestedQuantity,
@@ -74,7 +76,7 @@ export function submitPurchaseRequest({
   }
 
   const unit = requestedUnit || listing.unit;
-  const check = validatePurchaseRequestInput(
+  const check = await validatePurchaseRequestInput(
     {
       requestedQuantity,
       requestedUnit: unit,
@@ -85,11 +87,6 @@ export function submitPurchaseRequest({
   );
   if (!check.valid) {
     return { ok: false, errorKey: "validation.fixErrors", errors: check.errors };
-  }
-
-  const state = getAllPurchaseRequests();
-  if (!state.ok) {
-    return { ok: false, errorKey: state.errorKey };
   }
 
   const qtyNum = Number(requestedQuantity);
@@ -182,13 +179,14 @@ export function submitPurchaseRequest({
     updatedAt: now,
   };
 
-  const writeRes = saveAllPurchaseRequests([requestRecord, ...state.data]);
-  if (!writeRes.ok) {
-    return { ok: false, errorKey: writeRes.errorKey };
+  try {
+    await createPurchaseRequest(requestRecord);
+  } catch {
+    return { ok: false, errorKey: "errors.backendUnavailable" };
   }
 
   // Notify the Seller of the new purchase request
-  addNotificationIfUnique({
+  await addNotificationIfUnique({
     userId: listing.sellerId,
     type: "new_purchase_request",
     titleKey: "buyerPortal.notifications.types.newPurchaseRequestTitle",

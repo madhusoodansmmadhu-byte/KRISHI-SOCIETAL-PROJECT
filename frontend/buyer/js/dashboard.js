@@ -27,8 +27,8 @@ async function runBuyerDashboard() {
   if (!active) return;
 
   accountRef = active.account;
-  syncRelevantListingNotifications(accountRef);
-  refreshHeaderNotificationBadge(accountRef.id);
+  await syncRelevantListingNotifications(accountRef);
+  await refreshHeaderNotificationBadge(accountRef.id);
 
   async function renderDashboard() {
     if (!accountRef) return;
@@ -58,8 +58,8 @@ async function runBuyerDashboard() {
     }
 
     // 2 & 3. Marketplace counts
-    const { listings: nearbyListings } = getEligibleNearbyListings(accountRef);
-    const bulkListings = getEligibleBulkListings();
+    const { listings: nearbyListings } = await getEligibleNearbyListings(accountRef);
+    const bulkListings = await getEligibleBulkListings();
 
     const nearbyCountEl = document.getElementById("kc-bd-nearby-count");
     if (nearbyCountEl) {
@@ -78,7 +78,8 @@ async function runBuyerDashboard() {
     // 4. Recent Orders (no fake data)
     const ordersWrap = document.getElementById("kc-bd-recent-orders");
     if (ordersWrap) {
-      const reqs = getRequestsForBuyer(accountRef.id).requests.slice(0, 3);
+      const requestResult = await getRequestsForBuyer(accountRef.id);
+      const reqs = requestResult.requests.slice(0, 3);
       if (reqs.length === 0) {
         ordersWrap.innerHTML = `<p class="kc-page-subtitle">${t("buyerPortal.dashboard.noOrdersYet")}</p>`;
       } else {

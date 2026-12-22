@@ -4,7 +4,7 @@
  */
 
 import { initLanguage, onLanguageChange, t } from "../../shared/js/onboarding/language.js";
-import { logoutDemoUser, requireRoleSession } from "../../shared/js/onboarding/authentication.js";
+import { logoutSupabaseSession, requireRoleSession } from "../../shared/js/onboarding/authentication.js";
 import { resolveFrontendUrl } from "../../shared/js/onboarding/navigation.js";
 import {
   mountLanguageSwitcher,
@@ -87,7 +87,7 @@ export function renderFarmerNavigation(activeNavId) {
  * @param {{ activeNav: string, mainId?: string, onLanguageUpdated?: () => void|Promise<void> }} options
  */
 export async function initFarmerPage(options = {}) {
-  const active = requireRoleSession("farmer");
+  const active = await requireRoleSession("farmer");
   if (!active) return null;
 
   await initLanguage();
@@ -101,7 +101,7 @@ export async function initFarmerPage(options = {}) {
   const logoutBtn = document.getElementById("kc-logout-btn");
   if (logoutBtn) {
     logoutBtn.addEventListener("click", () => {
-      logoutDemoUser();
+      logoutSupabaseSession();
     });
   }
 

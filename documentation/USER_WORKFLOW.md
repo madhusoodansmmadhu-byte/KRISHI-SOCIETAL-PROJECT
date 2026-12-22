@@ -8,7 +8,7 @@ This document describes the complete user workflows across **Multilingual Onboar
 
 1. **Welcome & Language Selection (`frontend/index.html`)**: Select English (`en`), ಕನ್ನಡ (`kn`), or हिन्दी (`hi`).
 2. **Role Selection (`frontend/pages/role-selection.html`)**: Choose strictly one portal: **Small Farmer**, **Farmer**, or **Buyer** (no Admin role exists).
-3. **Login or Create Account (`frontend/pages/account.html`)**: Role-matched demo login or 3-step registration (`registration.html` → `review.html` → matching dashboard).
+3. **Login or Create Account (`frontend/pages/account.html`)**: Existing demo login remains available as a controlled fallback. New secure authentication uses Supabase Auth; existing demo accounts require explicit account claiming or re-registration. Demo passwords are never migrated.
 
 ---
 

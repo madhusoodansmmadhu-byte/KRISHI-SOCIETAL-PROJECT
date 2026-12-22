@@ -27,12 +27,12 @@ async function runCombinedSelling() {
 
   const active = await initFarmerPage({
     activeNav: "combined",
-    onLanguageUpdated: () => {
-      renderCropDropdown();
+    onLanguageUpdated: async () => {
+      await renderCropDropdown();
       renderUnitDropdown();
-      renderEligibleEstimates();
-      renderCombinedSummary();
-      renderExistingCombinedListings();
+      await renderEligibleEstimates();
+      await renderCombinedSummary();
+      await renderExistingCombinedListings();
     },
   });
   if (!active) return;
@@ -47,19 +47,21 @@ async function runCombinedSelling() {
   const existingWrap = document.getElementById("kc-comb-existing-list");
   const submitBtn = document.getElementById("kc-comb-submit");
 
-  function getEligibleEstimates() {
-    const all = getEstimatesForAccount(account.id).estimates;
-    return all
-      .filter((est) => est.listingStatus !== "closed")
-      .map((est) => ({
-        est,
-        metrics: computeEstimateMetrics(est, account.id),
-      }))
-      .filter(({ metrics }) => metrics.unallocatedCapacityKg > 0.01);
+  async function getEligibleEstimates() {
+    const all = (await getEstimatesForAccount(account.id)).estimates;
+    const entries = await Promise.all(
+      all
+        .filter((est) => est.listingStatus !== "closed")
+        .map(async (est) => ({
+          est,
+          metrics: await computeEstimateMetrics(est, account.id),
+        })),
+    );
+    return entries.filter(({ metrics }) => metrics.unallocatedCapacityKg > 0.01);
   }
 
-  function renderCropDropdown() {
-    const eligible = getEligibleEstimates();
+  async function renderCropDropdown() {
+    const eligible = await getEligibleEstimates();
     const cropsMap = new Map();
     for (const { est } of eligible) {
       if (!cropsMap.has(est.cropId)) {
@@ -99,10 +101,12 @@ async function runCombinedSelling() {
     ).join("");
   }
 
-  function renderEligibleEstimates() {
+  async function renderEligibleEstimates() {
     if (!eligibleWrap) return;
     const lang = getCurrentLanguage();
-    const eligible = getEligibleEstimates().filter(({ est }) => est.cropId === selectedCropId);
+    const eligible = (await getEligibleEstimates()).filter(
+      ({ est }) => est.cropId === selectedCropId,
+    );
 
     if (eligible.length === 0) {
       eligibleWrap.innerHTML = `
@@ -119,9 +123,12 @@ async function runCombinedSelling() {
     const distinctFarms = new Set(eligible.map(({ est }) => est.farmId));
     if (submitBtn) submitBtn.disabled = distinctFarms.size < 2;
 
+    const farms = await Promise.all(
+      eligible.map(({ est }) => getFarmById(account.id, est.farmId)),
+    );
     eligibleWrap.innerHTML = eligible
-      .map(({ est, metrics }) => {
-        const farm = getFarmById(account.id, est.farmId) ?? est.farmSnapshot;
+      .map(({ est, metrics }, index) => {
+        const farm = farms[index] ?? est.farmSnapshot;
         const loc = [farm?.location?.village, farm?.location?.district].filter(Boolean).join(", ");
         const maxInEstUnit = convertFromKg(metrics.unallocatedCapacityKg, est.unit);
 
@@ -181,9 +188,9 @@ async function runCombinedSelling() {
       .join("");
   }
 
-  function renderCombinedSummary() {
+  async function renderCombinedSummary() {
     if (!summaryWrap) return;
-    const eligible = getEligibleEstimates();
+    const eligible = await getEligibleEstimates();
     const eligibleById = new Map(eligible.map((x) => [x.est.id, x]));
     const displayUnit = unitSel.value || "kg";
     const chosen = [];
@@ -218,7 +225,7 @@ async function runCombinedSelling() {
         }
       }
 
-      const farm = getFarmById(account.id, entry.est.farmId) ?? entry.est.farmSnapshot;
+      const farm = (await getFarmById(account.id, entry.est.farmId)) ?? entry.est.farmSnapshot;
       chosen.push({
         farmName: farm?.name ?? "",
         qty,
@@ -262,10 +269,10 @@ async function runCombinedSelling() {
     `;
   }
 
-  function renderExistingCombinedListings() {
+  async function renderExistingCombinedListings() {
     if (!existingWrap) return;
     const lang = getCurrentLanguage();
-    const list = getCombinedListingsForAccount(account.id).listings;
+    const list = (await getCombinedListingsForAccount(account.id)).listings;
 
     if (list.length === 0) {
       existingWrap.innerHTML = `<p class="kc-page-subtitle">${t("farmerPortal.combined.noCombinedListings")}</p>`;
@@ -356,22 +363,24 @@ async function runCombinedSelling() {
     `;
   }
 
-  renderCropDropdown();
+  await renderCropDropdown();
   renderUnitDropdown();
-  renderEligibleEstimates();
-  renderCombinedSummary();
-  renderExistingCombinedListings();
+  await renderEligibleEstimates();
+  await renderCombinedSummary();
+  await renderExistingCombinedListings();
 
-  cropSel?.addEventListener("change", () => {
+  cropSel?.addEventListener("change", async () => {
     selectedCropId = cropSel.value;
     selectedMap.clear();
-    renderEligibleEstimates();
-    renderCombinedSummary();
+    await renderEligibleEstimates();
+    await renderCombinedSummary();
   });
 
-  unitSel?.addEventListener("change", renderCombinedSummary);
+  unitSel?.addEventListener("change", async () => {
+    await renderCombinedSummary();
+  });
 
-  eligibleWrap?.addEventListener("change", (e) => {
+  eligibleWrap?.addEventListener("change", async (e) => {
     const chk = e.target.closest("[data-comb-check]");
     if (chk) {
       const id = chk.getAttribute("data-comb-check");
@@ -379,7 +388,7 @@ async function runCombinedSelling() {
       entry.checked = chk.checked;
       selectedMap.set(id, entry);
       chk.closest("[data-est-row]")?.classList.toggle("is-confirmed", chk.checked);
-      renderCombinedSummary();
+      await renderCombinedSummary();
       return;
     }
 
@@ -391,11 +400,11 @@ async function runCombinedSelling() {
         entry.unit = uSel.value;
         selectedMap.set(id, entry);
       }
-      renderCombinedSummary();
+      await renderCombinedSummary();
     }
   });
 
-  eligibleWrap?.addEventListener("input", (e) => {
+  eligibleWrap?.addEventListener("input", async (e) => {
     const qtyEl = e.target.closest("[data-comb-qty]");
     if (!qtyEl) return;
     const id = qtyEl.getAttribute("data-comb-qty");
@@ -404,10 +413,10 @@ async function runCombinedSelling() {
       entry.quantity = qtyEl.value.trim();
       selectedMap.set(id, entry);
     }
-    renderCombinedSummary();
+    await renderCombinedSummary();
   });
 
-  document.getElementById("kc-comb-form")?.addEventListener("submit", (event) => {
+  document.getElementById("kc-comb-form")?.addEventListener("submit", async (event) => {
     event.preventDefault();
     showBanner(errorBanner, "error", "");
     showBanner(successBanner, "success", "");
@@ -424,7 +433,7 @@ async function runCombinedSelling() {
     }
 
     const visEl = document.querySelector('input[name="comb-visibility"]:checked');
-    const result = createCombinedListing(account.id, {
+    const result = await createCombinedListing(account.id, {
       cropId: selectedCropId,
       displayUnit: unitSel.value,
       contributions,
@@ -442,52 +451,52 @@ async function runCombinedSelling() {
     document.getElementById("comb-price").value = "";
     document.getElementById("comb-notes").value = "";
     showBanner(successBanner, "success", t("farmerPortal.combined.createSuccess"));
-    renderCropDropdown();
-    renderEligibleEstimates();
-    renderCombinedSummary();
-    renderExistingCombinedListings();
+    await renderCropDropdown();
+    await renderEligibleEstimates();
+    await renderCombinedSummary();
+    await renderExistingCombinedListings();
   });
 
-  existingWrap?.addEventListener("click", (e) => {
+  existingWrap?.addEventListener("click", async (e) => {
     const statusBtn = e.target.closest("[data-comb-status]");
     if (statusBtn) {
-      const res = updateCombinedListingStatus(
+      const res = await updateCombinedListingStatus(
         account.id,
         statusBtn.getAttribute("data-id"),
         statusBtn.getAttribute("data-comb-status"),
       );
       if (!res.ok) showBanner(errorBanner, "error", t(res.errorKey));
       else {
-        renderCropDropdown();
-        renderEligibleEstimates();
-        renderExistingCombinedListings();
+        await renderCropDropdown();
+        await renderEligibleEstimates();
+        await renderExistingCombinedListings();
       }
       return;
     }
 
     const rmContrib = e.target.closest("[data-remove-contrib]");
     if (rmContrib) {
-      const res = removeContributionFromCombined(
+      const res = await removeContributionFromCombined(
         account.id,
         rmContrib.getAttribute("data-remove-contrib"),
         rmContrib.getAttribute("data-est-id"),
       );
       if (!res.ok) showBanner(errorBanner, "error", t(res.errorKey));
       else {
-        renderCropDropdown();
-        renderEligibleEstimates();
-        renderExistingCombinedListings();
+        await renderCropDropdown();
+        await renderEligibleEstimates();
+        await renderExistingCombinedListings();
       }
       return;
     }
 
     const delBtn = e.target.closest("[data-comb-delete]");
     if (delBtn) {
-      deleteCombinedListing(account.id, delBtn.getAttribute("data-comb-delete"));
-      renderCropDropdown();
-      renderEligibleEstimates();
-      renderCombinedSummary();
-      renderExistingCombinedListings();
+      await deleteCombinedListing(account.id, delBtn.getAttribute("data-comb-delete"));
+      await renderCropDropdown();
+      await renderEligibleEstimates();
+      await renderCombinedSummary();
+      await renderExistingCombinedListings();
     }
   });
 }

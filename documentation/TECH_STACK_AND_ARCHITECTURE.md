@@ -32,7 +32,7 @@ KrishiConnect separates presentation, browser-local demo persistence, and AI bac
 - **Node.js & Express.js (`backend/src/app.js`)**: HTTP server with CORS, JSON parsing, and centralized error handling (`errorHandler.js`).
 - **Multer (`backend/src/routes/produce.routes.js`)**: `multer.memoryStorage()` limiting uploads to 1 file under `8 MB` (`image` field).
 - **Google Gemini SDK (`@google/genai`)**: Called exclusively from `backend/src/services/geminiProduce.service.js` using `env.geminiApiKey` and `env.geminiModel`.
-- **Preserved Infrastructure (Unused in Demo)**: `backend/src/config/supabase.js` and `@supabase/supabase-js` remain intact without being connected.
+- **Supabase Integration**: `backend/src/config/supabase.js` uses `SUPABASE_URL` and `SUPABASE_ANON_KEY`; backend Auth middleware verifies access tokens and loads trusted profile roles. Business and image routes use authenticated Supabase clients.
 
 ---
 
@@ -73,8 +73,6 @@ KrishiConnect separates presentation, browser-local demo persistence, and AI bac
 - **Farmer:** `krishiconnect_farmer_farms`, `krishiconnect_farmer_estimates`, `krishiconnect_farmer_combined_listings`, `krishiconnect_farmer_harvest_logs`, `krishiconnect_farmer_sell_draft`, `krishiconnect_farmer_settings`
 - **Buyer & Cross-Portal Orders:** `krishiconnect_purchase_requests`, `krishiconnect_buyer_notifications`, `krishiconnect_buyer_filter_state`
 
-### Future Database Migration Considerations
-Because all persistence sits behind dedicated service modules (`storage.js`, `produce-storage.js`, `farm-storage.js`, `farmer-produce-storage.js`, `buyer-storage.js`), migrating to PostgreSQL/Supabase requires:
-1. Replacing `localStorage` service calls with REST endpoints backed by relational tables (`accounts`, `farms`, `produce_listings`, `produce_estimates`, `harvest_logs`, `combined_listings`, `purchase_requests`, `notifications`).
-2. Replacing IndexedDB blob storage with signed cloud object storage uploads.
-3. Enforcing server-side row-level authorization, transactional database row locks on stock reservation (`stockReserved`), server-side spatial distance queries (`PostGIS`), and real-time push/WebSocket notifications.
+### Supabase Migration
+
+The reviewed migrations create normalized PostgreSQL tables, trusted profile roles, RLS ownership policies, private Storage buckets, and an atomic stock-reservation function. The browser migration utility is developer-only and requires a real Supabase Auth session; browser localStorage/IndexedDB source data is never deleted.

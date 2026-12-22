@@ -1,17 +1,14 @@
 /**
  * Read-only Marketplace Adapter & Query Engine for the Unified Buyer Portal.
  *
- * Reads seller records across all accounts from:
- * - Small Farmer: `krishiconnect_small_farmer_produce` + `KrishiConnectProduceDB` (`produceImages`)
- * - Farmer: `krishiconnect_farmer_estimates`, `krishiconnect_farmer_combined_listings`,
- *   `krishiconnect_farmer_farms` + `KrishiConnectFarmerMediaDB` (`farmerImages`)
- * - Accounts: `krishiconnect_demo_accounts` (non-sensitive display name only)
+ * Reads seller records from the existing Supabase business APIs.
  *
  * Original seller records are NEVER modified by buyer browsing operations.
  */
 
-import { isStorageAvailable } from "../../shared/js/onboarding/storage.js";
 import { resolveFrontendUrl } from "../../shared/js/onboarding/navigation.js";
+import { apiRequest } from "../../shared/js/services/api-client.js";
+import { listBusinessResource } from "../../shared/js/services/supabase-data.js";
 import {
   PRODUCE_CATEGORIES,
   findCropById,
@@ -19,23 +16,13 @@ import {
   getCropDisplayName,
 } from "../../small-farmer/js/produce-catalogue.js";
 import {
+  getAllPurchaseRequests,
   getReservedBuyerKgForListing,
 } from "./buyer-storage.js";
 import {
   checkBuyerLocationCompleteness,
   evaluateNearbyEligibility,
 } from "./location-matcher.js";
-
-const SMALL_FARMER_KEY = "krishiconnect_small_farmer_produce";
-const FARMER_ESTIMATES_KEY = "krishiconnect_farmer_estimates";
-const FARMER_COMBINED_KEY = "krishiconnect_farmer_combined_listings";
-const FARMER_FARMS_KEY = "krishiconnect_farmer_farms";
-const DEMO_ACCOUNTS_KEY = "krishiconnect_demo_accounts";
-
-const SF_DB_NAME = "KrishiConnectProduceDB";
-const SF_IMAGE_STORE = "produceImages";
-const FARMER_DB_NAME = "KrishiConnectFarmerMediaDB";
-const FARMER_IMAGE_STORE = "farmerImages";
 
 const NEW_LISTING_WINDOW_MS = 72 * 60 * 60 * 1000; // 72 hours from actual createdAt/updatedAt
 
@@ -62,24 +49,11 @@ export function convertKgToListingUnit(kg, unit) {
   return Math.round((num / factor) * 1000) / 1000;
 }
 
-function safeReadJsonArray(key) {
-  if (!isStorageAvailable()) return [];
-  try {
-    const raw = window.localStorage.getItem(key);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-function getSellerNameMap() {
-  const accounts = safeReadJsonArray(DEMO_ACCOUNTS_KEY);
+function getSellerNameMap(profiles) {
   const map = new Map();
-  for (const acc of accounts) {
-    if (acc && typeof acc.id === "string") {
-      map.set(acc.id, String(acc.fullName ?? "").trim());
+  for (const profile of profiles) {
+    if (profile && typeof profile.id === "string") {
+      map.set(profile.id, String(profile.full_name ?? "").trim());
     }
   }
   return map;
@@ -122,54 +96,30 @@ export async function ensureMultilingualCropSearchIndex() {
 function getCommittedCombinedKgMap(combinedListings) {
   const map = new Map();
   for (const cl of combinedListings) {
-    if (!cl || cl.listingStatus === "closed") continue;
+    if (!cl || cl.listing_status === "closed") continue;
     for (const c of cl.contributions ?? []) {
       const kg = convertListingQtyToKg(c.quantity, c.unit) || 0;
-      map.set(c.estimateId, Math.round(((map.get(c.estimateId) ?? 0) + kg) * 1000) / 1000);
+      const estimateId = c.estimate_id ?? c.estimateId;
+      map.set(
+        estimateId,
+        Math.round(((map.get(estimateId) ?? 0) + kg) * 1000) / 1000,
+      );
     }
   }
   return map;
 }
 
 /**
- * Read-only image URL loader from Small Farmer or Farmer IndexedDB stores.
+ * Read-only image URL loader from Supabase Storage metadata.
  * Returns `{ url: string|null }` without failing if store/record is missing.
  */
 export async function loadMarketplaceImageUrl(imageId, imageDbKind) {
-  if (!imageId || typeof window === "undefined" || !window.indexedDB) {
-    return null;
-  }
-  const dbName = imageDbKind === "farmer" ? FARMER_DB_NAME : SF_DB_NAME;
-  const storeName = imageDbKind === "farmer" ? FARMER_IMAGE_STORE : SF_IMAGE_STORE;
-
-  let db;
+  if (!imageId) return null;
   try {
-    db = await new Promise((resolve, reject) => {
-      const req = window.indexedDB.open(dbName, 1);
-      req.onupgradeneeded = (event) => {
-        const d = event.target.result;
-        if (!d.objectStoreNames.contains(storeName)) {
-          d.createObjectStore(storeName, { keyPath: "imageId" });
-        }
-      };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
-    });
-    if (!db.objectStoreNames.contains(storeName)) {
-      return null;
-    }
-    const record = await new Promise((resolve) => {
-      const tx = db.transaction(storeName, "readonly");
-      const req = tx.objectStore(storeName).get(imageId);
-      req.onsuccess = () => resolve(req.result ?? null);
-      req.onerror = () => resolve(null);
-    });
-    if (!record?.blob) return null;
-    return URL.createObjectURL(record.blob);
+    const result = await apiRequest(`/business/images/${encodeURIComponent(imageId)}/signed-url`);
+    return result.data?.signedUrl ?? result.data?.signed_url ?? null;
   } catch {
     return null;
-  } finally {
-    db?.close();
   }
 }
 
@@ -178,10 +128,16 @@ export async function loadMarketplaceImageUrl(imageId, imageDbKind) {
  * @param {object} buyerAccount
  * @returns {{ buyerLocationStatus: object, listings: Array<object> }}
  */
-export function getEligibleNearbyListings(buyerAccount) {
+export async function getEligibleNearbyListings(buyerAccount) {
   const buyerLocStatus = checkBuyerLocationCompleteness(buyerAccount?.address);
-  const rawListings = safeReadJsonArray(SMALL_FARMER_KEY);
-  const sellerNames = getSellerNameMap();
+  const [rawListings, profiles, images, requests] = await Promise.all([
+    listBusinessResource("produce"),
+    listBusinessResource("profiles"),
+    listBusinessResource("produce_images"),
+    getAllPurchaseRequests(),
+  ]);
+  const sellerNames = getSellerNameMap(profiles);
+  const requestRows = requests.ok ? requests.data : [];
 
   const eligible = [];
 
@@ -191,29 +147,33 @@ export function getEligibleNearbyListings(buyerAccount) {
     const totalKg = convertListingQtyToKg(item.quantity, item.unit);
     if (!Number.isFinite(totalKg) || totalKg <= 0) continue;
 
-    const reservedKg = getReservedBuyerKgForListing(item.id);
+    const reservedKg = await getReservedBuyerKgForListing(
+      item.legacy_id ?? item.id,
+      null,
+      requestRows,
+    );
     const availableKg = Math.max(0, Math.round((totalKg - reservedKg) * 1000) / 1000);
     if (availableKg <= 0) continue;
 
     // Strict 50 km check using ONLY confirmed farmLocation on the listing
-    const geo = evaluateNearbyEligibility(item.farmLocation, buyerAccount?.address);
+    const geo = evaluateNearbyEligibility(item.farm_location, buyerAccount?.address);
     if (!geo.eligible) continue;
 
     const availableQty = convertKgToListingUnit(availableKg, item.unit);
     const pricePerKg =
-      item.expectedPricePerKg !== null &&
-      item.expectedPricePerKg !== undefined &&
-      item.expectedPricePerKg !== ""
-        ? Number(item.expectedPricePerKg)
+      item.expected_price_per_kg !== null &&
+      item.expected_price_per_kg !== undefined &&
+      item.expected_price_per_kg !== ""
+        ? Number(item.expected_price_per_kg)
         : null;
 
     eligible.push({
-      id: item.id,
+      id: item.legacy_id ?? item.id,
       marketplaceSource: "nearby",
       listingKind: "small_farmer",
-      sellerId: item.accountId,
+      sellerId: item.owner_profile_id,
       sellerRole: "small-farmer",
-      sellerName: sellerNames.get(item.accountId) || "",
+      sellerName: sellerNames.get(item.owner_profile_id) || "",
       categoryId: item.category_id,
       cropId: item.crop_id,
       cropName: item.produce_name,
@@ -227,28 +187,28 @@ export function getEligibleNearbyListings(buyerAccount) {
       gradeBreakdown: [{ gradeId: item.grade, quantity: availableQty, unit: item.unit }],
       expectedPricePerKg: pricePerKg,
       priceType: pricePerKg !== null ? "fixed" : "negotiable",
-      sellingPreference: item.sellingPreference || "individual",
-      isCollective: item.sellingPreference === "collective",
+      sellingPreference: item.selling_preference || "individual",
+      isCollective: item.selling_preference === "collective",
       isCombined: false,
       isPreHarvestEstimate: false,
       harvestStatus: "available_for_sale",
-      harvestDate: item.harvestDate || "",
+      harvestDate: item.harvest_date || "",
       expectedHarvestDate: "",
       farmName: "",
       location: {
-        village: item.farmLocation?.village ?? "",
-        taluk: item.farmLocation?.taluk ?? "",
-        district: item.farmLocation?.district ?? "",
-        state: item.farmLocation?.state ?? "",
-        pinCode: item.farmLocation?.pinCode ?? "",
+        village: item.farm_location?.village ?? "",
+        taluk: item.farm_location?.taluk ?? "",
+        district: item.farm_location?.district ?? "",
+        state: item.farm_location?.state ?? "",
+        pinCode: item.farm_location?.pinCode ?? "",
       },
       distanceKm: geo.distanceKm,
       description: item.description || "",
-      imageId: item.imageId || null,
+      imageId: images.find((image) => image.listing_id === item.id)?.id ?? null,
       imageDbKind: "small_farmer",
-      isNew: isGenuinelyRecent(item.createdAt, item.updatedAt),
-      createdAt: item.createdAt || "",
-      updatedAt: item.updatedAt || item.createdAt || "",
+      isNew: isGenuinelyRecent(item.created_at, item.updated_at),
+      createdAt: item.created_at || "",
+      updatedAt: item.updated_at || item.created_at || "",
     });
   }
 
@@ -261,22 +221,35 @@ export function getEligibleNearbyListings(buyerAccount) {
  * Includes individual farm listings and same-Farmer combined listings without double-counting.
  * @returns {Array<object>}
  */
-export function getEligibleBulkListings() {
-  const estimates = safeReadJsonArray(FARMER_ESTIMATES_KEY);
-  const combined = safeReadJsonArray(FARMER_COMBINED_KEY);
-  const farms = safeReadJsonArray(FARMER_FARMS_KEY);
-  const sellerNames = getSellerNameMap();
+export async function getEligibleBulkListings() {
+  const [estimates, combined, contributions, farms, profiles, requests] =
+    await Promise.all([
+      listBusinessResource("estimates"),
+      listBusinessResource("combined"),
+      listBusinessResource("combined_contributions"),
+      listBusinessResource("farms"),
+      listBusinessResource("profiles"),
+      getAllPurchaseRequests(),
+    ]);
+  const sellerNames = getSellerNameMap(profiles);
+  const requestRows = requests.ok ? requests.data : [];
+  const combinedWithContributions = combined.map((listing) => ({
+    ...listing,
+    contributions: contributions.filter(
+      (item) => item.combined_listing_id === listing.id,
+    ),
+  }));
 
   const farmById = new Map(farms.map((f) => [f.id, f]));
-  const combinedCommittedKgMap = getCommittedCombinedKgMap(combined);
+  const combinedCommittedKgMap = getCommittedCombinedKgMap(combinedWithContributions);
 
   const results = [];
 
   // 1. Individual Farmer Estimates / Confirmed Harvests
   for (const est of estimates) {
-    if (!est || est.listingStatus !== "active") continue;
+    if (!est || est.listing_status !== "active") continue;
 
-    const actualQty = Number(est.actualHarvestedQuantity || 0);
+    const actualQty = Number(est.actual_harvested_quantity || 0);
     const isPreHarvest = actualQty <= 0;
 
     // Respect privacy rule: private_until_harvest stays hidden until harvest > 0
@@ -284,13 +257,17 @@ export function getEligibleBulkListings() {
       continue;
     }
 
-    const baseQty = isPreHarvest ? Number(est.estimatedTotalQuantity) : actualQty;
+    const baseQty = isPreHarvest ? Number(est.estimated_total_quantity) : actualQty;
     const baseKg = convertListingQtyToKg(baseQty, est.unit);
     if (!Number.isFinite(baseKg) || baseKg <= 0) continue;
 
-    const soldKg = convertListingQtyToKg(est.soldQuantity || 0, est.unit) || 0;
+    const soldKg = convertListingQtyToKg(est.sold_quantity || 0, est.unit) || 0;
     const combinedKg = combinedCommittedKgMap.get(est.id) ?? 0;
-    const reservedBuyerKg = getReservedBuyerKgForListing(est.id);
+    const reservedBuyerKg = await getReservedBuyerKgForListing(
+      est.legacy_id ?? est.id,
+      null,
+      requestRows,
+    );
 
     const availableKg = Math.max(
       0,
@@ -299,10 +276,10 @@ export function getEligibleBulkListings() {
     if (availableKg <= 0) continue;
 
     const availableQty = convertKgToListingUnit(availableKg, est.unit);
-    const farm = farmById.get(est.farmId);
-    const loc = farm?.location ?? est.farmSnapshot?.location ?? {};
+    const farm = farmById.get(est.farm_id);
+    const loc = farm?.location ?? {};
 
-    const sourceGrades = isPreHarvest ? est.estimatedGrades : est.actualGrades;
+    const sourceGrades = isPreHarvest ? est.estimated_grades : est.actual_grades;
     const nonZeroGrades = (sourceGrades ?? []).filter((g) => Number(g.quantity) > 0);
     const ratio = baseKg > 0 ? Math.min(1, availableKg / baseKg) : 1;
     const gradeBreakdown = nonZeroGrades.map((g) => ({
@@ -312,22 +289,22 @@ export function getEligibleBulkListings() {
     }));
 
     const pricePerKg =
-      est.expectedPricePerKg !== null &&
-      est.expectedPricePerKg !== undefined &&
-      est.expectedPricePerKg !== ""
-        ? Number(est.expectedPricePerKg)
+      est.expected_price_per_kg !== null &&
+      est.expected_price_per_kg !== undefined &&
+      est.expected_price_per_kg !== ""
+        ? Number(est.expected_price_per_kg)
         : null;
 
     results.push({
-      id: est.id,
+      id: est.legacy_id ?? est.id,
       marketplaceSource: "bulk",
       listingKind: "farmer_individual",
-      sellerId: est.accountId,
+      sellerId: est.owner_profile_id,
       sellerRole: "farmer",
-      sellerName: sellerNames.get(est.accountId) || "",
-      categoryId: est.categoryId,
-      cropId: est.cropId,
-      cropName: est.cropName,
+      sellerName: sellerNames.get(est.owner_profile_id) || "",
+      categoryId: est.category_id,
+      cropId: est.crop_id,
+      cropName: est.crop_name,
       variety: est.variety || "",
       listingQuantity: baseQty,
       availableQuantity: availableQty,
@@ -343,10 +320,10 @@ export function getEligibleBulkListings() {
       isCollective: false,
       isCombined: false,
       isPreHarvestEstimate: isPreHarvest,
-      harvestStatus: est.harvestStatus || (isPreHarvest ? "published" : "harvested"),
-      harvestDate: est.actualHarvestDate || "",
-      expectedHarvestDate: est.expectedHarvestDate || "",
-      farmName: farm?.name ?? est.farmSnapshot?.name ?? "",
+      harvestStatus: est.harvest_status || (isPreHarvest ? "published" : "harvested"),
+      harvestDate: est.actual_harvest_date || "",
+      expectedHarvestDate: est.expected_harvest_date || "",
+      farmName: farm?.name ?? "",
       location: {
         village: loc.village ?? "",
         taluk: loc.taluk ?? "",
@@ -364,38 +341,42 @@ export function getEligibleBulkListings() {
       },
       distanceKm: null,
       description: est.notes || "",
-      imageId: est.imageId || null,
+      imageId: est.image_id || null,
       imageDbKind: "farmer",
-      isNew: isGenuinelyRecent(est.createdAt, est.updatedAt),
-      createdAt: est.createdAt || "",
-      updatedAt: est.updatedAt || est.createdAt || "",
+      isNew: isGenuinelyRecent(est.created_at, est.updated_at),
+      createdAt: est.created_at || "",
+      updatedAt: est.updated_at || est.created_at || "",
     });
   }
 
   // 2. Same-Farmer Multi-Farm Combined Listings
-  for (const cl of combined) {
-    if (!cl || cl.listingStatus !== "active") continue;
+  for (const cl of combinedWithContributions) {
+    if (!cl || cl.listing_status !== "active") continue;
 
-    const actualKg = Number(cl.totalActualKg || 0);
+    const actualKg = Number(cl.total_actual_kg || 0);
     const isPreHarvest = actualKg <= 0;
 
     if (isPreHarvest && cl.visibility !== "publish_now") {
       continue;
     }
 
-    const baseKg = isPreHarvest ? Number(cl.totalEstimatedKg || 0) : actualKg;
+    const baseKg = isPreHarvest ? Number(cl.total_estimated_kg || 0) : actualKg;
     if (!Number.isFinite(baseKg) || baseKg <= 0) continue;
 
-    const reservedBuyerKg = getReservedBuyerKgForListing(cl.id);
+    const reservedBuyerKg = await getReservedBuyerKgForListing(
+      cl.legacy_id ?? cl.id,
+      null,
+      requestRows,
+    );
     const availableKg = Math.max(0, Math.round((baseKg - reservedBuyerKg) * 1000) / 1000);
     if (availableKg <= 0) continue;
 
-    const displayUnit = cl.displayUnit || "kg";
+    const displayUnit = cl.display_unit || "kg";
     const availableQty = convertKgToListingUnit(availableKg, displayUnit);
     const listingQty = convertKgToListingUnit(baseKg, displayUnit);
 
     const ratio = baseKg > 0 ? Math.min(1, availableKg / baseKg) : 1;
-    const nonZeroGrades = (cl.gradeSummaryKg ?? []).filter((g) => Number(g.quantityKg) > 0);
+    const nonZeroGrades = (cl.grade_summary_kg ?? []).filter((g) => Number(g.quantityKg) > 0);
     const gradeBreakdown = nonZeroGrades.map((g) => ({
       gradeId: g.gradeId,
       quantity: Math.round(convertKgToListingUnit(g.quantityKg * ratio, displayUnit) * 100) / 100,
@@ -403,26 +384,26 @@ export function getEligibleBulkListings() {
     }));
 
     const firstContrib = (cl.contributions ?? [])[0];
-    const firstLoc = firstContrib?.farmLocation ?? {};
+    const firstLoc = firstContrib?.farm_location ?? {};
     const pricePerKg =
-      cl.expectedPricePerKg !== null &&
-      cl.expectedPricePerKg !== undefined &&
-      cl.expectedPricePerKg !== ""
-        ? Number(cl.expectedPricePerKg)
+      cl.expected_price_per_kg !== null &&
+      cl.expected_price_per_kg !== undefined &&
+      cl.expected_price_per_kg !== ""
+        ? Number(cl.expected_price_per_kg)
         : null;
 
-    const farmNames = (cl.contributions ?? []).map((c) => c.farmName).filter(Boolean).join(", ");
+    const farmNames = (cl.contributions ?? []).map((c) => c.farm_name).filter(Boolean).join(", ");
 
     results.push({
-      id: cl.id,
+      id: cl.legacy_id ?? cl.id,
       marketplaceSource: "bulk",
       listingKind: "farmer_combined",
-      sellerId: cl.accountId,
+      sellerId: cl.owner_profile_id,
       sellerRole: "farmer",
-      sellerName: sellerNames.get(cl.accountId) || "",
-      categoryId: cl.categoryId,
-      cropId: cl.cropId,
-      cropName: cl.cropName,
+      sellerName: sellerNames.get(cl.owner_profile_id) || "",
+      categoryId: cl.category_id,
+      cropId: cl.crop_id,
+      cropName: cl.crop_name,
       variety: "",
       listingQuantity: listingQty,
       availableQuantity: availableQty,
@@ -437,11 +418,17 @@ export function getEligibleBulkListings() {
       sellingPreference: "combined",
       isCollective: false,
       isCombined: true,
-      contributions: cl.contributions ?? [],
+      contributions: (cl.contributions ?? []).map((c) => ({
+        ...c,
+        farmName: c.farm_name,
+        farmLocation: c.farm_location,
+        quantity: c.quantity,
+        unit: c.unit,
+      })),
       isPreHarvestEstimate: isPreHarvest,
-      harvestStatus: cl.harvestStatus || (isPreHarvest ? "estimated" : "harvested"),
+      harvestStatus: cl.harvest_status || (isPreHarvest ? "estimated" : "harvested"),
       harvestDate: "",
-      expectedHarvestDate: (cl.expectedHarvestDates ?? [])[0] || "",
+      expectedHarvestDate: (cl.expected_harvest_dates ?? [])[0] || "",
       farmName: farmNames,
       location: {
         village: firstLoc.village ?? "",
@@ -462,9 +449,9 @@ export function getEligibleBulkListings() {
       description: cl.notes || "",
       imageId: null,
       imageDbKind: "farmer",
-      isNew: isGenuinelyRecent(cl.createdAt, cl.updatedAt),
-      createdAt: cl.createdAt || "",
-      updatedAt: cl.updatedAt || cl.createdAt || "",
+      isNew: isGenuinelyRecent(cl.created_at, cl.updated_at),
+      createdAt: cl.created_at || "",
+      updatedAt: cl.updated_at || cl.created_at || "",
     });
   }
 
@@ -475,37 +462,42 @@ export function getEligibleBulkListings() {
 /**
  * Look up a single eligible listing by ID and source (`nearby` or `bulk`).
  */
-export function getMarketplaceListingById(buyerAccount, listingId, source) {
+export async function getMarketplaceListingById(buyerAccount, listingId, source) {
   if (source === "nearby") {
-    const { listings } = getEligibleNearbyListings(buyerAccount);
+    const { listings } = await getEligibleNearbyListings(buyerAccount);
     return listings.find((l) => l.id === listingId) ?? null;
   }
   if (source === "bulk") {
-    return getEligibleBulkListings().find((l) => l.id === listingId) ?? null;
+    return (await getEligibleBulkListings()).find((l) => l.id === listingId) ?? null;
   }
   // Try both if source omitted
-  const { listings: nearby } = getEligibleNearbyListings(buyerAccount);
-  return nearby.find((l) => l.id === listingId) ?? getEligibleBulkListings().find((l) => l.id === listingId) ?? null;
+  const { listings: nearby } = await getEligibleNearbyListings(buyerAccount);
+  return nearby.find((l) => l.id === listingId)
+    ?? (await getEligibleBulkListings()).find((l) => l.id === listingId)
+    ?? null;
 }
 
 /**
  * Get live remaining available kg for a listing (authoritative check before request/acceptance).
  */
-export function getLiveListingAvailabilityKg(listingId, source, buyerAccount = null) {
+export async function getLiveListingAvailabilityKg(listingId, source, buyerAccount = null) {
   if (source === "nearby") {
-    const raw = safeReadJsonArray(SMALL_FARMER_KEY).find((x) => x.id === listingId && x.status === "active");
+    const rawListings = await listBusinessResource("produce");
+    const raw = rawListings.find((x) =>
+      (x.legacy_id ?? x.id) === listingId && x.status === "active"
+    );
     if (!raw) return 0;
     const totalKg = convertListingQtyToKg(raw.quantity, raw.unit);
     if (!Number.isFinite(totalKg) || totalKg <= 0) return 0;
-    const reservedKg = getReservedBuyerKgForListing(raw.id);
+    const reservedKg = await getReservedBuyerKgForListing(raw.legacy_id ?? raw.id);
     return Math.max(0, Math.round((totalKg - reservedKg) * 1000) / 1000);
   }
 
-  const bulk = getEligibleBulkListings().find((l) => l.id === listingId);
+  const bulk = (await getEligibleBulkListings()).find((l) => l.id === listingId);
   if (bulk) return bulk.availableKg;
 
   if (buyerAccount) {
-    const match = getMarketplaceListingById(buyerAccount, listingId, source);
+    const match = await getMarketplaceListingById(buyerAccount, listingId, source);
     return match ? match.availableKg : 0;
   }
   return 0;

@@ -30,7 +30,7 @@ async function runBulkProducePage() {
   if (!active) return;
 
   accountRef = active.account;
-  currentFilters = getSavedBuyerFilters(accountRef.id, "bulk") ?? {};
+  currentFilters = await getSavedBuyerFilters(accountRef.id, "bulk") ?? {};
 
   const summaryWrap = document.getElementById("kc-bb-crop-summary");
   const countEl = document.getElementById("kc-bb-results-count");
@@ -41,7 +41,7 @@ async function runBulkProducePage() {
     releaseAllBuyerObjectUrls();
     const lang = getCurrentLanguage();
 
-    const listings = getEligibleBulkListings();
+    const listings = await getEligibleBulkListings();
     const filtered = filterAndSortListings(listings, currentFilters, t);
 
     if (countEl) {
@@ -113,12 +113,12 @@ async function runBulkProducePage() {
     initialFilters: currentFilters,
     onApply: async (nextFilters) => {
       currentFilters = nextFilters;
-      saveBuyerFilters(accountRef.id, "bulk", currentFilters);
+      await saveBuyerFilters(accountRef.id, "bulk", currentFilters);
       await renderBulkResults();
     },
     onClear: async (cleared) => {
       currentFilters = cleared;
-      saveBuyerFilters(accountRef.id, "bulk", currentFilters);
+      await saveBuyerFilters(accountRef.id, "bulk", currentFilters);
       await renderBulkResults();
     },
   });

@@ -45,7 +45,7 @@ function resolveGradeLabel(gradeId, gradeNamespace = "farmer") {
   return t(`produce.grades.${gradeId}`);
 }
 
-export function createFarmerOfferAnalyzer(containerId, farmerAccount) {
+export async function createFarmerOfferAnalyzer(containerId, farmerAccount) {
   const container = document.getElementById(containerId);
   if (!container || !farmerAccount) {
     return { openForRequest: () => {}, refreshComparison: () => {} };
@@ -57,10 +57,15 @@ export function createFarmerOfferAnalyzer(containerId, farmerAccount) {
   // Per-request preserved form overrides & OSRM leg cache
   const stateByRequest = new Map();
 
-  function getContextData() {
-    const farms = getFarmsForAccount(farmerAccount.id).farms ?? [];
-    const estimates = getEstimatesForAccount(farmerAccount.id).estimates ?? [];
-    const combinedListings = getCombinedListingsForAccount(farmerAccount.id).listings ?? [];
+  async function getContextData() {
+    const [farmsResult, estimatesResult, combinedResult] = await Promise.all([
+      getFarmsForAccount(farmerAccount.id),
+      getEstimatesForAccount(farmerAccount.id),
+      getCombinedListingsForAccount(farmerAccount.id),
+    ]);
+    const farms = farmsResult.farms ?? [];
+    const estimates = estimatesResult.estimates ?? [];
+    const combinedListings = combinedResult.listings ?? [];
     const requests = getRequestsForSeller(farmerAccount.id).requests ?? [];
     return { farms, estimates, combinedListings, requests };
   }
@@ -74,7 +79,7 @@ export function createFarmerOfferAnalyzer(containerId, farmerAccount) {
 
   async function fetchOsrmForSelected() {
     if (!selectedRequestId) return;
-    const { farms, estimates, combinedListings, requests } = getContextData();
+    const { farms, estimates, combinedListings, requests } = await getContextData();
     const req = requests.find((r) => r.id === selectedRequestId);
     if (!req) return;
 
@@ -89,20 +94,20 @@ export function createFarmerOfferAnalyzer(containerId, farmerAccount) {
     const buyerLoc = engineInput.buyerLocation;
     if (!hasValidGpsCoords(buyerLoc)) {
       routeErrorText = t("priceEngine.errors.missingBuyerCoords");
-      render();
+      await render();
       return;
     }
 
     const validLegs = (engineInput.origins ?? []).filter((o) => hasValidGpsCoords(o.location));
     if (validLegs.length === 0) {
       routeErrorText = t("priceEngine.errors.missingFarmCoords");
-      render();
+      await render();
       return;
     }
 
     routeLoading = true;
     routeErrorText = "";
-    render();
+    await render();
 
     try {
       const nextRoutes = { ...(overrides.osrmRoutesByFarmId ?? {}) };
@@ -142,7 +147,7 @@ export function createFarmerOfferAnalyzer(containerId, farmerAccount) {
       routeErrorText = err?.message || t("priceEngine.errors.osrmUnavailable");
     } finally {
       routeLoading = false;
-      render();
+      await render();
     }
   }
 
@@ -226,8 +231,8 @@ export function createFarmerOfferAnalyzer(containerId, farmerAccount) {
     `;
   }
 
-  function render() {
-    const ctx = getContextData();
+  async function render() {
+    const ctx = await getContextData();
     const lang = getCurrentLanguage();
     const selectedReq = selectedRequestId
       ? ctx.requests.find((r) => r.id === selectedRequestId)
@@ -489,45 +494,45 @@ export function createFarmerOfferAnalyzer(containerId, farmerAccount) {
     // Wait: full re-render on every keystroke steals input focus! So for text/number inputs we update on 'change' OR keep focus!
   });
 
-  container.addEventListener("change", (event) => {
+  container.addEventListener("change", async (event) => {
     const fieldEl = event.target.closest("[data-pa-field]");
     if (!fieldEl || !selectedRequestId) return;
     const key = fieldEl.dataset.paField;
     const overrides = getOverrides(selectedRequestId);
     overrides[key] = fieldEl.value;
-    render();
+    await render();
   });
 
-  container.addEventListener("click", (event) => {
+  container.addEventListener("click", async (event) => {
     if (event.target.closest("#kc-pa-fetch-route")) {
-      fetchOsrmForSelected();
+      await fetchOsrmForSelected();
       return;
     }
     const selectBtn = event.target.closest("[data-pa-select]");
     if (selectBtn) {
       selectedRequestId = selectBtn.dataset.paSelect;
       routeErrorText = "";
-      render();
+      await render();
       container.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   });
 
-  render();
+  await render();
 
   return {
-    openForRequest(request) {
+    async openForRequest(request) {
       if (!request) return;
       selectedRequestId = request.id;
       routeErrorText = "";
-      render();
+      await render();
       container.scrollIntoView({ behavior: "smooth", block: "start" });
     },
-    refresh() {
-      render();
+    async refresh() {
+      await render();
     },
-    getSelectedAnalysis() {
+    async getSelectedAnalysis() {
       if (!selectedRequestId) return null;
-      const ctx = getContextData();
+      const ctx = await getContextData();
       const req = ctx.requests.find((r) => r.id === selectedRequestId);
       if (!req) return null;
       return calculatePriceAndProfit(

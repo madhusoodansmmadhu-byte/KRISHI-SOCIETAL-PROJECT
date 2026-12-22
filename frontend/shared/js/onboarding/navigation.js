@@ -8,7 +8,9 @@ import {
   setSelectedRole,
   clearRegistrationDraft,
   getRegistrationDraft,
-} from "./storage.js";
+  getStoredLanguage,
+  getFlashNotice,
+} from "./onboarding-state.js";
 
 /**
  * Compute the relative prefix to reach `frontend/` from the current HTML page.
@@ -65,13 +67,13 @@ export function isValidRole(role) {
  * @param {string} role
  * @returns {boolean}
  */
-export function selectRole(role) {
+export async function selectRole(role) {
   if (!isValidRole(role)) {
     return false;
   }
-  const existingDraft = getRegistrationDraft();
+  const existingDraft = await getRegistrationDraft();
   if (existingDraft && existingDraft.role && existingDraft.role !== role) {
-    clearRegistrationDraft();
+    await clearRegistrationDraft();
   }
   return setSelectedRole(role);
 }
@@ -89,7 +91,28 @@ export function getCurrentRole() {
  * @param {string} targetPathFromFrontendRoot
  */
 export function navigateTo(targetPathFromFrontendRoot) {
-  window.location.href = resolveFrontendUrl(targetPathFromFrontendRoot);
+  const targetUrl = new URL(
+    resolveFrontendUrl(targetPathFromFrontendRoot),
+    window.location.href,
+  );
+  const role = getCurrentRole();
+  const lang = getStoredLanguage();
+  if (lang) {
+    targetUrl.searchParams.set("lang", lang);
+  }
+  const flash = getFlashNotice();
+  if (flash) {
+    targetUrl.searchParams.set("notice", JSON.stringify(flash));
+  }
+  if (
+    role &&
+    (targetPathFromFrontendRoot.includes("pages/account.html") ||
+      targetPathFromFrontendRoot.includes("pages/registration.html") ||
+      targetPathFromFrontendRoot.includes("pages/review.html"))
+  ) {
+    targetUrl.searchParams.set("role", role);
+  }
+  window.location.href = targetUrl.href;
 }
 
 /**

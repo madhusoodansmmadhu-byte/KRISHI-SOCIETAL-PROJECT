@@ -125,6 +125,11 @@ export class GeminiLiveVoiceClient {
     this.resumptionHandle = "";
     this.reconnectCount = 0;
     this.manualDisconnect = false;
+    this.connectionGeneration = 0;
+    this.connectPromise = null;
+    this.micStartPromise = null;
+    this.micGeneration = 0;
+    this.greetingPromise = null;
     this.sessionMeta = null;
     this.greetedOnCurrentSession = false;
   }
@@ -189,6 +194,18 @@ export class GeminiLiveVoiceClient {
     this.emitState();
   }
 
+  closeOutputAudioContext() {
+    if (this.outputAudioCtx && this.outputAudioCtx.state !== "closed") {
+      try {
+        this.outputAudioCtx.close();
+      } catch {
+        // Ignore already-closed contexts
+      }
+    }
+    this.outputAudioCtx = null;
+    this.outputGainNode = null;
+  }
+
   async playPcm24kChunk(base64Data) {
     if (!base64Data) return;
     await this.ensureOutputAudioContext();
@@ -224,12 +241,31 @@ export class GeminiLiveVoiceClient {
     source.start(startTime);
   }
 
-  async connect({ speakGreeting = true } = {}) {
+  async connect({ speakGreeting = false } = {}) {
+    if (this.connectPromise) {
+      return this.connectPromise;
+    }
+
+    const generation = this.connectionGeneration;
+    const promise = this._connect({ speakGreeting, generation });
+    this.connectPromise = promise;
+    try {
+      return await promise;
+    } finally {
+      if (this.connectPromise === promise) {
+        this.connectPromise = null;
+      }
+    }
+  }
+
+  async _connect({ speakGreeting = false, generation }) {
+    if (generation !== this.connectionGeneration) {
+      return false;
+    }
+
     this.manualDisconnect = false;
     this.connectionState = this.reconnectCount > 0 ? "reconnecting" : "connecting";
     this.emitState();
-
-    await this.ensureOutputAudioContext();
 
     let tokenData;
     try {
@@ -253,6 +289,10 @@ export class GeminiLiveVoiceClient {
       return false;
     }
 
+    if (generation !== this.connectionGeneration) {
+      return false;
+    }
+
     this.closeWebSocketOnly();
     this.greetedOnCurrentSession = false;
 
@@ -272,6 +312,10 @@ export class GeminiLiveVoiceClient {
       };
 
       ws.onopen = () => {
+        if (generation !== this.connectionGeneration) {
+          ws.close(1000, "Client replaced session");
+          return;
+        }
         const setupPayload = {
           setup: {
             model: tokenData.model.startsWith("models/")
@@ -286,6 +330,7 @@ export class GeminiLiveVoiceClient {
       };
 
       ws.onmessage = async (event) => {
+        if (generation !== this.connectionGeneration) return;
         try {
           const text =
             typeof event.data === "string"
@@ -360,6 +405,7 @@ export class GeminiLiveVoiceClient {
       };
 
       ws.onclose = (ev) => {
+        if (generation !== this.connectionGeneration) return;
         if (this.ws === ws) {
           this.ws = null;
         }
@@ -373,13 +419,59 @@ export class GeminiLiveVoiceClient {
           this.connectionState = "disconnected";
           this.isProcessing = false;
           this.emitState();
+          this.stopMicrophone();
+          this.clearPlaybackQueue();
+          this.closeOutputAudioContext();
         }
       };
     });
   }
 
+  async activate() {
+    if (!this.ws || this.ws.readyState !== WebSocket.OPEN) {
+      const connected = await this.connect({ speakGreeting: false });
+      if (!connected) return false;
+    }
+
+    if (this.greetedOnCurrentSession) {
+      return true;
+    }
+    if (this.greetingPromise) {
+      return this.greetingPromise;
+    }
+
+    const promise = (async () => {
+      try {
+        await this.ensureOutputAudioContext();
+        const greetingText = this.sessionMeta?.greetingText;
+        if (!greetingText) {
+          throw new Error("GREETING_UNAVAILABLE");
+        }
+        if (this.sendGreetingTurn(greetingText)) {
+          this.greetedOnCurrentSession = true;
+          return true;
+        }
+        return false;
+      } catch (error) {
+        this.onError(
+          error?.message === "AUDIO_OUTPUT_UNSUPPORTED"
+            ? "AUDIO_OUTPUT_UNSUPPORTED"
+            : "GREETING_FAILED",
+          error?.message || "Unable to play the welcome greeting.",
+        );
+        return false;
+      } finally {
+        if (this.greetingPromise === promise) {
+          this.greetingPromise = null;
+        }
+      }
+    })();
+    this.greetingPromise = promise;
+    return promise;
+  }
+
   sendGreetingTurn(greetingText) {
-    if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return;
+    if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return false;
     this.isProcessing = true;
     this.emitState();
     this.ws.send(
@@ -399,6 +491,7 @@ export class GeminiLiveVoiceClient {
         },
       }),
     );
+    return true;
   }
 
   async handleToolCalls(functionCalls) {
@@ -439,6 +532,9 @@ export class GeminiLiveVoiceClient {
       this.connectionState = "error";
       this.emitState();
       this.onError("SESSION_EXPIRED", "Voice session disconnected. Tap Reconnect to continue.");
+      this.stopMicrophone();
+      this.clearPlaybackQueue();
+      this.closeOutputAudioContext();
       return;
     }
     this.reconnectCount += 1;
@@ -452,6 +548,24 @@ export class GeminiLiveVoiceClient {
   }
 
   async startMicrophone() {
+    if (this.micActive) return true;
+    if (this.micStartPromise) {
+      return this.micStartPromise;
+    }
+
+    const generation = this.micGeneration;
+    const promise = this._startMicrophone(generation);
+    this.micStartPromise = promise;
+    try {
+      return await promise;
+    } finally {
+      if (this.micStartPromise === promise) {
+        this.micStartPromise = null;
+      }
+    }
+  }
+
+  async _startMicrophone(generation) {
     if (this.micActive) return true;
     if (!navigator.mediaDevices?.getUserMedia) {
       this.onError("MIC_UNSUPPORTED", "Microphone capture is not supported in this browser.");
@@ -477,8 +591,20 @@ export class GeminiLiveVoiceClient {
       return false;
     }
 
+    if (generation !== this.micGeneration) {
+      for (const track of this.mediaStream.getTracks()) {
+        try {
+          track.stop();
+        } catch {
+          // Ignore already-stopped tracks
+        }
+      }
+      this.mediaStream = null;
+      return false;
+    }
+
     if (!this.ws || this.ws.readyState !== WebSocket.OPEN) {
-      const ok = await this.connect({ speakGreeting: true });
+      const ok = await this.connect({ speakGreeting: false });
       if (!ok) {
         this.stopMicrophone();
         return false;
@@ -545,6 +671,7 @@ export class GeminiLiveVoiceClient {
   }
 
   stopMicrophone() {
+    this.micGeneration += 1;
     this.micActive = false;
 
     if (this.ws && this.ws.readyState === WebSocket.OPEN) {
@@ -626,20 +753,17 @@ export class GeminiLiveVoiceClient {
 
   disconnectAll() {
     this.manualDisconnect = true;
+    this.connectionGeneration += 1;
+    this.connectPromise = null;
+    this.micStartPromise = null;
+    this.greetingPromise = null;
     this.stopMicrophone();
     this.clearPlaybackQueue();
     this.closeWebSocketOnly();
-    if (this.outputAudioCtx && this.outputAudioCtx.state !== "closed") {
-      try {
-        this.outputAudioCtx.close();
-      } catch {
-        // Ignore
-      }
-      this.outputAudioCtx = null;
-      this.outputGainNode = null;
-    }
+    this.closeOutputAudioContext();
     this.resumptionHandle = "";
     this.reconnectCount = 0;
+    this.greetedOnCurrentSession = false;
     this.connectionState = "disconnected";
     this.isProcessing = false;
     this.isSpeaking = false;

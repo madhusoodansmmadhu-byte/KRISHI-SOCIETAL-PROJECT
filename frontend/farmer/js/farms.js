@@ -60,13 +60,13 @@ async function initMyFarmsList() {
     if (!listContainer) return;
     releaseAllFarmerObjectUrls();
 
-    const state = getFarmsForAccount(account.id);
+    const state = await getFarmsForAccount(account.id);
     if (!state.ok) {
-      showBanner(feedbackEl, "error", t(state.errorKey || "errors.storageUnavailable"));
+      showBanner(feedbackEl, "error", t(state.errorKey || "errors.backendUnavailable"));
       return;
     }
 
-    const allEstimates = getEstimatesForAccount(account.id).estimates;
+    const allEstimates = (await getEstimatesForAccount(account.id)).estimates;
     const query = String(searchInput?.value ?? "").trim().toLowerCase();
     const lang = getCurrentLanguage();
 
@@ -276,6 +276,7 @@ async function initFarmForm(mode) {
   let selectedCropIds = new Set();
   let activeCategoryId = PRODUCE_CATEGORIES[0].id;
   let currentImageId = null;
+  let pendingPhotoFile = null;
   let capturedCoords = { lat: null, lng: null, confirmedAt: "" };
   let lastErrors = {};
 
@@ -293,7 +294,7 @@ async function initFarmForm(mode) {
 
   const { account } = active;
   if (isEdit) {
-    existingFarm = getFarmById(account.id, editFarmId);
+    existingFarm = await getFarmById(account.id, editFarmId);
     if (!existingFarm) {
       window.location.href = "./my-farms.html";
       return;
@@ -539,19 +540,28 @@ async function initFarmForm(mode) {
       showBanner(errorBanner, "error", t(check.errorKey));
       return;
     }
-    const saved = await saveFarmerImageBlob(file, {
-      fileName: file.name,
-      mimeType: file.type,
-      size: file.size,
-    });
-    if (!saved.ok) {
-      showBanner(errorBanner, "error", t(saved.errorKey));
+    if (isEdit) {
+      const saved = await saveFarmerImageBlob(file, {
+        fileName: file.name,
+        mimeType: file.type,
+        size: file.size,
+        farmId: editFarmId,
+      });
+      if (!saved.ok) {
+        showBanner(errorBanner, "error", t(saved.errorKey));
+        return;
+      }
+      currentImageId = saved.imageId;
+    } else {
+      pendingPhotoFile = file;
+      currentImageId = null;
+      releaseAllFarmerObjectUrls();
+      const url = URL.createObjectURL(file);
+      trackFarmerObjectUrl(url);
+      photoPreviewImg.src = url;
+      photoPreviewWrap.hidden = false;
       return;
     }
-    if (currentImageId && currentImageId !== saved.imageId && !isEdit) {
-      await deleteFarmerImageBlob(currentImageId);
-    }
-    currentImageId = saved.imageId;
     releaseAllFarmerObjectUrls();
     const imgRes = await createFarmerImageObjectUrl(currentImageId);
     if (imgRes.ok && imgRes.url) {
@@ -566,6 +576,7 @@ async function initFarmForm(mode) {
     if (currentImageId && (!isEdit || currentImageId !== existingFarm?.imageId)) {
       await deleteFarmerImageBlob(currentImageId);
     }
+    pendingPhotoFile = null;
     currentImageId = null;
     photoPreviewImg.removeAttribute("src");
     photoPreviewWrap.hidden = true;
@@ -608,15 +619,36 @@ async function initFarmForm(mode) {
       notes: document.getElementById("farm-notes").value,
     };
 
-    const result = isEdit
-      ? updateFarm(account.id, editFarmId, payload)
-      : createFarm(account.id, payload);
+    let result = isEdit
+      ? await updateFarm(account.id, editFarmId, payload)
+      : await createFarm(account.id, payload);
 
     if (!result.ok) {
       lastErrors = result.errors ?? {};
       applyFormErrors(lastErrors);
       showBanner(errorBanner, "error", t(result.errorKey || "validation.fixErrors"));
       return;
+    }
+
+    if (!isEdit && pendingPhotoFile) {
+      const saved = await saveFarmerImageBlob(pendingPhotoFile, {
+        fileName: pendingPhotoFile.name,
+        mimeType: pendingPhotoFile.type,
+        size: pendingPhotoFile.size,
+        farmId: result.farm.id,
+      });
+      if (!saved.ok) {
+        showBanner(errorBanner, "error", t(saved.errorKey));
+        return;
+      }
+      result = await updateFarm(account.id, result.farm.id, {
+        ...payload,
+        imageId: saved.imageId,
+      });
+      if (!result.ok) {
+        showBanner(errorBanner, "error", t(result.errorKey || "validation.fixErrors"));
+        return;
+      }
     }
 
     if (isEdit && existingFarm?.imageId && existingFarm.imageId !== currentImageId) {
@@ -640,7 +672,7 @@ async function initFarmDetails() {
   if (!active) return;
 
   const { account } = active;
-  const farm = getFarmById(account.id, farmId);
+  const farm = await getFarmById(account.id, farmId);
   if (!farm) {
     window.location.href = "./my-farms.html";
     return;
@@ -712,7 +744,9 @@ async function initFarmDetails() {
     });
 
     const produceWrap = document.getElementById("fd-produce-list");
-    const farmEstimates = getEstimatesForAccount(account.id).estimates.filter((e) => e.farmId === farm.id);
+    const farmEstimates = (await getEstimatesForAccount(account.id)).estimates.filter(
+      (e) => e.farmId === farm.id,
+    );
     if (farmEstimates.length === 0) {
       produceWrap.innerHTML = `<p class="kc-page-subtitle">${t("farmerPortal.farms.noProduceYet")}</p>`;
     } else {

@@ -31,7 +31,7 @@ async function runIdentifyProducePage() {
   if (!active) return;
 
   const { account } = active;
-  let draft = getSellProduceDraft(account.id);
+  let draft = await getSellProduceDraft(account.id);
   if (!draft) {
     window.location.href = "./sell-produce.html";
     return;
@@ -55,8 +55,8 @@ async function runIdentifyProducePage() {
     }
   }
 
-  function persistDraft() {
-    saveSellProduceDraft(account.id, draft);
+  async function persistDraft() {
+    await saveSellProduceDraft(account.id, draft);
   }
 
   function renderNotes() {
@@ -159,7 +159,7 @@ async function runIdentifyProducePage() {
           ${
             !item.confirmed
               ? `<button type="button" class="kc-btn kc-btn-primary" data-action="confirm" data-id="${item.tempId}">${t("identifyProduce.confirmItemButton")}</button>`
-              : `<span class="kc-demo-tag">${t("identifyProduce.confirmedReadyTag")}</span>`
+              : `<span class="kc-status-tag">${t("identifyProduce.confirmedReadyTag")}</span>`
           }
           <button type="button" class="kc-btn kc-btn-secondary" data-action="edit" data-id="${item.tempId}">
             ${t("identifyProduce.correctItemButton")}
@@ -222,7 +222,7 @@ async function runIdentifyProducePage() {
     addPanel.hidden = !addPanel.hidden;
   });
 
-  document.getElementById("kc-id-confirm-add")?.addEventListener("click", () => {
+  document.getElementById("kc-id-confirm-add")?.addEventListener("click", async () => {
     const crop = findCropById(addCropSelect.value);
     if (!crop) return;
     draft.items.push({
@@ -235,14 +235,14 @@ async function runIdentifyProducePage() {
       source: "manual",
       useUploadedImage: Boolean(draft.imageId),
     });
-    persistDraft();
+    await persistDraft();
     showBanner(errorBanner, "error", "");
     addPanel.hidden = true;
     renderNotes();
     renderItems();
   });
 
-  itemsContainer.addEventListener("click", (event) => {
+  itemsContainer.addEventListener("click", async (event) => {
     const btn = event.target.closest("[data-action]");
     if (!btn) return;
     const action = btn.getAttribute("data-action");
@@ -252,7 +252,7 @@ async function runIdentifyProducePage() {
       draft.items = draft.items.map((item) =>
         item.tempId === id ? { ...item, confirmed: true } : item,
       );
-      persistDraft();
+      await persistDraft();
       showBanner(errorBanner, "error", "");
       renderItems();
       return;
@@ -287,7 +287,7 @@ async function runIdentifyProducePage() {
           : item,
       );
       editingTempId = null;
-      persistDraft();
+      await persistDraft();
       showBanner(errorBanner, "error", "");
       renderItems();
       return;
@@ -296,13 +296,13 @@ async function runIdentifyProducePage() {
     if (action === "remove") {
       draft.items = draft.items.filter((item) => item.tempId !== id);
       if (editingTempId === id) editingTempId = null;
-      persistDraft();
+      await persistDraft();
       renderNotes();
       renderItems();
     }
   });
 
-  document.getElementById("kc-id-continue")?.addEventListener("click", () => {
+  document.getElementById("kc-id-continue")?.addEventListener("click", async () => {
     showBanner(errorBanner, "error", "");
     if (!Array.isArray(draft.items) || draft.items.length === 0) {
       showBanner(errorBanner, "error", t("identifyProduce.errors.noItems"));
@@ -315,7 +315,7 @@ async function runIdentifyProducePage() {
       return;
     }
 
-    persistDraft();
+    await persistDraft();
     releaseAllObjectUrls();
     window.location.href = "./produce-details.html";
   });

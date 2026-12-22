@@ -3,7 +3,7 @@
  */
 
 import { initLanguage, onLanguageChange, t } from "../../shared/js/onboarding/language.js";
-import { requireRoleSession, logoutDemoUser } from "../../shared/js/onboarding/authentication.js";
+import { requireRoleSession, logoutSupabaseSession } from "../../shared/js/onboarding/authentication.js";
 import {
   mountLanguageSwitcher,
   renderPageStatusBanner,
@@ -43,7 +43,7 @@ if (typeof window !== "undefined") {
  * @returns {Promise<{ session: object, account: object }|null>}
  */
 export async function initSmallFarmerPage(options = {}) {
-  const active = requireRoleSession("small-farmer");
+  const active = await requireRoleSession("small-farmer");
   if (!active) {
     return null;
   }
@@ -60,7 +60,7 @@ export async function initSmallFarmerPage(options = {}) {
   const logoutBtn = document.getElementById("kc-logout-btn");
   if (logoutBtn) {
     logoutBtn.addEventListener("click", () => {
-      logoutDemoUser();
+      logoutSupabaseSession();
     });
   }
 
